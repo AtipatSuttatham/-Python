@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 03 ตัวดำเนินการ — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="03_operators.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 03<br>ตัวดำเนินการ</h1>
+  <p class="sub">คำนวณ เปรียบเทียบ และรวมเงื่อนไข</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> 45 + 60 * 2<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมาย -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>คำนวณด้วยตัวดำเนินการทั้ง 7 ตัว รวมถึง <code>//</code> และ <code>%</code></li>
+    <li>รู้ลำดับการคำนวณ และใช้วงเล็บกำหนดลำดับเอง</li>
+    <li>เปลี่ยนค่าตัวแปรแบบย่อด้วย <code>+=</code>&emsp;<code>-=</code>&emsp;<code>*=</code></li>
+    <li>เปรียบเทียบค่า และรวมเงื่อนไขด้วย <code>and</code>&emsp;<code>or</code>&emsp;<code>not</code></li>
+  </ul>
+</section>
+
+<!-- 3 คณิตศาสตร์ 7 ตัว -->
+<section class="slide" data-section="คณิตศาสตร์">
+  <h1>ตัวดำเนินการทางคณิตศาสตร์</h1>
+  <table>
+    <tr><th>เครื่องหมาย</th><th>ความหมาย</th><th>ตัวอย่าง</th><th>ผล</th></tr>
+    <tr><td><code>+</code></td><td>บวก</td><td><code>17 + 5</code></td><td>22</td></tr>
+    <tr><td><code>-</code></td><td>ลบ</td><td><code>17 - 5</code></td><td>12</td></tr>
+    <tr><td><code>*</code></td><td>คูณ</td><td><code>17 * 5</code></td><td>85</td></tr>
+    <tr><td><code>/</code></td><td>หาร</td><td><code>17 / 5</code></td><td>3.4</td></tr>
+    <tr><td><code>//</code></td><td>หารแล้วปัดลง</td><td><code>17 // 5</code></td><td>3</td></tr>
+    <tr><td><code>%</code></td><td>เศษจากการหาร</td><td><code>17 % 5</code></td><td>2</td></tr>
+    <tr><td><code>**</code></td><td>ยกกำลัง</td><td><code>2 ** 5</code></td><td>32</td></tr>
+  </table>
+</section>
+
+<!-- 4 ข้อควรระวัง -->
+<section class="slide" data-section="คณิตศาสตร์">
+  <h1>/ ได้ float เสมอ แม้หารลงตัว</h1>
+  <div class="cols">
+<div class="screen"><span class="label">โค้ด</span>print(10 / 2)
+print(10 // 2)
+<span class="label">ผลลัพธ์</span><span class="o">5.0
+5</span></div>
+    <ul class="plain">
+      <li>คูณใช้ <code>*</code> ไม่ใช่ x</li>
+      <li>ยกกำลังใช้ <code>**</code></li>
+      <li>หาร int ด้วย int อยากได้ int ใช้ <code>//</code></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 // และ % -->
+<section class="slide" data-section="หารเอาผลหารและเศษ">
+  <h1>// คือผลหาร % คือเศษ</h1>
+  <p>เหมือนหารยาวสมัยประถม 50 หาร 6 ได้ 8 เศษ 2</p>
+  <div class="gap"></div>
+  <table>
+    <tr><th>โค้ด</th><th>ผล</th><th>ความหมาย</th></tr>
+    <tr><td><code>50 // 6</code></td><td>8</td><td>ผลหาร ปัดลงเป็นจำนวนเต็ม</td></tr>
+    <tr><td><code>50 % 6</code></td><td>2</td><td>เศษที่เหลือ</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p class="soft">ตรวจ: 8 × 6 = 48 บวกเศษ 2 ได้ 50 พอดี</p>
+  <p class="soft">เลขลบ // ปัดลง: -17 // 5 ได้ -4 ไม่ใช่ -3</p>
+</section>
+
+<!-- 6 แบ่งคุกกี้ -->
+<section class="slide" data-section="หารเอาผลหารและเศษ">
+  <h1>คุกกี้ 50 ชิ้น ใส่กล่องละ 6</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">share_cookies.py</span>cookies = 50
+per_box = 6
+full_boxes = cookies // per_box
+left_over = cookies % per_box
+print(<span class="s">"ได้"</span>, full_boxes, <span class="s">"กล่องเต็ม"</span>)
+print(<span class="s">"เหลือ"</span>, left_over, <span class="s">"ชิ้น"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">ได้ 8 กล่องเต็ม
+เหลือ 2 ชิ้น</span></div>
+  </div>
+</section>
+
+<!-- 7 ใช้ % ทำอะไรได้ -->
+<section class="slide" data-section="หารเอาผลหารและเศษ">
+  <h1>% ใช้บ่อยกว่าที่คิด</h1>
+  <table>
+    <tr><th>ใช้ทำอะไร</th><th>ตัวอย่าง</th><th>ผล</th></tr>
+    <tr><td>เลขคู่ หาร 2 ลงตัว</td><td><code>18 % 2</code></td><td>0</td></tr>
+    <tr><td>เลขคี่ เหลือเศษ 1</td><td><code>17 % 2</code></td><td>1</td></tr>
+    <tr><td>ดึงหลักท้ายของตัวเลข</td><td><code>125 % 100</code></td><td>25</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ห้ามหารด้วยศูนย์ ทั้ง <code>/</code>&emsp;<code>//</code>&emsp;<code>%</code></p>
+  <p>ไม่อย่างนั้นได้ <span class="errname">ZeroDivisionError</span></p>
+</section>
+
+<!-- 8 ลำดับการคำนวณ -->
+<section class="slide" data-section="ลำดับการคำนวณ">
+  <h1>ลำดับการคำนวณ เหมือนวิชาคณิตศาสตร์</h1>
+  <ol class="seq">
+    <li><code>( )</code> วงเล็บ</li>
+    <li><code>**</code> ยกกำลัง</li>
+    <li><code>*</code>&emsp;<code>/</code>&emsp;<code>//</code>&emsp;<code>%</code></li>
+    <li><code>+</code>&emsp;<code>-</code></li>
+  </ol>
+  <div class="gap"></div>
+  <p>ลำดับเดียวกัน ทำจากซ้ายไปขวา <code>20 - 10 - 5</code> ได้ 5</p>
+  <p>ยกเว้น <code>**</code> ทำจากขวาไปซ้าย <code>2 ** 3 ** 2</code> ได้ 512</p>
+  <p class="soft">และ -2 ** 2 ได้ -4 ต้องเขียน (-2) ** 2 ถึงได้ 4</p>
+</section>
+
+<!-- 9 precedence.py -->
+<section class="slide" data-section="ลำดับการคำนวณ">
+  <h1>วงเล็บเปลี่ยนความหมายของโจทย์</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">precedence.py</span>latte = 45
+cake = 60
+print(latte + cake * 2)
+print((latte + cake) * 2)
+print(2 + 3 ** 2)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">165
+210
+11</span></div>
+  </div>
+  <div class="gap"></div>
+  <p><span class="mark">ไม่แน่ใจเมื่อไร ใส่วงเล็บ</span> ไม่ผิด และอ่านง่ายขึ้น</p>
+</section>
+
+<!-- 10 += -->
+<section class="slide" data-section="กำหนดค่าแบบย่อ">
+  <h1>เปลี่ยนค่าตัวแปรแบบย่อ</h1>
+  <table>
+    <tr><th>แบบย่อ</th><th>แบบเต็ม</th></tr>
+    <tr><td><code>points += 15</code></td><td><code>points = points + 15</code></td></tr>
+    <tr><td><code>points -= 50</code></td><td><code>points = points - 50</code></td></tr>
+    <tr><td><code>points *= 2</code></td><td><code>points = points * 2</code></td></tr>
+    <tr><td><code>points /= 2</code></td><td><code>points = points / 2</code></td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>เครื่องหมายคำนวณอยู่หน้า <code>=</code> เสมอ</p>
+  <p class="soft">ถ้าสลับเป็น =+ จะกลายเป็นใส่ค่าบวกแทน ไม่มี error แต่ค่าผิด</p>
+</section>
+
+<!-- 11 update_value.py -->
+<section class="slide" data-section="กำหนดค่าแบบย่อ">
+  <h1>แต้มสะสมของสมาชิก</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">update_value.py</span>points = 100
+points += 15    <span class="c"># ซื้อลาเต้</span>
+print(points)
+points -= 50    <span class="c"># แลกส่วนลด</span>
+print(points)
+points *= 2     <span class="c"># วันพุธคูณสอง</span>
+print(points)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">115
+65
+130</span></div>
+  </div>
+</section>
+
+<!-- 12 เปรียบเทียบ -->
+<section class="slide" data-section="เปรียบเทียบ">
+  <h1>เปรียบเทียบ ได้ผลเป็น True หรือ False</h1>
+  <table>
+    <tr><th>เครื่องหมาย</th><th>ถามว่า</th><th>ตัวอย่าง</th><th>ผล</th></tr>
+    <tr><td><code>==</code></td><td>เท่ากันไหม</td><td><code>45 == 45</code></td><td>True</td></tr>
+    <tr><td><code>!=</code></td><td>ไม่เท่ากันใช่ไหม</td><td><code>45 != 45</code></td><td>False</td></tr>
+    <tr><td><code>&lt;</code></td><td>น้อยกว่าไหม</td><td><code>45 &lt; 50</code></td><td>True</td></tr>
+    <tr><td><code>&gt;</code></td><td>มากกว่าไหม</td><td><code>45 &gt; 50</code></td><td>False</td></tr>
+    <tr><td><code>&lt;=</code></td><td>น้อยกว่าหรือเท่ากับไหม</td><td><code>50 &lt;= 50</code></td><td>True</td></tr>
+    <tr><td><code>&gt;=</code></td><td>มากกว่าหรือเท่ากับไหม</td><td><code>45 &gt;= 50</code></td><td>False</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p class="soft">สองตัวอักษร เครื่องหมาย = อยู่ข้างหลังเสมอ</p>
+</section>
+
+<!-- 13 compare.py -->
+<section class="slide" data-section="เปรียบเทียบ">
+  <h1>ราคา 45 งบ 50</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">compare.py</span>price = 45
+budget = 50
+print(price &lt; budget)
+print(price &gt; budget)
+print(price == 45)
+print(price != 45)
+print(price &lt;= budget)
+print(<span class="s">"ชา"</span> == <span class="s">"ชานม"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">True
+False
+True
+False
+True
+False</span></div>
+  </div>
+</section>
+
+<!-- 14 = กับ == -->
+<section class="slide" data-section="เปรียบเทียบ">
+  <h1>= ใส่ค่า == ถามว่าเท่ากันไหม</h1>
+  <table>
+    <tr><th>เครื่องหมาย</th><th>ความหมาย</th><th>ตัวอย่าง</th></tr>
+    <tr><td><code>=</code> ตัวเดียว</td><td>ใส่ค่าลงตัวแปร</td><td><code>price = 45</code></td></tr>
+    <tr><td><code>==</code> สองตัว</td><td>ถามว่าเท่ากันไหม</td><td><code>price == 45</code></td></tr>
+  </table>
+  <div class="cols">
+<div class="screen"><span class="label">ต่างชนิดกัน</span>print(<span class="s">"45"</span> == 45)
+print(45 == 45.0)
+<span class="label">ผลลัพธ์</span><span class="o">False
+True</span></div>
+    <div>
+      <p>ข้อความไม่มีวันเท่ากับตัวเลข</p>
+      <p><code>int</code> กับ <code>float</code> ค่าเดียวกัน</p>
+      <p>ถือว่าเท่ากัน</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 and or not -->
+<section class="slide" data-section="ตรรกะ">
+  <h1>รวมเงื่อนไขด้วย and or not</h1>
+  <table>
+    <tr><th>ตัวดำเนินการ</th><th>ได้ True เมื่อ</th><th>เหมือนพูดว่า</th></tr>
+    <tr><td><code>and</code></td><td>ทั้งสองข้างเป็น True</td><td>ต้องครบทุกเงื่อนไข</td></tr>
+    <tr><td><code>or</code></td><td>อย่างน้อยหนึ่งข้างเป็น True</td><td>ข้อไหนก็ได้</td></tr>
+    <tr><td><code>not</code></td><td>ค่าที่ตามมาเป็น False</td><td>กลับค่า</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>เขียนเป็นคำภาษาอังกฤษตัวเล็กเท่านั้น</p>
+</section>
+
+<!-- 16 ตารางค่าความจริง -->
+<section class="slide" data-section="ตรรกะ">
+  <h1>ผลลัพธ์ทุกกรณี</h1>
+  <div class="cols wide-left">
+    <table>
+      <tr><th>a</th><th>b</th><th>a and b</th><th>a or b</th></tr>
+      <tr><td>True</td><td>True</td><td>True</td><td>True</td></tr>
+      <tr><td>True</td><td>False</td><td>False</td><td>True</td></tr>
+      <tr><td>False</td><td>True</td><td>False</td><td>True</td></tr>
+      <tr><td>False</td><td>False</td><td>False</td><td>False</td></tr>
+    </table>
+    <div>
+      <p><code>and</code> มี False ข้างเดียว</p>
+      <p>ก็ได้ False</p>
+      <div class="gap"></div>
+      <p><code>or</code> มี True ข้างเดียว</p>
+      <p>ก็ได้ True</p>
+    </div>
+  </div>
+</section>
+
+<!-- 17 logic.py -->
+<section class="slide" data-section="ตรรกะ">
+  <h1>ส่วนลดสมาชิก และส่งฟรี</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">logic.py</span>total = 180
+is_member = True
+<span class="c"># สมาชิก และซื้อครบ 150</span>
+print(is_member and total &gt;= 150)
+<span class="c"># ครบ 300 หรือเป็นสมาชิก</span>
+print(total &gt;= 300 or is_member)
+print(not is_member)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">True
+True
+False</span></div>
+  </div>
+  <p class="soft">ลำดับ: คำนวณ แล้วเปรียบเทียบ แล้ว not and or</p>
+</section>
+
+<!-- 18 error ที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>error ที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>โค้ดที่ผิด</th><th>Python บอกว่า</th><th>แก้เป็น</th></tr>
+    <tr><td><code>10 / 0</code></td><td class="errname">ZeroDivisionError</td><td>ตัวหารห้ามเป็น 0</td></tr>
+    <tr><td><code>print(price = 45)</code></td><td class="errname">TypeError</td><td><code>==</code></td></tr>
+    <tr><td><code>5 =&lt; 6</code></td><td class="errname">SyntaxError</td><td><code>&lt;=</code></td></tr>
+    <tr><td><code>a And b</code></td><td class="errname">SyntaxError</td><td><code>and</code> ตัวเล็ก</td></tr>
+    <tr><td><code>stock =+ 2</code></td><td class="soft">ไม่มี error ค่าผิด</td><td><code>+=</code></td></tr>
+    <tr><td><code>10 / 2</code></td><td class="soft">ได้ 5.0</td><td><code>//</code></td></tr>
+    <tr><td><code>"45" == 45</code></td><td class="soft">ได้ False</td><td>ชนิดต้องตรงกัน</td></tr>
+  </table>
+</section>
+
+<!-- 19 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>ทายผลลัพธ์</h2>
+      <p>ลำดับการคำนวณ</p>
+      <p><code>//</code>&emsp;<code>%</code> และ <code>and</code>&emsp;<code>or</code></p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>ร้านเช่าจักรยาน</h2>
+      <p>จุดผิด 4 จุด</p>
+      <p>บางจุดไม่มี error</p>
+      <p>ต้องเทียบผลลัพธ์</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>ตู้กดน้ำ</h2>
+      <p>ทอนเหรียญ 10 5 1</p>
+      <p>ด้วย <code>//</code> และ <code>%</code></p>
+    </div>
+  </div>
+</section>
+
+<!-- 20 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 03</h1>
+  <ul class="plain">
+    <li><code>/</code> ได้ float เสมอ <code>//</code> คือผลหาร <code>%</code> คือเศษ</li>
+    <li>วงเล็บ แล้ว <code>**</code> แล้ว <code>* / // %</code> แล้ว <code>+ -</code></li>
+    <li><code>x += 5</code> คือ <code>x = x + 5</code></li>
+    <li>เปรียบเทียบได้ True หรือ False และ <code>==</code> ไม่ใช่ <code>=</code></li>
+    <li><code>and</code> จริงทั้งคู่ <code>or</code> จริงข้างเดียวพอ <code>not</code> กลับค่า</li>
+  </ul>
+</section>
+
+<!-- 21 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="บทต่อไป">
+  <p class="course"># บทต่อไป</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 04<br>รับข้อมูลด้วย input()</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนจนจบบทนี้</p>
+  <div class="gap"></div><div class="gap"></div>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+  <p class="course">เนื้อหา CC BY 4.0   โค้ด MIT License</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

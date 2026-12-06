@@ -54,7 +54,7 @@
 | 00 | [เริ่มต้นกับ Python](lessons/00-getting-started.md) · [สไลด์](slides/00-getting-started.pdf) · [สรุป](summaries/00-getting-started.md) | ✅ พร้อมใช้ (รออัปโหลดวิดีโอ) |
 | 01 | [แสดงผลด้วย `print()` และ comment](lessons/01-print-and-comments.md) · [สไลด์](slides/01-print-and-comments.pdf) · [สรุป](summaries/01-print-and-comments.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 02 | [ตัวแปรและชนิดข้อมูล](lessons/02-variables-and-types.md) · [สไลด์](slides/02-variables-and-types.pdf) · [สรุป](summaries/02-variables-and-types.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
-| 03 | ตัวดำเนินการ | กำลังจัดทำ |
+| 03 | [ตัวดำเนินการ](lessons/03-operators.md) · [สไลด์](slides/03-operators.pdf) · [สรุป](summaries/03-operators.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 04 | รับข้อมูลด้วย `input()` | กำลังจัดทำ |
 | 05 | สตริง | กำลังจัดทำ |
 | 06 | เงื่อนไข `if` / `elif` / `else` | กำลังจัดทำ |

@@ -1,0 +1,13 @@
+# ความลับ — ห้ามขึ้น GitHub
+.env
+
+# วิดีโอและไฟล์ระหว่างทำ (ไฟล์ใหญ่ เก็บบน YouTube แทน)
+*.mp4
+*.mp3
+*.wav
+build/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

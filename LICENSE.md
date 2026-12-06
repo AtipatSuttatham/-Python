@@ -4,8 +4,9 @@
 
 | ส่วนของงาน | สัญญาอนุญาต |
 |---|---|
-| เนื้อหาบทเรียน ข้อความ รูป และแผนภาพ (ไฟล์ `.md` ใน `lessons/`, `exercises/`, `solutions/`, `projects/` และ `README.md`) | CC BY 4.0 |
-| โค้ดตัวอย่างและเฉลย (ไฟล์ `.py` และบล็อกโค้ดในบทเรียน) | MIT License |
+| เนื้อหาบทเรียน ข้อความ รูป แผนภาพ สไลด์ วิดีโอ และบทพูด (`lessons/`, `summaries/`, `slides/`, `images/`, `videos/`, `exercises/`, `solutions/`, `projects/` และ `README.md`) | CC BY 4.0 |
+| โค้ดตัวอย่าง เฉลย และเครื่องมือ (ไฟล์ `.py`, บล็อกโค้ดในบทเรียน และ `tools/`) | MIT License |
+| ฟอนต์ใน `assets/fonts/` | SIL Open Font License 1.1 ของผู้สร้างฟอนต์ (ดู [CREDITS.md](CREDITS.md)) — ไม่อยู่ภายใต้ CC BY หรือ MIT |
 
 ---
 
@@ -25,7 +26,7 @@
 https://creativecommons.org/licenses/by/4.0/legalcode
 
 ตัวอย่างการให้เครดิต:
-> เนื้อหาจาก "เรียน Python ตั้งแต่ศูนย์" โดย [ชื่อผู้จัดทำ] ใช้ภายใต้ CC BY 4.0
+> เนื้อหาจาก "Python พื้นฐาน (204101)" โดย นายอธิภัทร สุตธรรม ใช้ภายใต้ CC BY 4.0
 
 ---
 
@@ -34,7 +35,7 @@ https://creativecommons.org/licenses/by/4.0/legalcode
 ```
 MIT License
 
-Copyright (c) 2026 [ชื่อผู้จัดทำ]
+Copyright (c) 2026 นายอธิภัทร สุตธรรม
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

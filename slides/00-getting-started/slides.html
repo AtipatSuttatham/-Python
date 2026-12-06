@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 00 เริ่มต้นกับ Python — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body>
+
+<!-- 1 ปก -->
+<section class="slide cover">
+  <div class="code-badge">204101 · PYTHON พื้นฐาน</div>
+  <h1>บทที่ 00<br>เริ่มต้นกับ Python</h1>
+  <p class="lead">โปรแกรมคืออะไร · ติดตั้ง Python · โปรแกรมแรกของคุณ</p>
+  <p class="by">โดย นายอธิภัทร สุตธรรม</p>
+  <div class="deco"><span class="prompt">&gt;&gt;&gt;</span> print("สวัสดี")
+สวัสดี</div>
+  <div class="foot"><span class="course">Python พื้นฐาน (204101)</span><span>เนื้อหา CC BY 4.0 · โค้ด MIT</span></div>
+</section>
+
+<!-- 2 เป้าหมาย -->
+<section class="slide">
+  <div class="kicker">เป้าหมายของบทนี้</div>
+  <h1>จบบทนี้แล้ว คุณจะ…</h1>
+  <ul class="points">
+    <li>เข้าใจว่า <b>โปรแกรม</b> และ <b>ภาษาโปรแกรม</b> คืออะไร</li>
+    <li>ติดตั้ง Python บนเครื่องของตัวเองได้</li>
+    <li>สั่งให้ Python คำนวณผ่าน <b>โหมดโต้ตอบ</b> ได้</li>
+    <li>สร้างไฟล์ <code>.py</code> และรัน <b>โปรแกรมแรก</b> ได้สำเร็จ</li>
+  </ul>
+  <div class="foot"><span class="course">Python พื้นฐาน (204101)</span><span>บทที่ 00 · 2</span></div>
+</section>
+
+<!-- 3 โปรแกรมคืออะไร -->
+<section class="slide">
+  <div class="kicker">1 · โปรแกรมคืออะไร</div>
+  <h1>โปรแกรม = ลำดับคำสั่ง</h1>
+  <div class="row">
+    <div class="col">
+      <div class="card" style="flex:1">
+        
+        <h2>สูตรทำไข่เจียว</h2>
+        <ol class="steps">
+          <li>ตอกไข่ 2 ฟองใส่ชาม</li>
+          <li>ใส่น้ำปลาครึ่งช้อน</li>
+          <li>ตีให้เข้ากัน</li>
+          <li>ตั้งกระทะ ใส่น้ำมัน</li>
+          <li>เทไข่ลงไป ทอดจนเหลือง</li>
+        </ol>
+      </div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="col">
+      <div class="card" style="flex:1">
+        
+        <h2>โปรแกรม</h2>
+        <p>ลำดับคำสั่งที่เราเขียนให้ <b>คอมพิวเตอร์</b> ทำตามทีละขั้น จนได้ผลลัพธ์</p>
+        <div class="note" style="margin-top:28px">คอมพิวเตอร์ทำตาม <b>ตรงตัวอักษร</b><br>ไม่เดาใจเรา เขียนผิดแม้ตัวเดียว<br>ก็ทำงานผิดได้</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="course">Python พื้นฐาน (204101)</span><span>บทที่ 00 · 3</span></div>
+</section>
+
+<!-- 4 ภาษาโปรแกรม / ทำไม Python -->
+<section class="slide">
+  <div class="kicker">2 · ภาษาโปรแกรม</div>
+  <h1>ทำไมต้องเริ่มที่ Python?</h1>
+  <p class="lead" style="margin-bottom:40px">คอมพิวเตอร์ไม่เข้าใจภาษาไทย เราจึงสั่งงานด้วย <b>ภาษาโปรแกรม</b> ที่มีกฎชัดเจน ไม่กำกวม</p>
+  <div class="row">
+    <div class="card col"><h2>อ่านง่าย</h2><p>คำสั่งหลายอย่างคล้ายภาษาอังกฤษทั่วไป</p></div>
+    <div class="card col"><h2>ใช้ได้หลายงาน</h2><p>คำนวณ จัดการไฟล์ วิเคราะห์ข้อมูล ทำเว็บ</p></div>
+    <div class="card col"><h2>ใช้ฟรี</h2><p>ดาวน์โหลดและใช้งานได้โดยไม่เสียเงิน</p></div>
+  </div>
+  <div class="foot"><span class="course">Python พื้นฐาน (204101)</span><span>บทที่ 00 · 4</span></div>
+</section>
+
+<!-- 5 ติดตั้ง Windows -->
+<section class="slide">
+  <div class="kicker">3 · ติดตั้ง Python</div>
+  <h1>ติดตั้งบน Windows</h1>
+  <div class="row">
+    <div class="col" style="flex:1.3">
+      <ol class="steps">
+        <li>เข้าเว็บ <b>python.org/downloads</b></li>
+        <li>กดดาวน์โหลดเวอร์ชันล่าสุด (3.12 ขึ้นไป)</li>
+        <li>เปิดไฟล์ติดตั้งที่ดาวน์โหลดมา</li>
+        <li><span class="hl">ติ๊ก <b>Add python.exe to PATH</b></span></li>
+        <li>กด <b>Install Now</b> แล้วรอจนเสร็จ</li>
+      </ol>
+    </div>
+    <div class="col">
+      <div class="card warn">
+        
+        <h2>ห้ามลืมขั้นที่ 4!</h2>
+        <p>ถ้าไม่ติ๊กช่องนี้ เทอร์มินัลจะหาคำสั่ง <code>python</code> ไม่เจอ</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="course">Python พื้นฐาน (204101)</span><span>บทที่ 00 · 5</span></div>
+</section>
+
+<!-- 6 macOS / Linux -->
+<section class="slide">
+  <div class="kicker">3 · ติดตั้ง Python</div>
+  <h1>ติดตั้งบน macOS และ Linux</h1>
+  <div class="row">
+    <div class="card col">
+      
+      <h2>macOS</h2>
+      <ol class="steps">
+        <li>เข้าเว็บ <b>python.org/downloads</b></li>
+        <li>ดาวน์โหลดไฟล์สำหรับ macOS</li>
+        <li>เปิดไฟล์ <code>.pkg</code> กด Continue จนเสร็จ</li>
+      </ol>
+    </div>
+    <div class="card col">
+      
+      <h2>Linux</h2>
+      <p>ส่วนใหญ่ <b>มี Python 3 มาให้แล้ว</b></p>
+      <p style="margin-top:16px">ถ้าเวอร์ชันต่ำกว่า 3.12 ให้ติดตั้งผ่านตัวจัดการแพ็กเกจของระบบ</p>
+    </div>
+  </div>
+  <div class="foot"><span class="course">Python พื้นฐาน (204101)</span><span>บทที่ 00 · 6</span></div>
+</section>
+
+<!-- 7 ตรวจเวอร์ชัน -->
+<section class="slide">
+  <div class="kicker">4 · ตรวจสอบการติดตั้ง</div>
+  <h1>เปิดเทอร์มินัล แล้วถามเวอร์ชัน</h1>
+  <div class="row">
+    <div class="col">
+      <table>
+        <tr><th>ระบบ</th><th>เปิดเทอร์มินัล</th></tr>
+        <tr><td>Windows</td><td>Start → พิมพ์ <b>PowerShell</b></td></tr>
+        <tr><td>macOS</td><td><b>Cmd + Space</b> → Terminal</td></tr>
+        <tr><td>Linux</td><td><b>Ctrl + Alt + T</b></td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="term" data-title="เทอร์มินัล">python --version
+<span class="out">Python 3.13.7</span></div>
+      <div class="note purple">macOS / Linux พิมพ์ <code>python3</code> แทน <code>python</code></div>
+    </div>
+  </div>
+  <div class="foot"><span class="course">Python พื้นฐาน (204101)</span><span>บทที่ 00 · 7</span></div>
+</section>
+
+<!-- 8 โหมดโต้ตอบ -->
+<section class="slide">
+  <div class="kicker">5 · โหมดโต้ตอบ (interactive mode)</div>
+  <h1>คุยกับ Python ทีละบรรทัด</h1>
+  <div class="row">
+    <div class="col">
+      <div class="term" data-title="พิมพ์ python แล้วกด Enter"><span class="prompt">&gt;&gt;&gt;</span> 25 + 17
+<span class="out">42</span>
+<span class="prompt">&gt;&gt;&gt;</span> 12 * 30
+<span class="out">360</span>
+<span class="prompt">&gt;&gt;&gt;</span> 100 / 4
+<span class="out">25.0</span>
+<span class="prompt">&gt;&gt;&gt;</span> exit()</div>
+    </div>
+    <div class="col">
+      <table>
+        <tr><th>เครื่องหมาย</th><th>ความหมาย</th></tr>
+        <tr><td><code>+</code></td><td>บวก</td></tr>
+        <tr><td><code>-</code></td><td>ลบ</td></tr>
+        <tr><td><code>*</code></td><td>คูณ (ดอกจัน ไม่ใช่ x)</td></tr>
+        <tr><td><code>/</code></td><td>หาร (ได้ทศนิยมเสมอ)</td></tr>
+      </table>
+      <div class="note purple"><code>&gt;&gt;&gt;</code> แปลว่า Python พร้อมรับคำสั่ง</div>
+    </div>
+  </div>
+  <div class="foot"><span class="course">Python พื้นฐาน (204101)</span><span>บทที่ 00 · 8</span></div>
+</section>
+
+<!-- 9 เขียนลงไฟล์ด้วย IDLE -->
+<section class="slide">
+  <div class="kicker">6 · เขียนโปรแกรมลงไฟล์</div>
+  <h1>เก็บโปรแกรมไว้ใช้ซ้ำด้วยไฟล์ <code style="font-size:.85em">.py</code></h1>
+  <div class="row">
+    <div class="col" style="flex:1.2">
+      <ol class="steps">
+        <li>เปิด <b>IDLE</b> (มากับ Python อยู่แล้ว)</li>
+        <li>เมนู <b>File → New File</b></li>
+        <li>พิมพ์โค้ด</li>
+        <li><b>File → Save</b> ตั้งชื่อ <code>hello.py</code></li>
+        <li><b>Run → Run Module</b> หรือกด <b>F5</b></li>
+      </ol>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h2>เลือกเครื่องมือ</h2>
+        <p><span class="tag green">เริ่มต้น</span> <b>IDLE</b> — ไม่ต้องติดตั้งเพิ่ม</p>
+        <p style="margin-top:12px"><span class="tag">ทางเลือก</span> <b>VS Code</b> — ฟรี ความสามารถมากกว่า</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="course">Python พื้นฐาน (204101)</span><span>บทที่ 00 · 9</span></div>
+</section>
+
+<!-- 10 โปรแกรมแรก -->
+<section class="slide">
+  <div class="kicker">6 · เขียนโปรแกรมลงไฟล์</div>
+  <h1>โปรแกรมแรกของคุณ</h1>
+  <div class="row">
+    <div class="col">
+      <div class="term" data-title="hello.py">print(<span class="str">"สวัสดี Python!"</span>)
+print(<span class="str">"นี่คือโปรแกรมแรกของฉัน"</span>)</div>
+      <div class="term" data-title="ผลลัพธ์"><span class="out">สวัสดี Python!
+นี่คือโปรแกรมแรกของฉัน</span></div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <h2><code>print()</code> คืออะไร?</h2>
+        <p>คำสั่งให้ Python <b>แสดงข้อความบนหน้าจอ</b></p>
+        <p style="margin-top:12px">ข้อความต้องอยู่ใน <code>" "</code> เสมอ</p>
+        <p class="small" style="margin-top:20px">เรียนละเอียดในบทที่ 01</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span class="course">Python พื้นฐาน (204101)</span><span>บทที่ 00 · 10</span></div>
+</section>
+
+<!-- 11 รันจากเทอร์มินัล + บนลงล่าง -->
+<section class="slide">
+  <div class="kicker">7 · Python ทำงานอย่างไร</div>
+  <h1>อ่านจากบนลงล่าง ทีละบรรทัด</h1>
+  <div class="row">
+    <div class="col">
+      <div class="term" data-title="รันไฟล์จากเทอร์มินัล">python hello.py
+<span class="out">สวัสดี Python!
+นี่คือโปรแกรมแรกของฉัน</span></div>
+      <p class="small">ต้องเปิดเทอร์มินัลในโฟลเดอร์เดียวกับไฟล์</p>
+    </div>
+    <div class="col">
+      <div class="card">
+        <p><span class="tag">บรรทัด 1</span> ทำก่อน</p>
+        <p style="font-size:56px;color:var(--purple-500);line-height:1.2;padding-left:40px">↓</p>
+        <p><span class="tag">บรรทัด 2</span> ทำต่อ</p>
+        <p style="font-size:56px;color:var(--purple-500);line-height:1.2;padding-left:40px">↓</p>
+        <p><span class="tag">บรรทัด 3</span> …ไปจนจบไฟล์</p>
+      </div>
+      <div class="note purple">สลับลำดับบรรทัด = สลับลำดับผลลัพธ์</div>
+    </div>
+  </div>
+  <div class="foot"><span class="course">Python พื้นฐาน (204101)</span><span>บทที่ 00 · 11</span></div>
+</section>
+
+<!-- 12 ข้อผิดพลาดที่พบบ่อย -->
+<section class="slide">
+  <div class="kicker">ข้อผิดพลาดที่พบบ่อย</div>
+  <h1>เจอ error อย่าตกใจ!</h1>
+  <div class="row" style="flex-wrap:wrap;gap:32px">
+    <div class="card bad" style="flex:1 1 40%;padding:30px 36px">
+      <h2>ไม่รู้จักคำสั่ง python</h2>
+      <p>ลืมติ๊ก <b>Add to PATH</b> → ติดตั้งใหม่ แล้วเปิดเทอร์มินัลใหม่ (Windows ลอง <code>py</code>)</p>
+    </div>
+    <div class="card bad" style="flex:1 1 40%;padding:30px 36px">
+      <h2>SyntaxError ที่ <code>&gt;&gt;&gt;</code></h2>
+      <p>พิมพ์คำสั่งเทอร์มินัลในโหมดโต้ตอบ → <code>exit()</code> ก่อน</p>
+    </div>
+    <div class="card bad" style="flex:1 1 40%;padding:30px 36px">
+      <h2>No such file or directory</h2>
+      <p>อยู่ผิดโฟลเดอร์ หรือชื่อไฟล์ผิด → ใช้ <code>cd</code> ไปที่โฟลเดอร์</p>
+    </div>
+    <div class="card bad" style="flex:1 1 40%;padding:30px 36px">
+      <h2>NameError</h2>
+      <p>ลืมเครื่องหมายคำพูด → <code>print("สวัสดี")</code></p>
+    </div>
+  </div>
+  <div class="foot"><span class="course">Python พื้นฐาน (204101)</span><span>บทที่ 00 · 12</span></div>
+</section>
+
+<!-- 13 แบบฝึกหัด -->
+<section class="slide">
+  <div class="kicker">ลองทำดู</div>
+  <h1>แบบฝึกหัด</h1>
+  <div class="row">
+    <div class="card col"><span class="tag green">ง่าย</span><h2 style="margin-top:16px">ตรวจเวอร์ชัน + คำนวณ</h2><p>ข้าวมันไก่ 50 บาท × 3 จาน<br>น้ำ 15 บาท × 2 ขวด<br>รวมกี่บาท?</p></div>
+    <div class="card col"><span class="tag amber">ปานกลาง</span><h2 style="margin-top:16px">โปรแกรมแนะนำตัว</h2><p>ไฟล์ <code>about_me.py</code><br>แสดงข้อความ 3 บรรทัด</p></div>
+    <div class="card col"><span class="tag red">ท้าทาย</span><h2 style="margin-top:16px">วาดรูปด้วยตัวอักษร</h2><p>ใช้ <code>print()</code> หลายบรรทัด<br>วาดรูปบ้าน</p></div>
+  </div>
+  <p class="small" style="margin-top:28px">โจทย์เต็มอยู่ในโฟลเดอร์ exercises/ · ทำเองก่อน แล้วค่อยดูเฉลยใน solutions/</p>
+  <div class="foot"><span class="course">Python พื้นฐาน (204101)</span><span>บทที่ 00 · 13</span></div>
+</section>
+
+<!-- 14 สรุป -->
+<section class="slide">
+  <div class="kicker">สรุป</div>
+  <h1>สิ่งที่ได้เรียนในบทนี้</h1>
+  <ul class="points">
+    <li><b>โปรแกรม</b> คือลำดับคำสั่ง คอมพิวเตอร์ทำตามแบบตรงตัวอักษร</li>
+    <li><b>Python</b> อ่านง่าย ใช้ได้หลายงาน และใช้ฟรี</li>
+    <li><b>โหมดโต้ตอบ</b> <code>&gt;&gt;&gt;</code> ไว้ทดลอง · <b>ไฟล์ <code>.py</code></b> ไว้เก็บโปรแกรม</li>
+    <li>Python ทำงาน <b>จากบนลงล่าง ทีละบรรทัด</b></li>
+    <li><code>print("ข้อความ")</code> ใช้แสดงข้อความบนหน้าจอ</li>
+  </ul>
+  <div class="foot"><span class="course">Python พื้นฐาน (204101)</span><span>บทที่ 00 · 14</span></div>
+</section>
+
+<!-- 15 ปิด -->
+<section class="slide section">
+  <div class="num">01</div>
+  <h1>บทต่อไป<br>แสดงผลด้วย print() และ comment</h1>
+  <p class="small" style="color:var(--purple-100);margin-top:40px">สื่อการสอนนี้จัดทำขึ้นโดยอิสระ ไม่มีความเกี่ยวข้องกับ และไม่ได้รับการรับรองจาก Python Software Foundation</p>
+  <div class="foot"><span class="course">© 2026 นายอธิภัทร สุตธรรม</span><span>เนื้อหา CC BY 4.0 · โค้ด MIT</span></div>
+</section>
+
+<script>
+  const s = new URLSearchParams(location.search).get("s");
+  if (s) {
+    document.body.classList.add("single");
+    document.querySelectorAll(".slide")[Number(s) - 1].classList.add("on");
+  }
+</script>
+</body>
+</html>

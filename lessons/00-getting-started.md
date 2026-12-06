@@ -268,4 +268,4 @@ NameError: name 'สวัสดี' is not defined
 บทต่อไป: **บทที่ 01 — แสดงผลด้วย `print()` และ comment**
 
 ---
-© 2026 [ชื่อผู้จัดทำ] — เนื้อหา CC BY 4.0 / โค้ด MIT License
+© 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

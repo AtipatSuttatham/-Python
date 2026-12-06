@@ -8,9 +8,9 @@
 
 | สื่อ | ผู้สร้าง | แหล่งที่มา | สัญญาอนุญาต | ใช้ในไฟล์ |
 |---|---|---|---|---|
-| ฟอนต์ Sarabun | The Sarabun Project Authors | https://github.com/cadsondemak/Sarabun (ดาวน์โหลดผ่าน github.com/google/fonts) | SIL Open Font License 1.1 — [assets/fonts/OFL-Sarabun.txt](assets/fonts/OFL-Sarabun.txt) | สไลด์, รูปสรุป |
-| ฟอนต์ JetBrains Mono | The JetBrains Mono Project Authors | https://github.com/JetBrains/JetBrainsMono (ดาวน์โหลดผ่าน github.com/google/fonts) | SIL Open Font License 1.1 — [assets/fonts/OFL-JetBrainsMono.txt](assets/fonts/OFL-JetBrainsMono.txt) | โค้ดในสไลด์, รูปสรุป |
-| เสียงพากย์ในวิดีโอ | สร้างด้วย Azure AI Speech (เสียง th-TH-NiwatNeural) จากบทพูดที่เขียนเองใน `videos/` | https://azure.microsoft.com/products/ai-services/text-to-speech | ใช้ตามข้อกำหนดบริการของ Microsoft Azure | วิดีโอทุกคลิป |
+| ฟอนต์ IBM Plex Sans Thai | IBM Corp. | https://github.com/IBM/plex (ดาวน์โหลดผ่าน github.com/google/fonts) | SIL Open Font License 1.1 — [assets/fonts/OFL-IBMPlexSansThai.txt](assets/fonts/OFL-IBMPlexSansThai.txt) | ข้อความในสไลด์และรูปสรุป |
+| ฟอนต์ IBM Plex Mono | IBM Corp. | https://github.com/IBM/plex (ดาวน์โหลดผ่าน github.com/google/fonts) | SIL Open Font License 1.1 — [assets/fonts/OFL-IBMPlexMono.txt](assets/fonts/OFL-IBMPlexMono.txt) | โค้ดในสไลด์และรูปสรุป |
+| เสียงพากย์ในวิดีโอ | สร้างด้วย AI: Azure AI Speech (เสียง en-US-Andrew:DragonHDLatestNeural พูดภาษาไทย) จากบทพูดที่เขียนเองใน `videos/` | https://azure.microsoft.com/products/ai-services/text-to-speech | ใช้ตามข้อกำหนดบริการของ Microsoft Azure และ Microsoft Enterprise AI Services Code of Conduct (ต้องแจ้งผู้ชมว่าเป็นเสียง AI) | วิดีโอทุกคลิป |
 
 ## เครื่องมือที่ใช้ผลิตสื่อ (ไม่ได้แจกจ่ายในโครงการ)
 

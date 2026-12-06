@@ -16,46 +16,46 @@ import wave
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from xml.sax.saxutils import escape  # noqa: E402
+
 from tts import synthesize  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-VOICE = "th-TH-NiwatNeural"
-RATE = {"1": "-5%", "2": "0%"}
+VOICE = "en-US-Andrew:DragonHDLatestNeural"   # เสียง HD พูดหลายภาษา สั่งให้พูดไทยใน tts.py
+RATE = {"1": "0%", "2": "0%"}
+PAUSE_MS = 300   # ช่วงหยุดตรงช่องว่างระหว่างวลีในบทพูด (ผู้จัดทำเลือก 6 ธ.ค. 2026)
 MAX_SECONDS = {"2": 300}
 LEAD_IN, GAP_LINE, GAP_SLIDE, TAIL = 0.8, 0.30, 0.90, 1.5
 SR = 24000
 
 # คำที่ต้องปรับให้เสียงอ่านถูก (ใช้เฉพาะตอนสร้างเสียง ซับไตเติลยังแสดงตามบทพูด)
+# เขียนคำอ่านเป็นภาษาไทย หรือใส่ {en:...} ให้อ่านเป็นภาษาอังกฤษ
+# คำอังกฤษที่ไม่อยู่ในตารางนี้ จะถูกอ่านเป็นภาษาอังกฤษตามที่เขียนอยู่แล้ว (ดู to_ssml)
+# ห้ามเขียนคำอังกฤษเป็นตัวอักษรไทย เช่น "ไพธอน" เพราะเสียง Andrew จะอ่านเป็น "ไพ-ทะ-นอน"
 PRONOUNCE = [
-    (r"python\.org/downloads", "ไพธอน ดอท โอ อาร์ จี ทับ ดาวน์โหลดส์"),
-    (r"Add python\.exe to PATH", "แอด ไพธอน ดอท อีเอ็กซ์อี ทู พาธ"),
-    (r"Add to PATH", "แอด ทู พาธ"),
-    (r"about_me\.py", "อะเบาต์ มี ดอท พีวาย"),
-    (r"hello\.py", "เฮลโล ดอท พีวาย"),
-    (r"\.pkg", "ดอท พีเคจี"),
-    (r"\.py", "ดอท พีวาย"),
+    (r"python\.org/downloads", "{en:python dot org slash downloads}"),
+    (r"Add python\.exe to PATH", "{en:Add python dot exe to PATH}"),
+    (r"about_me\.py", "{en:about me dot P Y}"),
+    (r"hello\.py", "{en:hello dot P Y}"),
+    (r"\.pkg", "{en:dot P K G}"),
+    (r"\.py", "{en:dot P Y}"),
     (r"3\.13\.7", "สาม จุด สิบสาม จุด เจ็ด"),
     (r"3\.12", "สาม จุด สิบสอง"),
     (r"25\.0", "ยี่สิบห้า จุด ศูนย์"),
     (r"204101", "สอง ศูนย์ สี่ หนึ่ง ศูนย์ หนึ่ง"),
-    (r"exit\(\)", "เอ็กซิต วงเล็บเปิดปิด"),
-    (r"(?i)python3", "ไพธอน สาม"),
-    (r"(?i)python", "ไพธอน"),
-    (r"SyntaxError", "ซินแท็กซ์ เออเร่อร์"),
-    (r"NameError", "เนม เออเร่อร์"),
-    (r"(?i)\berror\b", "เออเร่อร์"),
-    (r"IDLE", "ไอเดิล"),
-    (r"VS Code", "วีเอส โค้ด"),
-    (r"PowerShell", "พาวเวอร์เชลล์"),
-    (r"macOS", "แมคโอเอส"),
-    (r"Linux", "ลินุกซ์"),
-    (r"Windows", "วินโดวส์"),
-    (r"Ctrl Alt T", "คอนโทรล ออลต์ ที"),
-    (r"Cmd", "คอมมานด์"),
-    (r"F5", "เอฟห้า"),
-    (r"(?<![A-Za-z])cd(?![A-Za-z])", "ซีดี"),
-    (r"(?<![A-Za-z.])py(?![A-Za-z])", "พีวาย"),
-    (r"print", "พรินต์"),
+    (r"exit\(\)", "{en:exit} วงเล็บเปิดปิด"),
+    (r"(?i)python3", "{en:python three}"),
+    (r"SyntaxError", "{en:syntax error}"),
+    (r"NameError", "{en:name error}"),
+    (r"macOS", "{en:mac O S}"),
+    (r"Ctrl Alt T", "{en:control alt T}"),
+    (r"Ctrl", "{en:control}"),
+    (r"Cmd", "{en:command}"),
+    (r"F5", "{en:F five}"),
+    (r"IDLE", "{en:idle}"),
+    (r"(?<![A-Za-z])ls(?![A-Za-z])", "{en:L S}"),
+    (r"(?<![A-Za-z])cd(?![A-Za-z])", "{en:C D}"),
+    (r"(?<![A-Za-z.])py(?![A-Za-z])", "{en:P Y}"),
 ]
 
 
@@ -71,10 +71,46 @@ def find_ffmpeg():
 FFMPEG = find_ffmpeg()
 
 
+NBSP = " "              # ช่องว่างที่ไม่ใส่ช่วงหยุด
+OPEN, CLOSE = "", ""  # ครอบคำอ่านภาษาไทยจาก PRONOUNCE ไว้ชั่วคราว
+EN_OPEN, EN_CLOSE = "", ""  # ครอบช่วงที่ต้องอ่านเป็นภาษาอังกฤษ
+LATIN_RUN = re.compile(r"[A-Za-z][A-Za-z0-9_.'-]*(?: +[A-Za-z0-9][A-Za-z0-9_.'-]*)*")
+
+
 def spoken(text):
+    """แทนคำจาก PRONOUNCE แล้วครอบคำอังกฤษทุกช่วงด้วย EN_OPEN/EN_CLOSE"""
     for pat, rep in PRONOUNCE:
-        text = re.sub(pat, rep, text)
-    return text
+        rep = re.sub(r"\{en:([^}]*)\}", lambda m: EN_OPEN + m.group(1).replace(" ", NBSP) + EN_CLOSE, rep)
+        rep = re.sub(r" (?![^]*)", NBSP, rep)   # ช่องว่างในคำอ่านภาษาไทยก็ไม่หยุด
+        text = re.sub(pat, lambda m, r=rep: OPEN + r + CLOSE, text)
+    # คำอังกฤษที่เหลือ (นอกช่วงที่ครอบแล้ว) ให้อ่านเป็นภาษาอังกฤษ
+    out = []
+    for i, chunk in enumerate(re.split(r"([^]*)", text)):
+        out.append(chunk if i % 2 else LATIN_RUN.sub(lambda m: EN_OPEN + m.group(0) + EN_CLOSE, chunk))
+    return "".join(out)
+
+
+def to_ssml(text):
+    """SSML ส่วนใน <voice>: ภาษาไทยใน <lang th-TH> คำอังกฤษใน <lang en-US>
+    ใส่ <break> ตรงช่องว่างระหว่างวลีภาษาไทยเท่านั้น
+    ไม่ใส่ตรง: ช่องว่างรอบคำอังกฤษ/ตัวเลข/คำอ่านจาก PRONOUNCE, ในคำอ่านเอง และใน "ค่อย ๆ" """
+    latin = r"-A-Za-z0-9()\[\]\"'.,:_/\-"
+    text = re.sub(rf"(?<=[{latin}]) +| +(?=[{latin}])", NBSP, text)
+    text = text.replace(OPEN, "").replace(CLOSE, "")
+    brk = ""
+    text = re.sub(r"(?<!ๆ) +(?!ๆ)", brk, text)
+    segs = []
+    for i, chunk in enumerate(re.split(r"([^]*)", text)):
+        if not chunk.strip(NBSP + " "):
+            if chunk:
+                segs.append((None, chunk))
+            continue
+        segs.append(("en-US" if i % 2 else "th-TH", chunk))
+    ssml = ""
+    for lang, chunk in segs:
+        body = escape(chunk.replace(NBSP, " ")).replace(brk, f'<break time="{PAUSE_MS}ms"/>')
+        ssml += body if lang is None else f'<lang xml:lang="{lang}">{body}</lang>'
+    return ssml
 
 
 def parse_script(path):
@@ -99,7 +135,7 @@ def tts_wav(text, rate):
     wav = cache / f"{key}.wav"
     if not wav.exists():
         mp3 = cache / f"{key}.mp3"
-        synthesize(text, mp3, voice=VOICE, rate=rate)
+        synthesize(text, mp3, voice=VOICE, rate=rate, ssml=True)
         subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", str(mp3),
                         "-ac", "1", "-ar", str(SR), "-sample_fmt", "s16", str(wav)], check=True)
         mp3.unlink()
@@ -131,7 +167,7 @@ def build(lesson, n):
     for i, (slide, lines) in enumerate(segments):
         start = 0.0 if i == 0 else t
         for j, line in enumerate(lines):
-            pcm = tts_wav(spoken(line), RATE[n])
+            pcm = tts_wav(to_ssml(spoken(line)), RATE[n])
             dur = len(pcm) / 2 / SR
             subs.append((t, t + dur, line))
             audio += pcm

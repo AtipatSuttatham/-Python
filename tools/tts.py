@@ -37,12 +37,18 @@ def list_voices(locale="th-TH"):
     return [v for v in voices if v["Locale"] == locale]
 
 
-def synthesize(text_or_ssml_body, out_path, voice=DEFAULT_VOICE, rate="0%"):
-    """text_or_ssml_body: ข้อความธรรมดา หรือ SSML ส่วนใน <voice> ถ้าขึ้นต้นด้วย '<'"""
+def synthesize(text_or_ssml_body, out_path, voice=DEFAULT_VOICE, rate="0%", ssml=None):
+    """text_or_ssml_body: ข้อความธรรมดา หรือ SSML ส่วนใน <voice>
+    ssml=None: ถือเป็น SSML ถ้าขึ้นต้นด้วย '<' / True หรือ False: กำหนดเอง
+    เสียงที่ไม่ใช่เสียงไทย (เช่น en-US-Andrew:DragonHDLatestNeural) จะถูกสั่งให้พูดภาษาไทยด้วย <lang>"""
     key, region = load_env()
     body = text_or_ssml_body
-    if not body.lstrip().startswith("<"):
+    if ssml is None:
+        ssml = body.lstrip().startswith("<")
+    if not ssml:
         body = escape(body)
+    if not voice.startswith("th-TH-") and "<lang" not in body:   # มี <lang> มาเองแล้ว (ไทยปนอังกฤษ) ก็ไม่ครอบซ้ำ
+        body = f'<lang xml:lang="th-TH">{body}</lang>'
     ssml = (
         '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="th-TH">'
         f'<voice name="{voice}"><prosody rate="{rate}">{body}</prosody></voice></speak>'

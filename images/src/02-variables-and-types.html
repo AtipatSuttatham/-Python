@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สรุปบทที่ 02</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — CC BY 4.0 -->
+<style>
+  :root { --u: 48px; --gut: 96px; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  .sheet {
+    position: relative; width: 1080px; height: 1350px; background: var(--paper);
+    padding: var(--u) 64px 0 calc(var(--gut) + 40px);
+    font-size: 29px; line-height: var(--u);
+  }
+  .sheet::before {
+    content: ""; position: absolute; left: 0; right: 0;
+    top: calc(var(--u) * 2); height: calc(var(--u) * 2); background: var(--line-hl);
+  }
+  .sheet > *:not(.gutter):not(.status) { position: relative; }
+  .gutter { top: 0; width: var(--gut); padding-right: 24px; font-size: 20px; height: calc(var(--u) * 27); }
+  .gutter span:first-child { visibility: hidden; }
+  .cmt { font-family: var(--mono); font-size: 22px; color: var(--ink-soft); }
+  h1 { font-size: 66px; line-height: calc(var(--u) * 2); margin: 0 0 var(--u); }
+  h2 { font-size: 32px; line-height: var(--u); }
+  p, li, td { font-size: 29px; line-height: var(--u); }
+  ul.plain li { padding-left: 44px; }
+  ul.plain li::before { left: 2px; top: calc(var(--u) / 2 - 6px); width: 12px; height: 12px; }
+  .row2 { display: grid; grid-template-columns: 1.45fr 1fr; column-gap: calc(var(--u) / 2); }
+  .screen { font-size: 26px; line-height: var(--u); padding: 24px 28px; }
+  .screen .label { font-size: 19px; line-height: var(--u); }
+  td { height: calc(var(--u) - 2px); padding-right: 20px; }
+  .gap { height: var(--u); }
+  table.types td:first-child { width: 150px; }
+  .errname { font-size: 26px; }
+  .status { height: var(--u); font-size: 20px; padding: 0 40px 0 calc(var(--gut) + 40px); gap: 32px; }
+  .status .right { gap: 32px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <p class="cmt"># สรุปบทที่ 02   Python พื้นฐาน 204101</p>
+  <h1>ตัวแปรและชนิดข้อมูล</h1>
+
+  <h2>ตัวแปรคือกล่องที่มีป้ายชื่อ</h2>
+  <div class="row2">
+<div class="screen"><span class="label">โค้ด</span>latte_price = 45
+cups = 3
+print(<span class="s">"รวม"</span>, latte_price * cups)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">รวม 135</span></div>
+  </div>
+  <p class="soft">= ใส่ค่าทางขวาลงตัวแปรทางซ้าย และทำฝั่งขวาก่อนเสมอ</p>
+  <div class="gap"></div>
+
+  <h2>ตั้งชื่อแบบ snake_case บอกว่าเก็บอะไร</h2>
+  <table>
+    <tr><td>ใช้ได้</td><td><code>latte_price</code>&emsp;<code>price_2</code>&emsp;<code>is_open</code></td></tr>
+    <tr><td>ใช้ไม่ได้</td><td><span class="errname">2nd_price</span>&emsp;<span class="errname">my price</span>&emsp;<span class="errname">class</span></td></tr>
+  </table>
+  <div class="gap"></div>
+
+  <h2>ชนิดข้อมูล 4 ชนิด ตรวจด้วย type()</h2>
+  <table class="types">
+    <tr><td><code>int</code></td><td>จำนวนเต็ม</td><td><code>3</code>&emsp;<code>-12</code></td></tr>
+    <tr><td><code>float</code></td><td>ทศนิยม</td><td><code>0.25</code>&emsp;<code>45.0</code></td></tr>
+    <tr><td><code>str</code></td><td>ข้อความใน " "</td><td><code>"ลาเต้"</code>&emsp;<code>"45"</code></td></tr>
+    <tr><td><code>bool</code></td><td>จริงหรือเท็จ</td><td><code>True</code>&emsp;<code>False</code></td></tr>
+  </table>
+  <div class="gap"></div>
+
+  <p><span class="mark"><code>"45" + "45"</code> ได้ <code>4545</code> เพราะเป็นการต่อข้อความ</span></p>
+  <p><code>"ราคา" + 45</code> ได้ <span class="errname">TypeError</span> ให้ใช้ comma แทน</p>
+</div>
+<script>
+  const sheet = document.querySelector(".sheet");
+  const g = document.createElement("div");
+  g.className = "gutter";
+  for (let n = 0; n <= 26; n++) {
+    const sp = document.createElement("span");
+    sp.textContent = n;
+    if (n === 2 || n === 3) sp.className = "cur";
+    g.appendChild(sp);
+  }
+  sheet.prepend(g);
+  const bar = document.createElement("div");
+  bar.className = "status";
+  bar.innerHTML = '<span class="file">02_variables_and_types.py</span><span class="right"><span>Python พื้นฐาน 204101</span><span>CC BY 4.0</span></span>';
+  sheet.appendChild(bar);
+</script>
+</body>
+</html>

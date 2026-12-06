@@ -96,6 +96,7 @@ code, .mono { font-family: var(--mono); font-size: .92em; color: var(--violet); 
 /* ---------- องค์ประกอบ ---------- */
 .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(var(--u) * 2); }
 .cols.wide-left { grid-template-columns: 1.25fr 1fr; }
+.cols.wider-left { grid-template-columns: 1.6fr 1fr; }   /* โค้ดยาว คู่กับผลลัพธ์สั้น */
 .cols.three { grid-template-columns: 1fr 1fr 1fr; column-gap: var(--u); }
 .divided > * + * { border-left: 2px solid var(--rule); padding-left: var(--u); }
 .gap { height: var(--u); }

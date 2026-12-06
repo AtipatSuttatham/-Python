@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 02 ตัวแปรและชนิดข้อมูล — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="02_variables_and_types.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 02<br>ตัวแปรและชนิดข้อมูล</h1>
+  <p class="sub">เก็บค่าไว้ในกล่องที่มีป้ายชื่อ แล้วเรียกใช้ซ้ำได้ทั้งโปรแกรม</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> latte_price = 45<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมาย -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>สร้าง<strong>ตัวแปร</strong> เก็บค่าไว้ แล้วนำไปใช้ซ้ำ</li>
+    <li>ตั้งชื่อตัวแปรให้ถูกกฎและอ่านเข้าใจง่าย</li>
+    <li>เปลี่ยนค่าในตัวแปร และไล่โค้ดว่าตอนนี้ตัวแปรเก็บอะไร</li>
+    <li>แยกชนิดข้อมูล <code>int</code>&emsp;<code>float</code>&emsp;<code>str</code>&emsp;<code>bool</code> และตรวจด้วย <code>type()</code></li>
+  </ul>
+</section>
+
+<!-- 3 ตัวแปรคืออะไร -->
+<section class="slide" data-section="ตัวแปรคืออะไร">
+  <h1>ตัวแปรคือกล่องที่มีป้ายชื่อ</h1>
+  <div class="cols">
+    <div>
+<div class="screen"><span class="label">กำหนดค่า</span>latte_price = 45</div>
+      <div class="gap"></div>
+      <p>อ่านว่า เอา 45 ใส่ลงในกล่องชื่อ <code>latte_price</code></p>
+    </div>
+    <table>
+      <tr><th>ส่วน</th><th>หน้าที่</th></tr>
+      <tr><td><code>latte_price</code></td><td>ชื่อตัวแปร ป้ายบนกล่อง</td></tr>
+      <tr><td><code>=</code></td><td>ใส่ค่าทางขวาลงทางซ้าย</td></tr>
+      <tr><td><code>45</code></td><td>ค่าที่เก็บไว้</td></tr>
+      <tr><td></td><td class="soft"><code>=</code> ไม่ได้แปลว่าเท่ากับ</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 4 ใช้ตัวแปรแทนค่า -->
+<section class="slide" data-section="ตัวแปรคืออะไร">
+  <h1>เขียนค่าครั้งเดียว เรียกใช้ได้ทุกที่</h1>
+<div class="screen"><span class="label">variables.py (ย่อ)</span>latte_price = 45
+cups = 3
+print(<span class="s">"ลาเต้แก้วละ"</span>, latte_price, <span class="s">"บาท"</span>)
+print(<span class="s">"สั่ง"</span>, cups, <span class="s">"แก้ว รวม"</span>, latte_price * cups, <span class="s">"บาท"</span>)
+<span class="label">ผลลัพธ์</span><span class="o">ลาเต้แก้วละ 45 บาท
+สั่ง 3 แก้ว รวม 135 บาท</span></div>
+  <p>ร้านขึ้นราคา แก้บรรทัดแรกบรรทัดเดียว ทุกที่ที่ใช้ <code>latte_price</code> เปลี่ยนตาม</p>
+</section>
+
+<!-- 5 ไม่ใส่ " " -->
+<section class="slide" data-section="ตัวแปรคืออะไร">
+  <h1>เรียกตัวแปร ไม่ต้องใส่ " "</h1>
+  <div class="cols">
+<div class="screen"><span class="label">โค้ด</span>print(latte_price)
+<span class="label">ผลลัพธ์</span><span class="o">45</span></div>
+<div class="screen"><span class="label">โค้ด</span>print(<span class="s">"latte_price"</span>)
+<span class="label">ผลลัพธ์</span><span class="o">latte_price</span></div>
+  </div>
+  <div class="gap"></div>
+  <p><span class="mark">ใส่ " " เมื่อไร Python มองเป็นข้อความทันที</span></p>
+  <p class="soft">และตัวแปรต้องสร้างก่อนใช้ ไม่อย่างนั้นได้ NameError</p>
+</section>
+
+<!-- 6 กฎการตั้งชื่อ -->
+<section class="slide" data-section="ตั้งชื่อตัวแปร">
+  <h1>กฎการตั้งชื่อ ผิดแล้ว Python ไม่ยอม</h1>
+  <table>
+    <tr><th>กฎ</th><th>ใช้ได้</th><th>ใช้ไม่ได้</th></tr>
+    <tr><td>ตัวอักษร ตัวเลข และ <code>_</code></td><td><code>price_2</code></td><td class="errname">price-2</td></tr>
+    <tr><td>ห้ามขึ้นต้นด้วยตัวเลข</td><td><code>second_price</code></td><td class="errname">2nd_price</td></tr>
+    <tr><td>ห้ามมีเว้นวรรค</td><td><code>my_price</code></td><td class="errname">my price</td></tr>
+    <tr><td>ห้ามซ้ำคำสงวน</td><td><code>class_name</code></td><td class="errname">class</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ตัวพิมพ์ใหญ่เล็กต่างกัน <code>price</code>&emsp;<code>Price</code>&emsp;<code>PRICE</code> คือ 3 ตัวแปรที่ไม่เกี่ยวกัน</p>
+  <p class="soft">คำสงวนคือคำสั่งของ Python เอง เช่น True False if for class</p>
+</section>
+
+<!-- 7 ชื่อที่อ่านง่าย -->
+<section class="slide" data-section="ตั้งชื่อตัวแปร">
+  <h1>ชื่อที่ดีบอกว่าเก็บอะไร</h1>
+  <p>ใช้ภาษาอังกฤษตัวเล็ก คั่นคำด้วย <code>_</code> เรียกว่าแบบ <strong>snake_case</strong></p>
+  <div class="gap"></div>
+  <table>
+    <tr><th>ชื่อ</th><th>ความเห็น</th></tr>
+    <tr><td><code>latte_price</code></td><td>ดี บอกชัดว่าเป็นราคาลาเต้</td></tr>
+    <tr><td><code>lp</code></td><td>สั้นเกินไป อีกสัปดาห์อาจจำไม่ได้</td></tr>
+    <tr><td><code>LattePrice</code></td><td>ใช้ได้ แต่ไม่ใช่ธรรมเนียมของตัวแปร</td></tr>
+    <tr><td><code>the_price_of_one_cup_of_iced_latte</code></td><td>ยาวเกินไป พิมพ์ผิดง่าย</td></tr>
+  </table>
+</section>
+
+<!-- 8 เปลี่ยนค่า -->
+<section class="slide" data-section="เปลี่ยนค่าในตัวแปร">
+  <h1>กำหนดค่าใหม่ ค่าเดิมถูกแทนที่</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">reassign.py (ย่อ)</span>croissants = 20
+print(<span class="s">"ตอนเปิดร้าน"</span>, croissants)
+croissants = croissants - 6
+print(<span class="s">"หลังช่วงเช้า"</span>, croissants)
+croissants = croissants + 12
+print(<span class="s">"หลังอบเพิ่ม"</span>, croissants)</div>
+    <div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">ตอนเปิดร้าน 20
+หลังช่วงเช้า 14
+หลังอบเพิ่ม 26</span></div>
+      <div class="gap"></div>
+      <p>เหมือนเทของเก่าออกจากกล่อง แล้วใส่ของใหม่</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 ฝั่งขวาก่อน -->
+<section class="slide" data-section="เปลี่ยนค่าในตัวแปร">
+  <h1>Python ทำฝั่งขวาของ = ก่อนเสมอ</h1>
+<div class="screen"><span class="label">ขายไป 6 ชิ้น</span>croissants = croissants - 6</div>
+  <div class="gap"></div>
+  <ol class="seq">
+    <li>ดูค่าในกล่อง <code>croissants</code> ตอนนี้ ได้ 20</li>
+    <li>คำนวณ 20 − 6 ได้ 14</li>
+    <li>ใส่ 14 กลับลงกล่อง <code>croissants</code> แทนค่าเดิม</li>
+  </ol>
+</section>
+
+<!-- 10 ตารางตัวแปร -->
+<section class="slide" data-section="เปลี่ยนค่าในตัวแปร">
+  <h1>ไล่โค้ดด้วยตารางตัวแปร</h1>
+  <div class="cols">
+    <div>
+<div class="screen"><span class="label">โค้ด</span>a = 5
+b = a + 2
+a = 10
+print(a, b)</div>
+      <div class="gap"></div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">10 7</span></div>
+    </div>
+    <div>
+      <table>
+        <tr><th>บรรทัด</th><th>a</th><th>b</th></tr>
+        <tr><td>1</td><td>5</td><td class="soft">—</td></tr>
+        <tr><td>2</td><td>5</td><td>7</td></tr>
+        <tr><td>3</td><td>10</td><td>7</td></tr>
+        <tr><td>4</td><td>10</td><td>7</td></tr>
+      </table>
+      <div class="gap"></div>
+      <p><code>b</code> เก็บผลลัพธ์ 7 ไว้แล้ว</p>
+      <p>ไม่เปลี่ยนตาม <code>a</code></p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 ชนิดข้อมูล 4 ชนิด -->
+<section class="slide" data-section="ชนิดข้อมูล">
+  <h1>ชนิดข้อมูล 4 ชนิดแรก</h1>
+  <table>
+    <tr><th>ชนิด</th><th>เก็บอะไร</th><th>ตัวอย่าง</th></tr>
+    <tr><td><code>int</code></td><td>จำนวนเต็ม บวก ลบ หรือศูนย์</td><td><code>3</code>&emsp;<code>-12</code>&emsp;<code>0</code></td></tr>
+    <tr><td><code>float</code></td><td>จำนวนที่มีทศนิยม</td><td><code>0.25</code>&emsp;<code>45.0</code></td></tr>
+    <tr><td><code>str</code></td><td>ข้อความ อยู่ใน " "</td><td><code>"ลาเต้"</code>&emsp;<code>"45"</code></td></tr>
+    <tr><td><code>bool</code></td><td>จริงหรือเท็จ มีแค่ 2 ค่า</td><td><code>True</code>&emsp;<code>False</code></td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ชนิดบอก Python ว่าทำอะไรกับค่านั้นได้บ้าง</p>
+</section>
+
+<!-- 12 type() -->
+<section class="slide" data-section="ชนิดข้อมูล">
+  <h1>ถามชนิดของค่าด้วย type()</h1>
+  <div class="cols">
+    <div>
+<div class="screen"><span class="label">data_types.py (ย่อ)</span>cups = 3
+weight = 0.25
+menu = <span class="s">"ลาเต้เย็น"</span>
+is_member = True</div>
+      <div class="gap"></div>
+      <p>แล้ว <code>print(cups, type(cups))</code></p>
+      <p>ทำแบบนี้ทีละตัว</p>
+    </div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">3 &lt;class 'int'&gt;
+0.25 &lt;class 'float'&gt;
+ลาเต้เย็น &lt;class 'str'&gt;
+True &lt;class 'bool'&gt;</span></div>
+  </div>
+</section>
+
+<!-- 13 int float -->
+<section class="slide" data-section="ชนิดข้อมูล">
+  <h1>int และ float ตัวเลขสองแบบ</h1>
+  <ul class="plain">
+    <li>มีจุดทศนิยมเป็น <code>float</code> เสมอ แม้เป็น <code>45.0</code></li>
+    <li>เลขยาวใส่ <code>_</code> คั่นหลักได้ เช่น <code>1_000_000</code> ห้ามใช้ <code>,</code></li>
+    <li><code>int</code> คำนวณกับ <code>float</code> ได้ผลเป็น <code>float</code></li>
+  </ul>
+  <div class="gap"></div>
+  <div class="cols">
+<div class="screen"><span class="label">โค้ด</span>print(0.1 + 0.2)
+<span class="label">ผลลัพธ์</span><span class="o">0.30000000000000004</span></div>
+    <div>
+      <p>ทศนิยมบางตัวไม่เป๊ะ</p>
+      <p>เป็นธรรมชาติของคอมพิวเตอร์</p>
+      <p class="soft">บทที่ 05 จะจัดรูปแบบทศนิยมได้</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 str -->
+<section class="slide" data-section="ชนิดข้อมูล">
+  <h1>"45" เป็นข้อความ ไม่ใช่ตัวเลข</h1>
+  <div class="cols">
+<div class="screen"><span class="label">join_text.py</span>first = <span class="s">"ลาเต้"</span>
+second = <span class="s">"เย็น"</span>
+print(first + second)
+print(45 + 45)
+print(<span class="s">"45"</span> + <span class="s">"45"</span>)
+print(45 + 0.5)</div>
+    <div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">ลาเต้เย็น
+90
+4545
+45.5</span></div>
+      <div class="gap"></div>
+      <p><code>"ราคา" + 45</code> ได้ <code>TypeError</code></p>
+      <p class="soft">ตอนนี้ใช้ comma คั่นแทน</p>
+    </div>
+  </div>
+  <p><span class="mark">+ ระหว่างข้อความ คือนำมาต่อกัน</span> ไม่มีเว้นวรรคให้</p>
+</section>
+
+<!-- 15 bool -->
+<section class="slide" data-section="ชนิดข้อมูล">
+  <h1>bool มีแค่ True กับ False</h1>
+  <div class="cols">
+<div class="screen"><span class="label">ใช่หรือไม่ใช่</span>is_member = True
+is_open = False</div>
+    <ul class="plain">
+      <li>ขึ้นต้นตัวใหญ่ ไม่มี " "</li>
+      <li>ตั้งชื่อเป็นคำถาม</li>
+      <li><code>is_open</code>&emsp;<code>has_stock</code></li>
+    </ul>
+  </div>
+  <div class="gap"></div>
+  <p>บทที่ 03 ได้ <code>bool</code> จากการเปรียบเทียบ บทที่ 06 ใช้ให้โปรแกรมตัดสินใจ</p>
+</section>
+
+<!-- 16 ชนิดอยู่ที่ค่า -->
+<section class="slide" data-section="ชนิดข้อมูล">
+  <h1>ชนิดอยู่ที่ค่า ไม่ได้อยู่ที่ชื่อ</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">โค้ด</span>x = 7
+print(x, type(x))
+x = <span class="s">"เจ็ด"</span>
+print(x, type(x))</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">7 &lt;class 'int'&gt;
+เจ็ด &lt;class 'str'&gt;</span></div>
+  </div>
+  <div class="gap"></div>
+  <p>ทำได้ แต่ไม่ควรทำ ให้หนึ่งตัวแปรเก็บเรื่องเดียว ชนิดเดียว</p>
+</section>
+
+<!-- 17 error ที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>error ที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>โค้ดที่ผิด</th><th>Python บอกว่า</th><th>แก้เป็น</th></tr>
+    <tr><td><code>print(late_price)</code></td><td class="errname">NameError</td><td>สะกดให้ตรง สร้างก่อนใช้</td></tr>
+    <tr><td><code>2nd_price = 45</code></td><td class="errname">invalid decimal literal</td><td><code>price_2</code></td></tr>
+    <tr><td><code>my price = 45</code></td><td class="errname">invalid syntax</td><td><code>my_price</code></td></tr>
+    <tr><td><code>class = "ม.4"</code></td><td class="errname">invalid syntax</td><td><code>class_name</code></td></tr>
+    <tr><td><code>is_open = true</code></td><td class="errname">NameError</td><td><code>True</code> ตัวใหญ่</td></tr>
+    <tr><td><code>"ราคา " + price</code></td><td class="errname">TypeError</td><td>ใช้ <code>,</code> แทน <code>+</code></td></tr>
+  </table>
+</section>
+
+<!-- 18 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>ตารางตัวแปร</h2>
+      <p>ไล่ค่าตัวแปร</p>
+      <p>ทีละบรรทัด</p>
+      <p>แล้วทายผลลัพธ์</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>ซ่อมป้ายร้านขนม</h2>
+      <p>ป้ายร้านขนมไทย</p>
+      <p>มี error 4 จุด</p>
+      <p>แก้ทีละจุด</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>ค่าทริปทะเล</h2>
+      <p>เก็บข้อมูลในตัวแปร</p>
+      <p>แก้แค่จำนวนคน</p>
+      <p>ยอดรวมเปลี่ยนตาม</p>
+    </div>
+  </div>
+</section>
+
+<!-- 19 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 02</h1>
+  <ul class="plain">
+    <li><code>name = value</code> ใส่ค่าทางขวาลงตัวแปรทางซ้าย ฝั่งขวาทำก่อน</li>
+    <li>ชื่อตัวแปรแบบ snake_case ไม่ขึ้นต้นด้วยตัวเลข ไม่เว้นวรรค</li>
+    <li>กำหนดค่าใหม่แทนที่ค่าเดิม ไล่โค้ดด้วยตารางตัวแปร</li>
+    <li><code>int</code>&emsp;<code>float</code>&emsp;<code>str</code>&emsp;<code>bool</code> ตรวจชนิดด้วย <code>type()</code></li>
+    <li><code>"45"</code> เป็นข้อความ <code>+</code> ระหว่างข้อความคือการต่อกัน</li>
+  </ul>
+</section>
+
+<!-- 20 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="บทต่อไป">
+  <p class="course"># บทต่อไป</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 03<br>ตัวดำเนินการ</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนจนจบบทนี้</p>
+  <div class="gap"></div><div class="gap"></div>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+  <p class="course">เนื้อหา CC BY 4.0   โค้ด MIT License</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

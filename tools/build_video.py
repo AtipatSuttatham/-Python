@@ -42,6 +42,13 @@ PRONOUNCE = [
     (r"3\.13\.7", "สาม จุด สิบสาม จุด เจ็ด"),
     (r"3\.12", "สาม จุด สิบสอง"),
     (r"25\.0", "ยี่สิบห้า จุด ศูนย์"),
+    (r"299\.5", "สองร้อยเก้าสิบเก้า จุด ห้า"),
+    (r"45\.0", "สี่สิบห้า จุด ศูนย์"),
+    (r"0\.25", "ศูนย์ จุด สอง ห้า"),
+    (r"0\.1", "ศูนย์ จุด หนึ่ง"),
+    (r"0\.2", "ศูนย์ จุด สอง"),
+    (r"0\.5", "ศูนย์ จุด ห้า"),
+    (r"(?<![A-Za-z])str(?![A-Za-z])", "{en:string}"),
     (r"204101", "สอง ศูนย์ สี่ หนึ่ง ศูนย์ หนึ่ง"),
     (r"exit\(\)", "{en:exit} วงเล็บเปิดปิด"),
     (r"(?i)python3", "{en:python three}"),
@@ -110,6 +117,8 @@ def to_ssml(text):
     ssml = ""
     for lang, chunk in segs:
         body = escape(chunk.replace(NBSP, " ")).replace(brk, f'<break time="{PAUSE_MS}ms"/>')
+        if lang == "en-US":
+            body = body.replace("_", " ")   # latte_price อ่านว่า latte price
         ssml += body if lang is None else f'<lang xml:lang="{lang}">{body}</lang>'
     return ssml
 

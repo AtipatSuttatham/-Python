@@ -122,6 +122,7 @@ ul.plain li::before { content: ""; position: absolute; left: 4px; top: calc(var(
 .screen .o { color: var(--out); }
 .screen .s { color: var(--str); }
 .screen .e { color: #FF9AAA; }
+.screen .c { color: var(--screen-dim); }   /* comment ในโค้ด */
 
 /* หน้าต่างโปรแกรมแบบย่อ (วาดเอง ไม่มีโลโก้) */
 .win {

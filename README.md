@@ -52,7 +52,7 @@
 | บท | หัวข้อ | สถานะ |
 |---|---|---|
 | 00 | [เริ่มต้นกับ Python](lessons/00-getting-started.md) · [สไลด์](slides/00-getting-started.pdf) · [สรุป](summaries/00-getting-started.md) | ✅ พร้อมใช้ (รออัปโหลดวิดีโอ) |
-| 01 | แสดงผลด้วย `print()` และ comment | กำลังจัดทำ |
+| 01 | [แสดงผลด้วย `print()` และ comment](lessons/01-print-and-comments.md) · [สไลด์](slides/01-print-and-comments.pdf) · [สรุป](summaries/01-print-and-comments.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 02 | ตัวแปรและชนิดข้อมูล | กำลังจัดทำ |
 | 03 | ตัวดำเนินการ | กำลังจัดทำ |
 | 04 | รับข้อมูลด้วย `input()` | กำลังจัดทำ |

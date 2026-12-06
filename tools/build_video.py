@@ -47,6 +47,7 @@ PRONOUNCE = [
     (r"(?i)python3", "{en:python three}"),
     (r"SyntaxError", "{en:syntax error}"),
     (r"NameError", "{en:name error}"),
+    (r"TypeError", "{en:type error}"),
     (r"macOS", "{en:mac O S}"),
     (r"Ctrl Alt T", "{en:control alt T}"),
     (r"Ctrl", "{en:control}"),

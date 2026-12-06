@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 01 แสดงผลด้วย print() และ comment — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="01_print_and_comments.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 01<br>print() และ comment</h1>
+  <p class="sub">แสดงผลได้หลายแบบ อธิบายโค้ดให้คนอ่าน และไล่โค้ดทีละบรรทัด</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> print("ลาเต้", 45, "บาท")<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมาย -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>ใช้ <code>print()</code> แสดงข้อความ ตัวเลข และผลคำนวณ</li>
+    <li>จัดรูปแบบผลลัพธ์ด้วยบรรทัดว่าง <code>sep</code> และ <code>end</code></li>
+    <li>เขียน <strong>comment</strong> อธิบายโค้ด และปิดบางบรรทัดชั่วคราว</li>
+    <li>ไล่โค้ดทีละบรรทัด และรู้ว่า error ทำให้โปรแกรมหยุดตรงไหน</li>
+  </ul>
+</section>
+
+<!-- 3 ทบทวน print -->
+<section class="slide" data-section="ทบทวน print()">
+  <h1>print() คือป้ายประกาศหน้าร้าน</h1>
+  <div class="cols">
+    <div>
+<div class="screen"><span class="label">โค้ด</span>print(<span class="s">"ร้านกาแฟบ้านสวน"</span>)</div>
+      <div class="gap"></div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">ร้านกาแฟบ้านสวน</span></div>
+    </div>
+    <table>
+      <tr><th>ส่วน</th><th>หน้าที่</th></tr>
+      <tr><td><code>print</code></td><td>ชื่อคำสั่ง พิมพ์ตัวเล็กทั้งหมด</td></tr>
+      <tr><td><code>( )</code></td><td>ใส่สิ่งที่ต้องการแสดง</td></tr>
+      <tr><td><code>" "</code></td><td>บอกว่านี่คือข้อความ</td></tr>
+      <tr><td></td><td class="soft">print 1 ครั้ง ได้ 1 บรรทัด</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 4 เครื่องหมายคำพูด -->
+<section class="slide" data-section="เครื่องหมายคำพูด">
+  <h1>ใช้ " " หรือ ' ' ก็ได้ ขอให้เปิดปิดเหมือนกัน</h1>
+<div class="screen"><span class="label">print_text.py</span>print(<span class="s">"ร้านกาแฟบ้านสวน"</span>)
+print(<span class="s">'เปิดทุกวัน 7 โมงเช้า'</span>)
+print(<span class="s">'ป้ายหน้าร้านเขียนว่า "ยินดีต้อนรับ"'</span>)</div>
+  <div class="gap"></div>
+  <div class="cols">
+<div class="screen"><span class="label">ผลลัพธ์บรรทัดที่ 3</span><span class="o">ป้ายหน้าร้านเขียนว่า "ยินดีต้อนรับ"</span></div>
+    <div>
+      <p>ข้อความมี <code>"</code> อยู่ข้างใน</p>
+      <p>ให้ครอบด้วย <code>' '</code> แทน</p>
+      <p class="soft">คอร์สนี้ใช้ <code>" "</code> เป็นหลัก</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ตัวเลขและผลคำนวณ -->
+<section class="slide" data-section="ตัวเลขและผลคำนวณ">
+  <h1>ใน " " แสดงตามตัวอักษร นอก " " คำนวณก่อน</h1>
+  <div class="cols">
+<div class="screen"><span class="label">โค้ด</span>print(45)
+print(45 + 20)
+print(<span class="s">"45 + 20"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">45
+65
+45 + 20</span></div>
+  </div>
+  <div class="gap"></div>
+  <table>
+    <tr><th>โค้ด</th><th>Python เข้าใจว่า</th></tr>
+    <tr><td><code>print(45 + 20)</code></td><td>ให้คำนวณ 45 บวก 20</td></tr>
+    <tr><td><code>print("45 + 20")</code></td><td><span class="mark">ข้อความ แสดงตามตัวอักษร ไม่คำนวณ</span></td></tr>
+  </table>
+</section>
+
+<!-- 6 หลายค่า -->
+<section class="slide" data-section="หลายค่าในคำสั่งเดียว">
+  <h1>หลายค่าในคำสั่งเดียว คั่นด้วย comma</h1>
+<div class="screen"><span class="label">print_values.py</span>print(<span class="s">"ลาเต้เย็น"</span>, 45, <span class="s">"บาท"</span>)
+print(<span class="s">"ลาเต้ 2 แก้ว ราคา"</span>, 45 * 2, <span class="s">"บาท"</span>)</div>
+  <div class="gap"></div>
+  <div class="cols">
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">ลาเต้เย็น 45 บาท
+ลาเต้ 2 แก้ว ราคา 90 บาท</span></div>
+    <div>
+      <p>แสดงทุกค่าในบรรทัดเดียว</p>
+      <p>เว้นวรรคคั่นให้เองอัตโนมัติ</p>
+      <p class="soft">เหมาะกับชื่อสินค้าคู่กับราคา</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 บรรทัดว่างและ sep -->
+<section class="slide" data-section="บรรทัดว่างและ sep">
+  <h1>บรรทัดว่าง และเปลี่ยนตัวคั่นด้วย sep</h1>
+  <div class="cols">
+<div class="screen"><span class="label">โค้ด</span>print(<span class="s">"เมนูวันนี้"</span>)
+print()
+print(<span class="s">"กาแฟ"</span>, <span class="s">"ชา"</span>, <span class="s">"โกโก้"</span>, sep=<span class="s">" / "</span>)
+print(<span class="s">"วันที่"</span>, 6, 12, 2026, sep=<span class="s">"-"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">เมนูวันนี้
+
+กาแฟ / ชา / โกโก้
+วันที่-6-12-2026</span></div>
+  </div>
+  <div class="gap"></div>
+  <p><code>print()</code> เปล่า ๆ ได้บรรทัดว่าง 1 บรรทัด</p>
+  <p><code>sep</code> ย่อมาจาก separator เปลี่ยนตัวคั่นจากเว้นวรรคเป็นอย่างอื่น</p>
+</section>
+
+<!-- 8 end -->
+<section class="slide" data-section="end">
+  <h1>end="" แสดงเสร็จแล้วไม่ขึ้นบรรทัดใหม่</h1>
+  <div class="cols">
+<div class="screen"><span class="label">โค้ด</span>print(<span class="s">"กำลังชงกาแฟ"</span>, end=<span class="s">""</span>)
+print(<span class="s">"..."</span>, end=<span class="s">""</span>)
+print(<span class="s">"เสร็จแล้ว"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">กำลังชงกาแฟ...เสร็จแล้ว</span></div>
+  </div>
+  <div class="gap"></div>
+  <table>
+    <tr><th>ตั้งค่า</th><th>ปกติเป็น</th><th>เปลี่ยนแล้วได้</th></tr>
+    <tr><td><code>sep=</code></td><td>เว้นวรรค 1 ช่อง</td><td>ตัวคั่นแบบอื่น</td></tr>
+    <tr><td><code>end=</code></td><td>ขึ้นบรรทัดใหม่</td><td>ต่อในบรรทัดเดิม</td></tr>
+  </table>
+  <p class="soft">ทั้งสองตัวต้องอยู่หลังสุดในวงเล็บ และค่าต้องอยู่ใน <code>" "</code></p>
+</section>
+
+<!-- 9 comment -->
+<section class="slide" data-section="comment">
+  <h1>comment คือโน้ตสำหรับคน Python ข้ามไป</h1>
+  <div class="cols wide-left">
+<div class="screen"><span class="label">comments.py</span><span class="c"># ส่วนหัวของใบเสร็จ</span>
+print(<span class="s">"ร้านกาแฟบ้านสวน"</span>)
+print(<span class="s">"ลาเต้เย็น x2"</span>, 45 * 2)
+print(<span class="s">"ครัวซองต์ x1"</span>, 35)  <span class="c"># ราคาเดิม</span>
+<span class="c"># print("โปรโมชันวันพุธ")</span>
+print(<span class="s">"รวม"</span>, 45 * 2 + 35, <span class="s">"บาท"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">ร้านกาแฟบ้านสวน
+ลาเต้เย็น x2 90
+ครัวซองต์ x1 35
+รวม 125 บาท</span></div>
+  </div>
+  <div class="cols three divided">
+    <div><h2>เต็มบรรทัด</h2><p>อธิบายโค้ดข้างล่าง</p></div>
+    <div><h2>ท้ายบรรทัด</h2><p>อธิบายบรรทัดนั้น</p></div>
+    <div><h2>ปิดโค้ด</h2><p>ไม่ลบ แค่ไม่ให้ทำงาน</p></div>
+  </div>
+</section>
+
+<!-- 10 comment ที่ดี + ปุ่มลัด -->
+<section class="slide" data-section="comment">
+  <h1>comment ที่ดีบอกว่าทำไม</h1>
+<div class="screen"><span class="label">บอกสิ่งที่โค้ดไม่ได้บอก</span>print(<span class="s">"รวม"</span>, 125, <span class="s">"บาท"</span>)  <span class="c"># ยังไม่หักส่วนลดสมาชิก</span>
+<span class="label">อ่านโค้ดซ้ำ ไม่ช่วยอะไร</span>print(<span class="s">"รวม"</span>, 125, <span class="s">"บาท"</span>)  <span class="c"># print คำว่า รวม</span></div>
+  <div class="gap"></div>
+  <h2>ใส่หรือเอา # ออกหลายบรรทัดพร้อมกัน</h2>
+  <table>
+    <tr><th>โปรแกรม</th><th>เลือกบรรทัดก่อน แล้ว</th></tr>
+    <tr><td>IDLE</td><td>เมนู Format แล้ว Comment Out Region หรือ Uncomment Region</td></tr>
+    <tr><td>VS Code</td><td><code>Ctrl + /</code> กดซ้ำเพื่อเอาออก <span class="soft">(macOS ใช้ Cmd)</span></td></tr>
+  </table>
+</section>
+
+<!-- 11 ทายผลลัพธ์ -->
+<section class="slide" data-section="ทำงานทีละบรรทัด">
+  <h1>ไล่ทีละบรรทัด แล้วทายผลลัพธ์ก่อนรัน</h1>
+  <div class="cols">
+    <div>
+<div class="screen"><span class="label">โค้ด</span>print(<span class="s">"ก"</span>)
+<span class="c"># print("ข")</span>
+print(<span class="s">"ค"</span>, <span class="s">"ง"</span>, sep=<span class="s">""</span>)
+print(<span class="s">"จ"</span>, end=<span class="s">" "</span>)
+print(<span class="s">"ฉ"</span>)</div>
+    </div>
+    <div>
+    <ol class="seq">
+      <li>แสดง ก แล้วขึ้นบรรทัดใหม่</li>
+      <li>comment ข้ามไป</li>
+      <li>ค กับ ง ติดกัน เพราะ <code>sep=""</code></li>
+      <li>จ ไม่ขึ้นบรรทัด เพราะ <code>end=" "</code></li>
+      <li>ฉ จึงต่อในบรรทัดเดิม</li>
+    </ol>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">ก
+คง
+จ ฉ</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 โหมดโต้ตอบ vs ไฟล์ -->
+<section class="slide" data-section="ทำงานทีละบรรทัด">
+  <h1>ในไฟล์ ต้องสั่ง print() ถึงจะเห็นผล</h1>
+  <div class="cols">
+    <div>
+<div class="screen"><span class="label">โหมดโต้ตอบ</span><span class="p">&gt;&gt;&gt;</span> 25 + 17
+<span class="o">42</span></div>
+      <p>แสดงผลให้ทันที</p>
+    </div>
+    <div>
+<div class="screen"><span class="label">ไฟล์ .py</span>25 + 17
+print(25 + 17)
+<span class="label">ผลลัพธ์</span><span class="o">42</span></div>
+      <p>บรรทัดแรกคำนวณเงียบ ๆ ไม่แสดงอะไร</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 error ตอนทำงาน -->
+<section class="slide" data-section="เมื่อเกิด error">
+  <h1>error ตอนทำงาน หยุดที่บรรทัดที่ผิด</h1>
+  <div class="cols">
+<div class="screen"><span class="label">โค้ด</span>print(<span class="s">"บรรทัดที่ 1"</span>)
+print(<span class="s">"บรรทัดที่ 2"</span>)
+<span class="e">Print</span>(<span class="s">"บรรทัดที่ 3"</span>)
+print(<span class="s">"บรรทัดที่ 4"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">บรรทัดที่ 1
+บรรทัดที่ 2</span>
+<span class="e">  File "...", line 3
+NameError: name 'Print'
+is not defined.
+Did you mean: 'print'?</span></div>
+  </div>
+  <p>บรรทัด 1–2 ทำงานแล้ว บรรทัด 4 ไม่ได้ทำงาน</p>
+  <p><span class="mark">อ่าน error จากบรรทัดล่างสุดก่อน</span> แล้วดู <code>line</code> ว่าผิดที่ไหน</p>
+</section>
+
+<!-- 14 SyntaxError -->
+<section class="slide" data-section="เมื่อเกิด error">
+  <h1>SyntaxError ไม่ทำงานเลยสักบรรทัด</h1>
+  <div class="cols">
+<div class="screen"><span class="label">โค้ด</span>print(<span class="s">"บรรทัดที่ 1"</span>)
+print(<span class="s">"บรรทัดที่ 2"</span>)
+print(<span class="s">"บรรทัดที่ 3"</span>   <span class="c"># ลืม )</span>
+print(<span class="s">"บรรทัดที่ 4"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="e">  File "...", line 3
+SyntaxError:
+'(' was never closed</span></div>
+  </div>
+  <div class="gap"></div>
+  <table>
+    <tr><th>ชนิด error</th><th>เกิดตอนไหน</th><th>บรรทัดก่อนหน้า</th></tr>
+    <tr><td><code>SyntaxError</code></td><td>ตรวจไวยากรณ์ ก่อนเริ่มทำงาน</td><td>ไม่ได้ทำงาน</td></tr>
+    <tr><td>อื่น ๆ เช่น <code>NameError</code></td><td>ตอนทำงานถึงบรรทัดนั้น</td><td>ทำงานไปแล้ว</td></tr>
+  </table>
+</section>
+
+<!-- 15 error ที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>error ที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>โค้ดที่ผิด</th><th>Python บอกว่า</th><th>แก้เป็น</th></tr>
+    <tr><td><code>Print("สวัสดี")</code></td><td class="errname">NameError</td><td><code>print</code> ตัวเล็ก</td></tr>
+    <tr><td><code>print("สวัสดี"</code></td><td class="errname">'(' was never closed</td><td>เติม <code>)</code></td></tr>
+    <tr><td><code>print("สวัสดี')</code></td><td class="errname">unterminated string</td><td>เปิดปิดแบบเดียวกัน</td></tr>
+    <tr><td><code>print("ราคา" 45)</code></td><td class="errname">forgot a comma?</td><td>เติม <code>,</code></td></tr>
+    <tr><td><code>print("ราคา" + 45)</code></td><td class="errname">TypeError</td><td>ใช้ <code>,</code> แทน <code>+</code></td></tr>
+    <tr><td><code>แสดงชื่อร้าน</code></td><td class="errname">NameError</td><td>ใส่ <code>#</code> ข้างหน้า</td></tr>
+  </table>
+</section>
+
+<!-- 16 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>ทายผลลัพธ์</h2>
+      <p>อ่านโค้ด 9 บรรทัด</p>
+      <p>เขียนผลลัพธ์ก่อนรัน</p>
+      <p>แล้วรันเทียบ</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>ซ่อมป้ายร้าน</h2>
+      <p>ป้ายร้านข้าวแกง</p>
+      <p>มี error 4 จุด</p>
+      <p>อ่าน error แล้วแก้ทีละจุด</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>ใบเสร็จน้ำปั่น</h2>
+      <p>ให้ Python คำนวณราคา</p>
+      <p>ใช้ทั้ง <code>sep</code> และ <code>end</code></p>
+    </div>
+  </div>
+</section>
+
+<!-- 17 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 01</h1>
+  <ul class="plain">
+    <li><code>print()</code> แสดงข้อความ ตัวเลข และผลคำนวณ ใน <code>" "</code> แสดงตามตัวอักษร</li>
+    <li>หลายค่าคั่นด้วย <code>,</code> และ <code>print()</code> เปล่า ๆ ได้บรรทัดว่าง</li>
+    <li><code>sep</code> เปลี่ยนตัวคั่น <code>end</code> เปลี่ยนตัวปิดท้าย</li>
+    <li>comment ขึ้นต้นด้วย <code>#</code> ใช้อธิบาย หรือปิดบรรทัดชั่วคราว</li>
+    <li>ทำงานทีละบรรทัด ในไฟล์ต้องใช้ <code>print()</code> และ <code>SyntaxError</code> ไม่ทำงานเลย</li>
+  </ul>
+</section>
+
+<!-- 18 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="บทต่อไป">
+  <p class="course"># บทต่อไป</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 02<br>ตัวแปรและชนิดข้อมูล</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนจนจบบทนี้</p>
+  <div class="gap"></div><div class="gap"></div>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+  <p class="course">เนื้อหา CC BY 4.0   โค้ด MIT License</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

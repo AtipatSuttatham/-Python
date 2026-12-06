@@ -6,59 +6,87 @@
 <link rel="stylesheet" href="../../assets/slides/theme.css">
 <!-- © 2026 นายอธิภัทร สุตธรรม — CC BY 4.0 -->
 <style>
-  body { width: 1080px; height: 1350px; overflow: hidden; background: var(--purple-50); }
-  .poster { width: 1080px; height: 1350px; display: flex; flex-direction: column; }
-  .top { background: linear-gradient(135deg, var(--purple-700), var(--purple-900)); color: #fff; padding: 40px 64px 32px; }
-  .top .badge { font-size: 26px; font-weight: 700; color: var(--purple-200); letter-spacing: .06em; }
-  .top h1 { color: #fff; font-size: 66px; line-height: 1.3; margin: 12px 0 0; }
-  .body { flex: 1; padding: 32px 48px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-content: start; }
-  .box { background: #fff; border-radius: 26px; padding: 20px 28px; border: 2px solid var(--purple-100); box-shadow: 0 14px 30px -22px rgba(46,16,101,.45); }
-  .box.wide { grid-column: 1 / -1; }
-  .box .n { display: inline-flex; width: 48px; height: 48px; border-radius: 14px; background: var(--purple-600); color: #fff; font-weight: 800; font-size: 28px; align-items: center; justify-content: center; margin-right: 14px; vertical-align: middle; }
-  .box h3 { font-size: 31px; font-weight: 700; color: var(--purple-800); display: flex; align-items: center; margin-bottom: 10px; line-height: 1.4; }
-  .box p { font-size: 27px; line-height: 1.5; }
-  .box code { font-size: 26px; }
-  .mini { font-family: var(--mono); background: var(--code-bg); color: var(--code-ink); border-radius: 16px; padding: 18px 22px; font-size: 25px; line-height: 1.55; white-space: pre; margin-top: 12px; }
-  .mini .p { color: #C4B5FD; } .mini .o { color: #A7F3D0; } .mini .s { color: #FCD34D; }
-  .warn { background: #FFFBEB; border-color: var(--amber); }
-  .foot2 { padding: 22px 56px 30px; display: flex; justify-content: space-between; font-size: 22px; color: var(--muted); }
-  .foot2 b { color: var(--purple-700); }
+  :root { --u: 48px; --gut: 96px; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  .sheet {
+    position: relative; width: 1080px; height: 1350px; background: var(--paper);
+    padding: var(--u) 64px 0 calc(var(--gut) + 40px);
+    font-size: 29px; line-height: var(--u);
+  }
+  .sheet::before {
+    content: ""; position: absolute; left: 0; right: 0;
+    top: calc(var(--u) * 2); height: calc(var(--u) * 2); background: var(--line-hl);
+  }
+  .sheet > *:not(.gutter):not(.status) { position: relative; }
+  .gutter { top: 0; width: var(--gut); padding-right: 24px; font-size: 20px; height: calc(var(--u) * 27); }
+  .gutter span:first-child { visibility: hidden; }
+  .cmt { font-family: var(--mono); font-size: 22px; color: var(--ink-soft); }
+  h1 { font-size: 66px; line-height: calc(var(--u) * 2); margin: 0 0 var(--u); }
+  h2 { font-size: 32px; line-height: var(--u); }
+  p, li, td { font-size: 29px; line-height: var(--u); }
+  ol.seq li { padding-left: 56px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1.25fr; column-gap: var(--u); }
+  .screen { font-size: 26px; line-height: var(--u); padding: 24px 28px; }
+  .screen .label { font-size: 19px; line-height: var(--u); }
+  td { height: calc(var(--u) - 2px); padding-right: 20px; }
+  .errname { font-size: 26px; }
+  .gap { height: var(--u); }
+  .status { height: var(--u); font-size: 20px; padding: 0 40px 0 calc(var(--gut) + 40px); gap: 32px; }
+  .status .right { gap: 32px; }
 </style>
 </head>
 <body>
-<div class="poster">
-  <div class="top">
-    <div class="badge">204101 · PYTHON พื้นฐาน · สรุปบทที่ 00</div>
-    <h1>เริ่มต้นกับ Python</h1>
-  </div>
-  <div class="body">
-    <div class="box wide">
-      <h3><span class="n">1</span>โปรแกรม = ลำดับคำสั่ง</h3>
-      <p>เหมือนสูตรอาหาร คอมพิวเตอร์ทำตาม <b>ทีละขั้น</b> และ <b>ตรงตัวอักษร</b></p>
-    </div>
-    <div class="box warn">
-      <h3><span class="n">2</span>ติดตั้ง</h3>
-      <p>python.org (3.12+)<br>Windows: <b>ติ๊ก Add to PATH</b><br>ตรวจ: <code>python --version</code></p>
-    </div>
-    <div class="box">
-      <h3><span class="n">3</span>โหมดโต้ตอบ</h3>
-      <div class="mini"><span class="p">&gt;&gt;&gt;</span> 12 * 30
+<div class="sheet">
+  <p class="cmt"># สรุปบทที่ 00   Python พื้นฐาน 204101</p>
+  <h1>เริ่มต้นกับ Python</h1>
+
+  <h2>โปรแกรมคืออะไร</h2>
+  <p>ลำดับคำสั่งที่คอมพิวเตอร์ทำตามทีละขั้น และ <strong>ตรงตัวอักษร</strong></p>
+  <div class="gap"></div>
+
+  <h2>ติดตั้ง Python 3.12 ขึ้นไป</h2>
+  <ol class="seq">
+    <li>ดาวน์โหลดจาก <code>python.org/downloads</code></li>
+    <li>Windows <span class="mark">ติดตั้ง install manager แล้วพิมพ์ <code>python</code></span></li>
+    <li>ตรวจด้วย <code>python --version</code></li>
+  </ol>
+  <div class="gap"></div>
+
+  <h2>ใช้ Python ได้สองแบบ</h2>
+  <div class="row2">
+<div class="screen"><span class="label">โหมดโต้ตอบ ไว้ทดลอง</span><span class="p">&gt;&gt;&gt;</span> 12 * 30
 <span class="o">360</span>
-<span class="p">&gt;&gt;&gt;</span> 100 / 4
-<span class="o">25.0</span></div>
-    </div>
-    <div class="box wide">
-      <h3><span class="n">4</span>โปรแกรมแรก — ไฟล์ hello.py</h3>
-      <div class="mini">print(<span class="s">"สวัสดี Python!"</span>)
-<span class="o">สวัสดี Python!</span></div>
-      <p style="margin-top:10px">รันด้วย F5 · Python อ่านไฟล์ <b>จากบนลงล่าง ทีละบรรทัด</b></p>
-    </div>
-    <div class="box wide">
-      <h3><span class="n">5</span>Error ที่เจอบ่อย</h3>
-      <p><b>ไม่รู้จัก python</b> → ลืมติ๊ก Add to PATH<br><b>NameError</b> → ลืมใส่ <code>" "</code> รอบข้อความ<br><b>SyntaxError ที่ &gt;&gt;&gt;</b> → พิมพ์ <code>exit()</code> ก่อน<br><b>No such file</b> → <code>cd</code> ไปให้ถูกโฟลเดอร์</p>
-    </div>
+<span class="p">&gt;&gt;&gt;</span> exit()</div>
+<div class="screen"><span class="label">ไฟล์ hello.py ไว้เก็บโปรแกรม</span>print(<span class="s">"สวัสดี"</span>)
+<span class="o">สวัสดี</span>
+<span class="label">รันด้วย F5</span></div>
   </div>
-  <div class="foot2"><span><b>Python พื้นฐาน (204101)</b> · นายอธิภัทร สุตธรรม</span><span>CC BY 4.0</span></div>
+  <p class="soft">Python อ่านไฟล์จากบนลงล่าง ทีละบรรทัด</p>
+  <div class="gap"></div>
+
+  <h2>เจอ error แล้วแก้อย่างไร</h2>
+  <table>
+    <tr><td class="errname">not recognized</td><td>ปิดเทอร์มินัลแล้วเปิดใหม่</td></tr>
+    <tr><td class="errname">SyntaxError</td><td>อยู่ที่ <code>&gt;&gt;&gt;</code> ให้พิมพ์ <code>exit()</code> ก่อน</td></tr>
+    <tr><td class="errname">No such file</td><td>ใช้ <code>cd</code> เข้าโฟลเดอร์ของไฟล์</td></tr>
+    <tr><td class="errname">NameError</td><td>ลืมใส่ <code>" "</code> รอบข้อความ</td></tr>
+  </table>
 </div>
+<script>
+  const sheet = document.querySelector(".sheet");
+  const g = document.createElement("div");
+  g.className = "gutter";
+  for (let n = 0; n <= 26; n++) {
+    const sp = document.createElement("span");
+    sp.textContent = n;
+    if (n === 2 || n === 3) sp.className = "cur";
+    g.appendChild(sp);
+  }
+  sheet.prepend(g);
+  const bar = document.createElement("div");
+  bar.className = "status";
+  bar.innerHTML = '<span class="file">00_getting_started.py</span><span class="right"><span>Python พื้นฐาน 204101</span><span>CC BY 4.0</span></span>';
+  sheet.appendChild(bar);
+</script>
 </body>
 </html>

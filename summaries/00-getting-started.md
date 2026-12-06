@@ -26,7 +26,7 @@
 
 | ระบบ | วิธี |
 |---|---|
-| Windows | ดาวน์โหลดจาก python.org → **ติ๊ก Add python.exe to PATH** → Install Now |
+| Windows | ดาวน์โหลด **Python install manager** จาก python.org → ติดตั้ง → เปิด PowerShell พิมพ์ `python` ครั้งแรก ระบบจะดาวน์โหลดตัวภาษาให้ |
 | macOS | ดาวน์โหลดไฟล์ `.pkg` จาก python.org แล้วติดตั้ง |
 | Linux | ส่วนใหญ่มีมาแล้ว ตรวจเวอร์ชันก่อน |
 
@@ -56,10 +56,11 @@ print("นี่คือโปรแกรมแรกของฉัน")
 
 | อาการ | วิธีแก้ |
 |---|---|
-| ไม่รู้จักคำสั่ง `python` | ติดตั้งใหม่และติ๊ก Add to PATH แล้วเปิดเทอร์มินัลใหม่ |
+| ไม่รู้จักคำสั่ง `python` | ปิดเทอร์มินัลแล้วเปิดใหม่ ถ้ายังไม่หาย เปิดสวิตช์ Python (default) ใน Manage app execution aliases |
 | `SyntaxError` หลังพิมพ์ `python hello.py` ที่ `>>>` | พิมพ์ `exit()` ก่อน |
-| `No such file or directory` | ตรวจชื่อไฟล์ และใช้ `cd` ไปที่โฟลเดอร์ |
+| `No such file or directory` | ใช้ `cd` เข้าโฟลเดอร์ของไฟล์ก่อน (Windows 11 คลิกขวาในโฟลเดอร์ → Open in Terminal) |
 | `NameError` | ลืมใส่ `" "` รอบข้อความ |
+| `SyntaxError: invalid character` | พิมพ์ `( )` และ `" "` ใหม่ด้วยแป้นภาษาอังกฤษ |
 
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

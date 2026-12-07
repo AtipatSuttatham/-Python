@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 06 ตัดสินใจด้วย if — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="06_conditions.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 06<br>ตัดสินใจด้วย if</h1>
+  <p class="sub">ให้โปรแกรมเลือกเองว่าจะทำหรือข้าม</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> if total &gt;= 300:<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมายของบท -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>ทำบางอย่างเฉพาะเมื่อเงื่อนไขเป็นจริงด้วย <code>if</code></li>
+    <li>เลือกสองทางด้วย <code>else</code> และหลายทางด้วย <code>elif</code></li>
+    <li>เข้าใจว่าย่อหน้าบอกอะไรกับ Python</li>
+    <li>เรียงลำดับเงื่อนไขให้ถูก และทดสอบค่าตรงขอบ</li>
+  </ul>
+</section>
+
+<!-- 3 if -->
+<section class="slide" data-section="if">
+  <h1>ถ้าฝนตก ให้หยิบร่ม</h1>
+<div class="screen"><span class="label">รูปแบบ</span>if เงื่อนไข:
+    สิ่งที่จะทำเมื่อเงื่อนไขเป็นจริง</div>
+  <div class="gap"></div>
+  <ul class="plain">
+    <li><code>if</code> ตามด้วยเงื่อนไขที่ได้ True หรือ False</li>
+    <li>เครื่องหมาย <code>:</code> ท้ายบรรทัด</li>
+    <li>บรรทัดถัดมาย่อหน้า 4 เว้นวรรค</li>
+  </ul>
+</section>
+
+<!-- 4 if -->
+<section class="slide" data-section="if">
+  <h1>ย่อหน้าบอกว่าอะไรอยู่ในเงื่อนไข</h1>
+<div class="screen"><span class="label">free_delivery.py</span>total = int(input(<span class="s">"ยอดซื้อ: "</span>))
+if total &gt;= 300:
+<span class="blk">    print(<span class="s">"ส่งฟรี"</span>)
+    print(<span class="s">"แถมคุกกี้ 1 ชิ้น"</span>)</span>print(<span class="s">"ขอบคุณที่อุดหนุน"</span>)</div>
+  <div class="gap"></div>
+  <p>แถบเหลืองคือบล็อกของ if ทำหรือข้ามไปพร้อมกัน</p>
+  <p>บรรทัดสุดท้ายชิดซ้าย อยู่นอกเงื่อนไข ทำงานเสมอ</p>
+</section>
+
+<!-- 5 if -->
+<section class="slide" data-section="if">
+  <h1>จริงก็ทำ เท็จก็ข้าม</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">พิมพ์ 350</span><span class="o">ยอดซื้อ: </span><span class="u">350</span><span class="o">
+ส่งฟรี
+แถมคุกกี้ 1 ชิ้น
+ขอบคุณที่อุดหนุน</span></div>
+<div class="screen"><span class="label">พิมพ์ 120</span><span class="o">ยอดซื้อ: </span><span class="u">120</span><span class="o">
+ขอบคุณที่อุดหนุน</span></div>
+  </div>
+</section>
+
+<!-- 6 else -->
+<section class="slide" data-section="else">
+  <h1>else คือกรณีที่เหลือทั้งหมด</h1>
+<div class="screen"><span class="label">vending.py</span>price = 13
+inserted = int(input(<span class="s">"ใส่เงิน: "</span>))
+if inserted &gt;= price:
+    print(f<span class="s">"รับน้ำได้เลย เงินทอน {inserted - price} บาท"</span>)
+else:
+    print(f<span class="s">"เงินไม่พอ ขาดอีก {price - inserted} บาท"</span>)</div>
+  <p>ใส่ 20 ได้ รับน้ำได้เลย เงินทอน 7 บาท</p>
+  <p>ใส่ 10 ได้ เงินไม่พอ ขาดอีก 3 บาท</p>
+</section>
+
+<!-- 7 elif -->
+<section class="slide" data-section="elif">
+  <h1>หลายทาง ใช้ elif</h1>
+<div class="screen"><span class="label">member_level.py</span>if points &gt;= 500:
+    level = <span class="s">"ทอง"</span>
+elif points &gt;= 200:
+    level = <span class="s">"เงิน"</span>
+elif points &gt;= 50:
+    level = <span class="s">"ทองแดง"</span>
+else:
+    level = <span class="s">"ทั่วไป"</span></div>
+</section>
+
+<!-- 8 elif -->
+<section class="slide" data-section="elif">
+  <h1>มี 250 แต้ม ได้ระดับอะไร</h1>
+  <table>
+    <tr><th>ตรวจจากบนลงล่าง</th><th>ผล</th><th>แล้วทำอะไร</th></tr>
+    <tr><td><code>points &gt;= 500</code></td><td>False</td><td>ไปข้อถัดไป</td></tr>
+    <tr><td><code>points &gt;= 200</code></td><td><span class="mark">True</span></td><td>ได้ระดับเงิน แล้วหยุด</td></tr>
+    <tr><td><code>points &gt;= 50</code></td><td class="soft">ไม่ตรวจ</td><td class="soft">ข้าม ถึงแม้จะจริง</td></tr>
+    <tr><td><code>else</code></td><td class="soft">ไม่ตรวจ</td><td class="soft">ข้าม</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>เจอข้อแรกที่จริง ทำข้อนั้นข้อเดียว</p>
+</section>
+
+<!-- 9 elif -->
+<section class="slide" data-section="elif">
+  <h1>มี 900 แต้ม แต่ได้แค่ทองแดง</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">ลำดับผิด</span>if points &gt;= 50:
+    print(<span class="s">"ทองแดง"</span>)
+elif points &gt;= 500:
+    print(<span class="s">"ทอง"</span>)
+<span class="label">ผลลัพธ์</span><span class="o">ทองแดง</span></div>
+<div class="screen"><span class="label">ลำดับถูก</span>if points &gt;= 500:
+    print(<span class="s">"ทอง"</span>)
+elif points &gt;= 50:
+    print(<span class="s">"ทองแดง"</span>)
+<span class="label">ผลลัพธ์</span><span class="o">ทอง</span></div>
+  </div>
+  <p>ใช้ <code>&gt;=</code> เรียงจากมากไปน้อย</p>
+  <p>ใช้ <code>&lt;=</code> เรียงจากน้อยไปมาก</p>
+</section>
+
+<!-- 10 elif -->
+<section class="slide" data-section="elif">
+  <h1>if หลายตัว ไม่เหมือน elif</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">if สองตัว</span>if points &gt;= 200:
+    print(<span class="s">"ได้ร่ม"</span>)
+if points &gt;= 50:
+    print(<span class="s">"ได้แก้ว"</span>)
+<span class="label">มี 250 แต้ม</span><span class="o">ได้ร่ม
+ได้แก้ว</span></div>
+<div class="screen"><span class="label">if กับ elif</span>if points &gt;= 200:
+    print(<span class="s">"ได้ร่ม"</span>)
+elif points &gt;= 50:
+    print(<span class="s">"ได้แก้ว"</span>)
+<span class="label">มี 250 แต้ม</span><span class="o">ได้ร่ม</span></div>
+  </div>
+  <p>ทุกข้อที่จริง ใช้ if หลายตัว&emsp;ทางเดียว ใช้ elif</p>
+</section>
+
+<!-- 11 รวมเงื่อนไข -->
+<section class="slide" data-section="รวมเงื่อนไข">
+  <h1>ค่าเข้าสวนน้ำ</h1>
+<div class="screen"><span class="label">water_park.py (บางส่วน)</span>if age &lt;= 3 or age &gt;= 60:
+    print(<span class="s">"เข้าฟรี"</span>)
+elif is_student and age &lt;= 22:
+    print(<span class="s">"ค่าเข้า 60 บาท"</span>)
+else:
+    print(<span class="s">"ค่าเข้า 100 บาท"</span>)</div>
+  <div class="gap"></div>
+  <p><code>is_student</code> เป็น bool อยู่แล้ว ไม่ต้องเขียน <code>== True</code></p>
+</section>
+
+<!-- 12 if ซ้อน if -->
+<section class="slide" data-section="if ซ้อน if">
+  <h1>มีน้ำไหม แล้วเงินพอไหม</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">nested.py (บางส่วน)</span>if stock &gt; 0:
+    if inserted &gt;= 13:
+        print(<span class="s">"รับน้ำได้เลย"</span>)
+    else:
+        print(<span class="s">"เงินไม่พอ"</span>)
+else:
+    print(<span class="s">"น้ำหมด"</span>)</div>
+    <div>
+      <p>else เป็นคู่กับ if</p>
+      <p>ที่อยู่แนวเดียวกัน</p>
+      <div class="gap"></div>
+      <p class="soft">ซ้อนหลายชั้นอ่านยาก</p>
+      <p class="soft">ใช้ elif หรือ and ก่อน</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>สั่งเครื่องดื่ม ส่วนที่ 1 หาราคา</h1>
+<div class="screen"><span class="label">drink_order.py</span>menu = input(<span class="s">"เมนู (latte/tea): "</span>).strip().lower()
+is_member = input(<span class="s">"เป็นสมาชิกไหม (y/n): "</span>).strip().lower() == <span class="s">"y"</span>
+if menu == <span class="s">"latte"</span>:
+    price = 45
+elif menu == <span class="s">"tea"</span>:
+    price = 35
+else:
+    price = 0</div>
+</section>
+
+<!-- 14 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>ส่วนที่ 2 เลือกข้อความ</h1>
+<div class="screen"><span class="label">drink_order.py (ต่อ)</span>if price == 0:
+    print(<span class="s">"ไม่มีเมนูนี้"</span>)
+elif is_member:
+    print(f<span class="s">"ราคาสมาชิก {price - 5} บาท"</span>)
+else:
+    print(f<span class="s">"ราคา {price} บาท"</span>)</div>
+  <div class="gap"></div>
+  <p>Latte เป็นสมาชิก ได้ ราคาสมาชิก 40 บาท&emsp;cocoa ได้ ไม่มีเมนูนี้</p>
+</section>
+
+<!-- 15 ทดสอบ -->
+<section class="slide" data-section="ทดสอบ">
+  <h1>ทดสอบค่าตรงขอบเสมอ</h1>
+  <p>เงื่อนไข <code>points &gt;= 200</code></p>
+  <div class="gap"></div>
+  <table>
+    <tr><th>ลองใส่</th><th>ต้องได้</th></tr>
+    <tr><td>199</td><td>ยังไม่ผ่าน</td></tr>
+    <tr><td>200</td><td>ผ่าน เพราะรวมค่าที่เท่ากัน</td></tr>
+    <tr><td>201</td><td>ผ่าน</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>รันให้ครบทุกทาง รวมถึง <code>else</code></p>
+  <p class="soft">ทางที่ไม่เคยรัน อาจมีจุดผิดซ่อนอยู่</p>
+</section>
+
+<!-- 16 ข้อผิดพลาดที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
+    <tr><td><code>if x &gt; 5</code></td><td class="errname">SyntaxError</td><td>ใส่ <code>:</code> ท้ายบรรทัด</td></tr>
+    <tr><td><code>else if x &gt; 3:</code></td><td class="errname">SyntaxError</td><td><code>elif x &gt; 3:</code></td></tr>
+    <tr><td>ไม่ย่อหน้าหลัง if</td><td class="errname">IndentationError</td><td>ย่อหน้า 4 เว้นวรรค</td></tr>
+    <tr><td><code>if x = 5:</code></td><td class="errname">SyntaxError</td><td><code>if x == 5:</code></td></tr>
+    <tr><td><code>a == "y" or "Y"</code></td><td class="soft">จริงเสมอ</td><td><code>a == "y" or a == "Y"</code></td></tr>
+    <tr><td><code>&gt;= 50</code> อยู่บน <code>&gt;= 500</code></td><td class="soft">ได้ระดับผิด</td><td>ข้อที่เข้ายากไว้บนสุด</td></tr>
+  </table>
+</section>
+
+<!-- 17 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>ทายตัวอักษร</h2>
+      <p>if กับ elif</p>
+      <p>แสดงอะไรบ้าง</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>ร้านซักผ้า</h2>
+      <p>จุดผิด 4 จุด</p>
+      <p>ทดสอบค่าตรงขอบ</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>ค่าปรับห้องสมุด</h2>
+      <p>คิดหลายอัตรา</p>
+      <p>มีเพดาน 100 บาท</p>
+    </div>
+  </div>
+</section>
+
+<!-- 18 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 06</h1>
+  <ul class="plain">
+    <li><code>if เงื่อนไข:</code> แล้วย่อหน้าบล็อก 4 เว้นวรรค</li>
+    <li><code>else:</code> คือกรณีที่เหลือทั้งหมด ไม่มีเงื่อนไข</li>
+    <li><code>elif</code> ตรวจจากบนลงล่าง ทำข้อแรกที่จริงข้อเดียว</li>
+    <li><code>if</code> หลายตัวตรวจแยกกัน ทำได้หลายข้อ</li>
+    <li>ทดสอบค่าตรงขอบ และรันให้ครบทุกทาง</li>
+  </ul>
+</section>
+
+<!-- 19 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="บทต่อไป">
+  <p class="course"># บทต่อไป</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 07<br>ลูป for และ while</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนจนจบบทนี้</p>
+  <div class="gap"></div><div class="gap"></div>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+  <p class="course">เนื้อหา CC BY 4.0   โค้ด MIT License</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

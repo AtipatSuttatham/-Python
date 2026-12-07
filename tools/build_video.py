@@ -65,6 +65,8 @@ PRONOUNCE = [
     (r"ZeroDivisionError", "{en:zero division error}"),
     (r"ValueError", "{en:value error}"),
     (r"IndexError", "{en:index error}"),
+    (r"IndentationError", "{en:indentation error}"),
+    (r"(?<![A-Za-z])elif(?![A-Za-z])", "{en:el if}"),
     (r"AttributeError", "{en:attribute error}"),
     (r"macOS", "{en:mac O S}"),
     (r"Ctrl Alt T", "{en:control alt T}"),

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สรุปบทที่ 06</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — CC BY 4.0 -->
+<style>
+  :root { --u: 48px; --gut: 96px; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  .sheet {
+    position: relative; width: 1080px; height: 1350px; background: var(--paper);
+    padding: var(--u) 64px 0 calc(var(--gut) + 40px);
+    font-size: 29px; line-height: var(--u);
+  }
+  .sheet::before {
+    content: ""; position: absolute; left: 0; right: 0;
+    top: calc(var(--u) * 2); height: calc(var(--u) * 2); background: var(--line-hl);
+  }
+  .sheet > *:not(.gutter):not(.status) { position: relative; }
+  .gutter { top: 0; width: var(--gut); padding-right: 24px; font-size: 20px; height: calc(var(--u) * 27); }
+  .gutter span:first-child { visibility: hidden; }
+  .cmt { font-family: var(--mono); font-size: 22px; color: var(--ink-soft); }
+  h1 { font-size: 66px; line-height: calc(var(--u) * 2); margin: 0 0 var(--u); }
+  h2 { font-size: 32px; line-height: var(--u); }
+  p, li, td { font-size: 29px; line-height: var(--u); }
+  ul.plain li { padding-left: 44px; }
+  ul.plain li::before { left: 2px; top: calc(var(--u) / 2 - 6px); width: 12px; height: 12px; }
+  .row2 { display: grid; grid-template-columns: 1.45fr 1fr; column-gap: calc(var(--u) / 2); }
+  .screen { font-size: 26px; line-height: var(--u); padding: 24px 28px; }
+  .screen .label { font-size: 19px; line-height: var(--u); }
+  td { height: calc(var(--u) - 2px); padding-right: 20px; }
+  .gap { height: var(--u); }
+  table.types td:first-child { width: 150px; }
+  .errname { font-size: 26px; }
+  .status { height: var(--u); font-size: 20px; padding: 0 40px 0 calc(var(--gut) + 40px); gap: 32px; }
+  .status .right { gap: 32px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <p class="cmt"># สรุปบทที่ 06   Python พื้นฐาน 204101</p>
+  <h1>ตัดสินใจด้วย if</h1>
+
+  <h2>ตรวจจากบนลงล่าง ทำข้อแรกที่จริง</h2>
+<div class="screen"><span class="label">มี 250 แต้ม ได้ระดับเงิน</span>if points &gt;= 500:
+    level = <span class="s">"ทอง"</span>
+elif points &gt;= 200:
+<span class="blk">    level = <span class="s">"เงิน"</span></span>else:
+    level = <span class="s">"ทั่วไป"</span></div>
+  <p class="soft">ท้ายบรรทัดมี <code>:</code>&emsp;ข้างในย่อหน้า 4 เว้นวรรค</p>
+  <div class="gap"></div>
+
+  <h2>เลือกใช้ให้ถูก</h2>
+  <table>
+    <tr><td><code>if elif else</code></td><td>ทำทางเดียว</td></tr>
+    <tr><td><code>if</code> หลายตัว</td><td>ทำทุกข้อที่จริง</td></tr>
+  </table>
+  <p>ใช้ <code>&gt;=</code> <span class="mark">เรียงจากมากไปน้อย</span></p>
+  <div class="gap"></div>
+
+  <h2>or ต้องเขียนให้ครบสองข้าง</h2>
+  <p class="soft">ผิด&emsp;<code>a == "y" or "Y"</code></p>
+  <p class="soft">ถูก&emsp;<code>a == "y" or a == "Y"</code></p>
+  <div class="gap"></div>
+  <h2>ทดสอบค่าตรงขอบ 199 200 201</h2>
+</div>
+<script>
+  const sheet = document.querySelector(".sheet");
+  const g = document.createElement("div");
+  g.className = "gutter";
+  for (let n = 0; n <= 26; n++) {
+    const sp = document.createElement("span");
+    sp.textContent = n;
+    if (n === 2 || n === 3) sp.className = "cur";
+    g.appendChild(sp);
+  }
+  sheet.prepend(g);
+  const bar = document.createElement("div");
+  bar.className = "status";
+  bar.innerHTML = '<span class="file">06_conditions.py</span><span class="right"><span>Python พื้นฐาน 204101</span><span>CC BY 4.0</span></span>';
+  sheet.appendChild(bar);
+</script>
+</body>
+</html>

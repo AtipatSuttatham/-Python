@@ -175,3 +175,6 @@ tr.join td { border-bottom-color: transparent; }  /* แถวที่ข้อ
 .cells .on b { background: var(--marker); color: var(--screen); }
 .cells i { display: block; height: var(--u); line-height: var(--u); font-style: normal; color: var(--violet); }
 .cells i + i { color: var(--ink-soft); }
+
+/* บล็อกที่ย่อหน้า (บทที่ 06): แถบสีบอกว่าบรรทัดไหนอยู่ในเงื่อนไข */
+.screen .blk { display: block; margin: 0 -24px; padding: 0 24px; background: rgba(255, 232, 115, .15); box-shadow: inset 8px 0 0 var(--marker); }

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 04 รับข้อมูลด้วย input() — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="04_input.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 04<br>รับข้อมูลด้วย input()</h1>
+  <p class="sub">ให้ผู้ใช้เป็นคนบอกค่า แล้วแปลงชนิดให้ถูก</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> name = input("ชื่อของคุณ: ")<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมาย -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>รับข้อมูลจากผู้ใช้ด้วย <code>input()</code> และเก็บไว้ในตัวแปร</li>
+    <li>เข้าใจว่า <code>input()</code> ได้ค่าเป็น <code>str</code> เสมอ</li>
+    <li>แปลงชนิดข้อมูลด้วย <code>int()</code>&emsp;<code>float()</code>&emsp;<code>str()</code></li>
+    <li>เขียนโปรแกรมแบบ รับข้อมูล คำนวณ แสดงผล ได้ครบวงจร</li>
+  </ul>
+</section>
+
+<!-- 3 input ทำงานอย่างไร -->
+<section class="slide" data-section="input()">
+  <h1>input() ถามแล้วรอคำตอบ</h1>
+  <p>เหมือนพนักงานร้านถามว่า "รับอะไรดีครับ" แล้วรอฟัง</p>
+  <div class="gap"></div>
+  <ol class="seq">
+    <li>แสดงข้อความถาม เรียกว่า prompt</li>
+    <li>หยุดรอ จนผู้ใช้พิมพ์แล้วกด Enter</li>
+    <li>ส่งสิ่งที่ผู้ใช้พิมพ์กลับมา</li>
+    <li>เก็บลงตัวแปร แล้วทำงานบรรทัดถัดไป</li>
+  </ol>
+</section>
+
+<!-- 4 greet.py -->
+<section class="slide" data-section="input()">
+  <h1>ทักทายลูกค้าด้วยชื่อ</h1>
+  <div class="screen"><span class="label">greet.py</span>name = input(<span class="s">"ชื่อของคุณ: "</span>)
+print(<span class="s">"สวัสดี"</span>, name)
+print(<span class="s">"ยินดีต้อนรับสู่ร้านกาแฟบ้านสวน"</span>)
+<span class="label">รัน แล้วพิมพ์ กานดา กด Enter</span><span class="o">ชื่อของคุณ: </span><span class="u">กานดา</span>
+<span class="o">สวัสดี กานดา
+ยินดีต้อนรับสู่ร้านกาแฟบ้านสวน</span></div>
+</section>
+
+<!-- 5 ข้อควรรู้ -->
+<section class="slide" data-section="input()">
+  <h1>ใช้ input() ให้ถูกวิธี</h1>
+  <ul class="plain">
+    <li>เว้นวรรคท้ายข้อความถาม <code>"ชื่อของคุณ: "</code> คำตอบจะไม่ติดกับ <code>:</code></li>
+    <li>เก็บผลลงตัวแปรเสมอ ไม่อย่างนั้นคำตอบหายทันที</li>
+    <li>VS Code พิมพ์คำตอบในเทอร์มินัล</li>
+    <li>IDLE พิมพ์คำตอบในหน้าต่าง Shell ที่มี <code>&gt;&gt;&gt;</code></li>
+  </ul>
+</section>
+
+<!-- 6 input_is_text.py -->
+<section class="slide" data-section="input() ได้ข้อความเสมอ">
+  <h1>45 บวก 5 ได้ 455 ?</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">input_is_text.py</span>first = input(<span class="s">"ตัวเลขแรก: "</span>)
+second = input(<span class="s">"ตัวเลขที่สอง: "</span>)
+print(first + second)
+print(type(first))</div>
+<div class="screen"><span class="label">รัน</span><span class="o">ตัวเลขแรก: </span><span class="u">45</span>
+<span class="o">ตัวเลขที่สอง: </span><span class="u">5</span>
+<span class="o">455
+&lt;class 'str'&gt;</span></div>
+  </div>
+</section>
+
+<!-- 7 ได้ str เสมอ -->
+<section class="slide" data-section="input() ได้ข้อความเสมอ">
+  <h1>input() ส่งกลับมาเป็นข้อความ</h1>
+  <table>
+    <tr><th>ผู้ใช้พิมพ์</th><th>ได้ค่า</th><th>ชนิด</th></tr>
+    <tr><td>กานดา</td><td><code>"กานดา"</code></td><td><code>str</code></td></tr>
+    <tr><td>45</td><td><code>"45"</code></td><td><code>str</code></td></tr>
+    <tr><td>0.25</td><td><code>"0.25"</code></td><td><code>str</code></td></tr>
+  </table>
+  <div class="gap"></div>
+  <p><code>"45" + "5"</code> จึงเป็นการต่อข้อความ เหมือนในบทที่ 02</p>
+  <p><span class="mark">ค่าจาก input() เป็น str เสมอ</span> จะคำนวณต้องแปลงก่อน</p>
+</section>
+
+<!-- 8 ตารางแปลงชนิด -->
+<section class="slide" data-section="แปลงชนิดข้อมูล">
+  <h1>แปลงชนิดด้วยชื่อชนิดที่ต้องการ</h1>
+  <table>
+    <tr><th>คำสั่ง</th><th>แปลงเป็น</th><th>ตัวอย่าง</th><th>ผล</th></tr>
+    <tr><td><code>int()</code></td><td>จำนวนเต็ม</td><td><code>int("45")</code></td><td><code>45</code></td></tr>
+    <tr><td><code>float()</code></td><td>ทศนิยม</td><td><code>float("0.25")</code></td><td><code>0.25</code></td></tr>
+    <tr><td><code>str()</code></td><td>ข้อความ</td><td><code>str(135)</code></td><td><code>"135"</code></td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>เหมือนแลกธนบัตรเป็นเหรียญ ค่าเท่าเดิม แต่เปลี่ยนรูปแบบ</p>
+  <p>ให้ใช้งานที่ต้องการได้</p>
+</section>
+
+<!-- 9 วงเล็บในสุด -->
+<section class="slide" data-section="แปลงชนิดข้อมูล">
+  <h1>ทำจากวงเล็บในสุดออกมา</h1>
+  <p><code>cups = int(input("สั่งกี่แก้ว: "))</code></p>
+  <div class="gap"></div>
+  <ol class="seq">
+    <li><code>input()</code> ถาม แล้วผู้ใช้พิมพ์ 3</li>
+    <li>ได้ข้อความ <code>"3"</code></li>
+    <li><code>int()</code> แปลงเป็นตัวเลข <code>3</code></li>
+    <li>เก็บ <code>3</code> ลงใน <code>cups</code></li>
+  </ol>
+  <p class="soft">ท้ายบรรทัดมีวงเล็บปิดสองตัว ตัวหนึ่งปิด input อีกตัวปิด int</p>
+</section>
+
+<!-- 10 convert.py -->
+<section class="slide" data-section="แปลงชนิดข้อมูล">
+  <h1>สั่งลาเต้ และเมล็ดกาแฟ</h1>
+  <div class="screen"><span class="label">convert.py</span>cups = int(input(<span class="s">"สั่งกี่แก้ว: "</span>))
+weight = float(input(<span class="s">"เมล็ดกาแฟกี่กิโลกรัม: "</span>))
+print(<span class="s">"ลาเต้"</span>, cups, <span class="s">"แก้ว"</span>, cups * 45, <span class="s">"บาท"</span>)
+print(<span class="s">"เมล็ดกาแฟ"</span>, weight, <span class="s">"กิโลกรัม"</span>, weight * 480, <span class="s">"บาท"</span>)</div>
+  <div class="gap"></div>
+  <p>จำนวนแก้วใช้ <code>int()</code> เพราะนับเป็นแก้วเต็ม</p>
+  <p>น้ำหนักใช้ <code>float()</code> เพราะอาจมีทศนิยม</p>
+</section>
+
+<!-- 11 รัน convert.py -->
+<section class="slide" data-section="แปลงชนิดข้อมูล">
+  <h1>ตอนนี้คำนวณได้ถูกต้องแล้ว</h1>
+  <div class="screen"><span class="label">รัน convert.py</span><span class="o">สั่งกี่แก้ว: </span><span class="u">3</span>
+<span class="o">เมล็ดกาแฟกี่กิโลกรัม: </span><span class="u">0.25</span>
+<span class="o">ลาเต้ 3 แก้ว 135 บาท
+เมล็ดกาแฟ 0.25 กิโลกรัม 120.0 บาท</span></div>
+  <div class="gap"></div>
+  <p>ค่าที่ได้เป็นตัวเลขจริง ๆ บวก ลบ คูณ หาร ได้ตามปกติ</p>
+</section>
+
+<!-- 12 int หรือ float -->
+<section class="slide" data-section="แปลงชนิดข้อมูล">
+  <h1>เลือก int() หรือ float()</h1>
+  <table>
+    <tr><th>ค่าแบบไหน</th><th>ใช้</th><th>ตัวอย่าง</th></tr>
+    <tr><td>นับเป็นหน่วยเต็ม</td><td><code>int()</code></td><td>จำนวนแก้ว อายุ จำนวนคน</td></tr>
+    <tr><td>อาจมีทศนิยม</td><td><code>float()</code></td><td>น้ำหนัก ส่วนสูง ราคาต่อกิโลกรัม</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ถามตัวเองว่า ผู้ใช้มีสิทธิ์พิมพ์จุดทศนิยมไหม</p>
+  <p class="soft">ถ้ามี แต่ใช้ int() โปรแกรมจะหยุดด้วย ValueError</p>
+</section>
+
+<!-- 13 str() -->
+<section class="slide" data-section="แปลงชนิดข้อมูล">
+  <h1>str() แปลงตัวเลขเป็นข้อความ</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">to_text.py</span>total = 135
+message = <span class="s">"ยอดรวม "</span> + str(total) + <span class="s">" บาท"</span>
+print(message)
+print(type(str(total)))</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">ยอดรวม 135 บาท
+&lt;class 'str'&gt;</span></div>
+  </div>
+  <div class="gap"></div>
+  <p>ต่อข้อความกับตัวเลขด้วย <code>+</code> ได้แล้ว เว้นวรรคต้องใส่เอง</p>
+  <p class="soft">แค่แสดงผล ใช้ comma ใน print() ง่ายกว่า</p>
+</section>
+
+<!-- 14 ข้อควรรู้ตอนแปลง -->
+<section class="slide" data-section="แปลงชนิดข้อมูล">
+  <h1>แปลงแล้วได้อะไร</h1>
+  <table>
+    <tr><th>โค้ด</th><th>ผล</th><th>เพราะ</th></tr>
+    <tr><td><code>int(" 45 ")</code></td><td><code>45</code></td><td>ตัดเว้นวรรคหน้าหลังให้เอง</td></tr>
+    <tr><td><code>int(3.9)</code></td><td><code>3</code></td><td>ตัดทศนิยมทิ้ง ไม่ปัดเศษ</td></tr>
+    <tr><td><code>float("45")</code></td><td><code>45.0</code></td><td>จำนวนเต็มเป็น float ได้</td></tr>
+    <tr><td><code>int("3.5")</code></td><td class="errname">ValueError</td><td>มีจุดทศนิยม</td></tr>
+    <tr><td><code>int("abc")</code></td><td class="errname">ValueError</td><td>ไม่ใช่ตัวเลข</td></tr>
+    <tr><td><code>int("1,000")</code></td><td class="errname">ValueError</td><td>มี comma คั่นหลัก</td></tr>
+  </table>
+  <p class="soft">อยากได้ int จากเลขทศนิยม: int(float("3.5")) ได้ 3</p>
+</section>
+
+<!-- 15 ใช่/ไม่ใช่ -->
+<section class="slide" data-section="คำตอบใช่หรือไม่ใช่">
+  <h1>รับคำตอบ ใช่ หรือ ไม่ใช่</h1>
+  <div class="cols">
+<div class="screen"><span class="label">bool() ใช้ไม่ได้</span>print(bool(<span class="s">"False"</span>))
+print(bool(<span class="s">"n"</span>))
+print(bool(<span class="s">""</span>))
+<span class="label">ผลลัพธ์</span><span class="o">True
+True
+False</span></div>
+    <div>
+      <p>ข้อความไม่ว่าง เป็น True หมด</p>
+      <div class="gap"></div>
+      <p>ให้เปรียบเทียบด้วย <code>==</code> แทน</p>
+      <p><code>answer == "y"</code></p>
+      <div class="gap"></div>
+      <p class="soft">บอกผู้ใช้ในข้อความถาม</p>
+      <p class="soft">ว่าให้พิมพ์ (y/n)</p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 โครงโปรแกรม -->
+<section class="slide" data-section="รับข้อมูล คำนวณ แสดงผล">
+  <h1>โปรแกรมส่วนใหญ่มีโครงแบบนี้</h1>
+  <p>เหมือนแคชเชียร์ร้านกาแฟ</p>
+  <div class="gap"></div>
+  <ol class="seq">
+    <li>รับข้อมูล ถามลูกค้าว่าจะสั่งอะไร</li>
+    <li>คำนวณ คิดเงิน และแต้มสะสม</li>
+    <li>แสดงผล พิมพ์ใบเสร็จ</li>
+  </ol>
+</section>
+
+<!-- 17 order.py -->
+<section class="slide" data-section="รับข้อมูล คำนวณ แสดงผล">
+  <h1>รับออร์เดอร์ลาเต้</h1>
+  <div class="screen"><span class="label">order.py</span>name = input(<span class="s">"ชื่อลูกค้า: "</span>)
+cups = int(input(<span class="s">"ลาเต้กี่แก้ว: "</span>))
+is_member = input(<span class="s">"เป็นสมาชิกไหม (y/n): "</span>) == <span class="s">"y"</span>
+total = cups * 45
+points = cups * 5
+print(<span class="s">"ลูกค้า"</span>, name, <span class="s">"ยอดรวม"</span>, total, <span class="s">"บาท"</span>)
+print(<span class="s">"ได้แต้มสะสม"</span>, points, <span class="s">"แต้ม สมาชิก:"</span>, is_member)</div>
+  <p class="soft">3 บรรทัดแรก รับข้อมูล&emsp;2 บรรทัดถัดมา คำนวณ&emsp;2 บรรทัดสุดท้าย แสดงผล</p>
+</section>
+
+<!-- 18 รัน order.py -->
+<section class="slide" data-section="รับข้อมูล คำนวณ แสดงผล">
+  <h1>ตอบต่างกัน ผลก็ต่างกัน</h1>
+  <div class="screen"><span class="label">รัน</span><span class="o">ชื่อลูกค้า: </span><span class="u">กานดา</span>
+<span class="o">ลาเต้กี่แก้ว: </span><span class="u">3</span>
+<span class="o">เป็นสมาชิกไหม (y/n): </span><span class="u">y</span>
+<span class="o">ลูกค้า กานดา ยอดรวม 135 บาท
+ได้แต้มสะสม 15 แต้ม สมาชิก: True</span></div>
+  <p>รันอีกรอบ ตอบ วิทย์ 2 แก้ว n ได้ 90 บาท 10 แต้ม สมาชิก: False</p>
+  <p class="soft">ไม่ต้องแก้โค้ดเลยสักบรรทัด</p>
+</section>
+
+<!-- 19 ทดสอบ -->
+<section class="slide" data-section="รับข้อมูล คำนวณ แสดงผล">
+  <h1>ทดสอบด้วยคำตอบหลายแบบ</h1>
+  <table>
+    <tr><th>ลองตอบ</th><th>เพื่อดูว่า</th></tr>
+    <tr><td>คำตอบปกติ</td><td>ผลถูกต้องไหม</td></tr>
+    <tr><td><code>0</code></td><td>ค่าศูนย์ทำให้ผลแปลกไหม</td></tr>
+    <tr><td>ทั้ง <code>y</code> และ <code>n</code></td><td>คำตอบเปลี่ยนตามจริงไหม</td></tr>
+    <tr><td>ตัวหนังสือ ในช่องตัวเลข</td><td>โปรแกรมรับมือได้แค่ไหน</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ตอนนี้ถ้าพิมพ์ตัวหนังสือ โปรแกรมจะหยุดด้วย <span class="errname">ValueError</span></p>
+  <p class="soft">บทที่ 11 จะเรียนวิธีรับมือ</p>
+</section>
+
+<!-- 20 error ที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>error ที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>โค้ดที่ผิด</th><th>Python บอกว่า</th><th>แก้เป็น</th></tr>
+    <tr><td><code>input("อายุ: ") + 1</code></td><td class="errname">TypeError</td><td>แปลงด้วย <code>int()</code></td></tr>
+    <tr><td><code>int("สามแก้ว")</code></td><td class="errname">ValueError</td><td>บอกให้พิมพ์ตัวเลข</td></tr>
+    <tr><td><code>int("0.25")</code></td><td class="errname">ValueError</td><td><code>float()</code></td></tr>
+    <tr><td><code>int(input("n: ")</code></td><td class="errname">SyntaxError</td><td>ปิดให้ครบ <code>))</code></td></tr>
+    <tr><td><code>input("จำนวน: ") * 3</code></td><td class="soft">พิมพ์ 2 ได้ 222</td><td>แปลงด้วย <code>int()</code></td></tr>
+    <tr><td><code>bool(input(...))</code></td><td class="soft">ตอบ n ได้ True</td><td><code>== "y"</code></td></tr>
+  </table>
+</section>
+
+<!-- 21 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>ทายผลลัพธ์</h2>
+      <p>รู้คำตอบของผู้ใช้</p>
+      <p>ไล่ชนิดของตัวแปร</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>ค่าน้ำค่าไฟหอพัก</h2>
+      <p>จุดผิด 4 จุด</p>
+      <p>error ชี้บรรทัดหนึ่ง</p>
+      <p>ต้นเหตุอยู่อีกบรรทัด</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>ลานจอดรถ</h2>
+      <p>นาทีเป็นชั่วโมง</p>
+      <p>เศษชั่วโมงปัดขึ้น</p>
+    </div>
+  </div>
+</section>
+
+<!-- 22 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 04</h1>
+  <ul class="plain">
+    <li><code>input("ข้อความถาม")</code> ถาม รอ แล้วส่งคำตอบกลับมา</li>
+    <li>ค่าจาก <code>input()</code> เป็น <code>str</code> เสมอ</li>
+    <li><code>int()</code>&emsp;<code>float()</code>&emsp;<code>str()</code> แปลงชนิด เช่น <code>int(input("..."))</code></li>
+    <li>แปลงไม่ได้เกิด ValueError และ <code>int(3.9)</code> ได้ 3</li>
+    <li>ใช่หรือไม่ใช่ ใช้ <code>input(...) == "y"</code> ไม่ใช้ <code>bool()</code></li>
+  </ul>
+</section>
+
+<!-- 23 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="บทต่อไป">
+  <p class="course"># บทต่อไป</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 05<br>สตริง</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนจนจบบทนี้</p>
+  <div class="gap"></div><div class="gap"></div>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+  <p class="course">เนื้อหา CC BY 4.0   โค้ด MIT License</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

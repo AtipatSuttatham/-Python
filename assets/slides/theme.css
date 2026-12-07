@@ -124,6 +124,7 @@ ul.plain li::before { content: ""; position: absolute; left: 4px; top: calc(var(
 .screen .s { color: var(--str); }
 .screen .e { color: #FF9AAA; }
 .screen .c { color: var(--screen-dim); }   /* comment ในโค้ด */
+.screen .u { color: var(--marker); text-decoration: underline 3px; text-underline-offset: 10px; }      /* สิ่งที่ผู้ใช้พิมพ์ตอนรัน */
 
 /* หน้าต่างโปรแกรมแบบย่อ (วาดเอง ไม่มีโลโก้) */
 .win {

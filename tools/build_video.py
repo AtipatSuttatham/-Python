@@ -41,6 +41,8 @@ PRONOUNCE = [
     (r"\.py", "{en:dot P Y}"),
     (r"3\.13\.7", "สาม จุด สิบสาม จุด เจ็ด"),
     (r"3\.12", "สาม จุด สิบสอง"),
+    (r"(?<!\d)12000(?!\d)", "หนึ่งหมื่นสองพัน"),
+    (r"(?<!\d)9000(?!\d)", "เก้าพัน"),
     (r"176\.36", "หนึ่งร้อยเจ็ดสิบหก จุด สามหก"),
     (r"(?<!\d)045(?!\d)", "ศูนย์ สี่ ห้า"),
     (r"120\.0", "หนึ่งร้อยยี่สิบ จุด ศูนย์"),
@@ -120,8 +122,9 @@ def to_ssml(text):
     text = text.replace(OPEN, "").replace(CLOSE, "")
     brk = ""
     text = re.sub(r"(?<!ๆ) +(?!ๆ)", brk, text)
-    # "ลูป" อ่านว่า loop แทนตรงนี้ (ไม่ใช่ใน PRONOUNCE) เพื่อคงจังหวะหยุดรอบคำไว้
-    text = text.replace("ลูป", EN_OPEN + "loop" + EN_CLOSE)
+    # ศัพท์ที่เขียนไทยแต่อ่านอังกฤษ เช่น "ลูป" อ่านว่า loop แทนตรงนี้ (ไม่ใช่ใน PRONOUNCE) เพื่อคงจังหวะหยุดรอบคำไว้
+    for th, en in (("ลูป", "loop"), ("ลิสต์", "list"), ("ทูเพิล", "tuple")):
+        text = text.replace(th, EN_OPEN + en + EN_CLOSE)
     segs = []
     for i, chunk in enumerate(re.split(r"([^]*)", text)):
         if not chunk.strip(NBSP + " "):

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 08 ลิสต์และทูเพิล — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="08_lists_tuples.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 08<br>list และ tuple</h1>
+  <p class="sub">ลิสต์และทูเพิล: เก็บหลายค่าในตัวแปรเดียว</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> menus = [<span class="s">"ลาเต้"</span>, <span class="s">"ชาเย็น"</span>]<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมายของบท -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>เก็บหลายค่าไว้ในตัวแปรเดียวด้วยลิสต์ และหยิบมาใช้</li>
+    <li>เพิ่ม แก้ และลบข้อมูลในลิสต์</li>
+    <li>วนลูปในลิสต์ หาผลรวม และเรียงลำดับ</li>
+    <li>เลือกได้ว่าเมื่อไรใช้ลิสต์ เมื่อไรใช้ทูเพิล</li>
+  </ul>
+</section>
+
+<!-- 3 ลิสต์ -->
+<section class="slide" data-section="ลิสต์">
+  <h1>มี 50 เมนู ต้องมี 50 ตัวแปรไหม</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">แยกตัวแปร</span>menu1 = <span class="s">"ลาเต้"</span>
+menu2 = <span class="s">"ชาเย็น"</span>
+menu3 = <span class="s">"โกโก้"</span></div>
+<div class="screen"><span class="label">ลิสต์เดียว</span>menus = [
+    <span class="s">"ลาเต้"</span>,
+    <span class="s">"ชาเย็น"</span>,
+    <span class="s">"โกโก้"</span>,
+]</div>
+  </div>
+  <div class="gap"></div>
+  <p>เขียนใน <code>[ ]</code> คั่นแต่ละค่าด้วย comma</p>
+  <p class="soft">เขียนบรรทัดเดียวหรือหลายบรรทัดก็ได้</p>
+</section>
+
+<!-- 4 ลิสต์ -->
+<section class="slide" data-section="ลิสต์">
+  <h1>ตู้ลิ้นชักที่มีหมายเลข</h1>
+  <div class="cells"><div class="on"><b>ลาเต้</b><i>0</i><i>-3</i></div><div><b>ชาเย็น</b><i>1</i><i>-2</i></div><div><b>โกโก้</b><i>2</i><i>-1</i></div></div>
+  <div class="gap"></div>
+  <p><code>menus[0]</code> ตัวแรก&emsp;<code>menus[-1]</code> ตัวสุดท้าย</p>
+  <p><code>len(menus)</code> ได้ 3 ตำแหน่งสุดท้ายจึงเป็น 2</p>
+  <p class="soft">กติกาเดียวกับตำแหน่งในสตริง บทที่ 05</p>
+</section>
+
+<!-- 5 ลิสต์ -->
+<section class="slide" data-section="ลิสต์">
+  <h1>หยิบตัวเดียว หรือตัดเป็นช่วง</h1>
+<div class="screen"><span class="label">menu_list.py (บางส่วน)</span>menus = [<span class="s">"ลาเต้"</span>, <span class="s">"ชาเย็น"</span>, <span class="s">"โกโก้"</span>]
+print(menus[0])
+print(menus[-1])
+print(menus[0:2])
+<span class="label">ผลลัพธ์</span><span class="o">ลาเต้
+โกโก้
+['ลาเต้', 'ชาเย็น']</span></div>
+</section>
+
+<!-- 6 เพิ่ม แก้ ลบ -->
+<section class="slide" data-section="เพิ่ม แก้ ลบ">
+  <h1>ลิสต์แก้ตัวเดิมได้เลย</h1>
+  <table>
+    <tr><th>คำสั่ง</th><th>ลิสต์หลังทำ</th></tr>
+    <tr><td>เริ่มต้น</td><td>นม&emsp;ไข่</td></tr>
+    <tr><td><code>items.append("ขนมปัง")</code></td><td>นม&emsp;ไข่&emsp;<b>ขนมปัง</b></td></tr>
+    <tr><td><code>items.insert(0, "กาแฟ")</code></td><td><b>กาแฟ</b>&emsp;นม&emsp;ไข่&emsp;ขนมปัง</td></tr>
+    <tr><td><code>items[1] = "นมถั่วเหลือง"</code></td><td>กาแฟ&emsp;<b>นมถั่วเหลือง</b>&emsp;ไข่&emsp;ขนมปัง</td></tr>
+    <tr><td><code>items.remove("ไข่")</code></td><td>กาแฟ&emsp;นมถั่วเหลือง&emsp;ขนมปัง</td></tr>
+    <tr><td><code>items.pop()</code></td><td>กาแฟ&emsp;นมถั่วเหลือง</td></tr>
+  </table>
+</section>
+
+<!-- 7 เพิ่ม แก้ ลบ -->
+<section class="slide" data-section="เพิ่ม แก้ ลบ">
+  <h1>remove ใช้ค่า pop ใช้ตำแหน่ง</h1>
+  <table>
+    <tr><th>เขียน</th><th>ทำอะไร</th></tr>
+    <tr><td><code>items.remove("ไข่")</code></td><td>ลบตัวแรกที่มีค่านี้</td></tr>
+    <tr><td><code>items.pop()</code></td><td>ดึงตัวสุดท้ายออกมา</td></tr>
+    <tr><td><code>items.pop(0)</code></td><td>ดึงตัวแรกออกมา</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p><code>last = items.pop()</code> เก็บค่าที่ดึงออกมาไว้ใช้ต่อได้</p>
+</section>
+
+<!-- 8 วนลูปในลิสต์ -->
+<section class="slide" data-section="วนลูปในลิสต์">
+  <h1>for หยิบทีละค่า ไม่ต้องใช้ range</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">price_loop.py (บางส่วน)</span>prices = [45, 35, 50]
+for price in prices:
+    print(f<span class="s">"ราคา {price} บาท"</span>)
+print(f<span class="s">"รวม {sum(prices)} บาท"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">ราคา 45 บาท
+ราคา 35 บาท
+ราคา 50 บาท
+รวม 130 บาท</span></div>
+  </div>
+  <div class="gap"></div>
+  <p>อ่านว่า สำหรับ price แต่ละตัวใน prices</p>
+</section>
+
+<!-- 9 วนลูปในลิสต์ -->
+<section class="slide" data-section="วนลูปในลิสต์">
+  <h1>คำสั่งช่วยนับและคำนวณ</h1>
+  <table>
+    <tr><th>เมื่อ prices คือ [45, 35, 50]</th><th>ได้</th><th>ความหมาย</th></tr>
+    <tr><td><code>len(prices)</code></td><td>3</td><td>จำนวนค่า</td></tr>
+    <tr><td><code>sum(prices)</code></td><td>130</td><td>ผลรวม</td></tr>
+    <tr><td><code>max(prices)</code></td><td>50</td><td>มากที่สุด</td></tr>
+    <tr><td><code>min(prices)</code></td><td>35</td><td>น้อยที่สุด</td></tr>
+    <tr><td><code>45 in prices</code></td><td>True</td><td>มีค่านี้ไหม</td></tr>
+  </table>
+</section>
+
+<!-- 10 เก็บคำตอบลงลิสต์ -->
+<section class="slide" data-section="เก็บคำตอบลงลิสต์">
+  <h1>เริ่มจากลิสต์ว่าง แล้วเติมทีละรอบ</h1>
+<div class="screen"><span class="label">shopping.py</span>items = []
+while True:
+    item = input(<span class="s">"ต้องซื้ออะไร (Enter เพื่อจบ): "</span>).strip()
+    if item == <span class="s">""</span>:
+        break
+    items.append(item)
+for i in range(len(items)):
+    print(f<span class="s">"{i + 1}. {items[i]}"</span>)</div>
+</section>
+
+<!-- 11 เก็บคำตอบลงลิสต์ -->
+<section class="slide" data-section="เก็บคำตอบลงลิสต์">
+  <h1>อยากได้เลขลำดับด้วย ใช้ range(len())</h1>
+<div class="screen"><span class="label">รัน shopping.py</span><span class="o">ต้องซื้ออะไร (Enter เพื่อจบ): </span><span class="u">นม</span><span class="o">
+ต้องซื้ออะไร (Enter เพื่อจบ): </span><span class="u">ไข่</span><span class="o">
+ต้องซื้ออะไร (Enter เพื่อจบ):
+1. นม
+2. ไข่</span></div>
+  <div class="gap"></div>
+  <p><code>i</code> เริ่มจาก 0 จึงแสดง <code>i + 1</code> แต่หยิบด้วย <code>items[i]</code></p>
+</section>
+
+<!-- 12 เรียงลำดับ -->
+<section class="slide" data-section="เรียงลำดับ">
+  <h1>น้อยไปมาก หรือมากไปน้อย</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">sort_list.py</span>scores = [72, 95, 60]
+ranked = sorted(scores)
+print(ranked)
+print(scores)
+scores.sort(reverse=True)
+print(scores)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">[60, 72, 95]
+[72, 95, 60]
+[95, 72, 60]</span></div>
+  </div>
+  <div class="gap"></div>
+  <p><code>reverse=True</code> คือกลับด้าน เรียงจากมากไปน้อย</p>
+</section>
+
+<!-- 13 เรียงลำดับ -->
+<section class="slide" data-section="เรียงลำดับ">
+  <h1>sorted ได้ของใหม่ sort แก้ของเดิม</h1>
+  <table>
+    <tr><th></th><th>sorted(scores)</th><th>scores.sort()</th></tr>
+    <tr><td>ลิสต์เดิม</td><td>ไม่เปลี่ยน</td><td>ถูกเรียงใหม่</td></tr>
+    <tr><td>ได้อะไรกลับมา</td><td>ลิสต์ใหม่ที่เรียงแล้ว</td><td>None คือไม่มีค่า</td></tr>
+    <tr><td>เขียนอย่างไร</td><td><code>ranked = sorted(scores)</code></td><td><code>scores.sort()</code></td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>อย่าเขียน <span class="mark">scores = scores.sort()</span> ข้อมูลจะหาย</p>
+</section>
+
+<!-- 14 สำเนา -->
+<section class="slide" data-section="สำเนา">
+  <h1>ลิสต์เดียว มีสองชื่อ</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">ชื่อที่สอง</span>today = [<span class="s">"ลาเต้"</span>, <span class="s">"ชาเย็น"</span>]
+tomorrow = today
+tomorrow.append(<span class="s">"โกโก้"</span>)
+print(len(today))
+<span class="label">ผลลัพธ์</span><span class="o">3</span></div>
+<div class="screen"><span class="label">สำเนาแยก</span>today = [<span class="s">"ลาเต้"</span>, <span class="s">"ชาเย็น"</span>]
+tomorrow = today.copy()
+tomorrow.append(<span class="s">"โกโก้"</span>)
+print(len(today))
+<span class="label">ผลลัพธ์</span><span class="o">2</span></div>
+  </div>
+  <div class="gap"></div>
+  <p>อยากได้ลิสต์แยกกัน ต้องใช้ <code>.copy()</code></p>
+</section>
+
+<!-- 15 ทูเพิล -->
+<section class="slide" data-section="ทูเพิล">
+  <h1>ทูเพิล แก้ไม่ได้หลังสร้าง</h1>
+<div class="screen"><span class="label">box_size.py (บางส่วน)</span>size = (30, 20)
+print(size[0])
+width, height = size
+print(f<span class="s">"กว้าง {width} สูง {height}"</span>)
+<span class="label">ผลลัพธ์</span><span class="o">30
+กว้าง 30 สูง 20</span></div>
+  <p><code>width, height = size</code> แตกค่าใส่ตัวแปรตามลำดับ</p>
+</section>
+
+<!-- 16 ทูเพิล -->
+<section class="slide" data-section="ทูเพิล">
+  <h1>ลิสต์หรือทูเพิล</h1>
+  <table>
+    <tr><th></th><th>ลิสต์ [ ]</th><th>ทูเพิล ( )</th></tr>
+    <tr><td>เพิ่ม แก้ ลบ</td><td>ได้</td><td>ไม่ได้</td></tr>
+    <tr><td>หยิบ วนลูป <code>len()</code></td><td>ได้</td><td>ได้</td></tr>
+    <tr><td>เหมาะกับ</td><td>ของที่เพิ่มลดได้</td><td>ข้อมูลชุดที่ตายตัว</td></tr>
+    <tr><td>ตัวอย่าง</td><td>ตะกร้าสินค้า</td><td>กว้างคู่กับสูง ชื่อคู่กับราคา</td></tr>
+  </table>
+</section>
+
+<!-- 17 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>เมนูคือลิสต์ของทูเพิล</h1>
+<div class="screen"><span class="label">order.py ส่วนที่ 1</span>menu = [(<span class="s">"ลาเต้"</span>, 45), (<span class="s">"ชาเย็น"</span>, 35), (<span class="s">"โกโก้"</span>, 50)]
+for i in range(len(menu)):
+    name, price = menu[i]
+    print(f<span class="s">"{i + 1}. {name} {price} บาท"</span>)
+<span class="label">ผลลัพธ์</span><span class="o">1. ลาเต้ 45 บาท
+2. ชาเย็น 35 บาท
+3. โกโก้ 50 บาท</span></div>
+</section>
+
+<!-- 18 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>เตรียมตะกร้า แล้ววนถามเบอร์</h1>
+<div class="screen"><span class="label">order.py ส่วนที่ 2</span>cart = []
+total = 0
+while True:
+    number = int(input(<span class="s">"เลือกเบอร์ (0 เพื่อจบ): "</span>))
+    if number == 0:
+        break</div>
+  <div class="gap"></div>
+  <p><code>cart</code> และ <code>total</code> เตรียมไว้ก่อนลูป จึงไม่ถูกล้างทุกรอบ</p>
+</section>
+
+<!-- 19 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>ตรวจเบอร์ก่อน แล้วลบ 1 ตอนหยิบ</h1>
+<div class="screen"><span class="label">order.py ส่วนที่ 3 (ต่อจากส่วนที่ 2)</span>    if number &lt; 0 or number &gt; len(menu):
+        print(<span class="s">"ไม่มีเบอร์นี้"</span>)
+        continue
+    name, price = menu[number - 1]
+    cart.append(name)
+    total += price
+print(f<span class="s">"สั่ง {len(cart)} แก้ว รวม {total} บาท"</span>)</div>
+  <p>พิมพ์ 1&ensp;9&ensp;3&ensp;0 ได้ สั่ง 2 แก้ว รวม 95 บาท</p>
+</section>
+
+<!-- 20 ข้อผิดพลาดที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
+    <tr><td><code>a[3]</code> เมื่อมี 3 ตัว</td><td class="errname">IndexError</td><td><code>a[-1]</code></td></tr>
+    <tr><td><code>a = a.sort()</code></td><td class="soft">a เป็น None</td><td><code>a.sort()</code></td></tr>
+    <tr><td><code>a.remove("ไข่")</code> แต่ไม่มี</td><td class="errname">ValueError</td><td>ตรวจด้วย <code>in</code> ก่อน</td></tr>
+    <tr><td><code>size[0] = 40</code></td><td class="errname">TypeError</td><td><code>size = (40, 20)</code></td></tr>
+    <tr><td><code>w, h = (30, 20, 10)</code></td><td class="errname">ValueError</td><td><code>w, h, d = (30, 20, 10)</code></td></tr>
+    <tr><td><code>["นม" "ไข่"]</code></td><td class="soft">เหลือค่าเดียว</td><td><code>["นม", "ไข่"]</code></td></tr>
+  </table>
+</section>
+
+<!-- 21 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>ทายผลลัพธ์</h2>
+      <p>ลิสต์ 6 ชุด</p>
+      <p>เขียนตำแหน่งก่อน</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>บันทึกก้าวเดิน</h2>
+      <p>จุดผิด 4 จุด</p>
+      <p>9000 มากกว่า 12000?</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>คิวร้านตัดผม</h2>
+      <p>มาก่อน ได้ก่อน</p>
+      <p>ชื่อห้ามซ้ำ</p>
+    </div>
+  </div>
+</section>
+
+<!-- 22 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 08</h1>
+  <ul class="plain">
+    <li>ลิสต์ <code>[ ]</code> เก็บหลายค่า ตำแหน่งเริ่มจาก 0</li>
+    <li><code>append()</code> เพิ่ม <code>remove()</code> ลบด้วยค่า <code>pop()</code> ดึงด้วยตำแหน่ง</li>
+    <li><code>for price in prices:</code> หยิบทีละค่า</li>
+    <li><code>a.sort()</code> แก้ลิสต์เดิม อย่าเก็บผล</li>
+    <li><code>b = a</code> ลิสต์เดียวสองชื่อ อยากแยกใช้ <code>a.copy()</code></li>
+    <li>ทูเพิล <code>( )</code> แก้ไม่ได้ เหมาะกับข้อมูลชุดตายตัว</li>
+  </ul>
+</section>
+
+<!-- 23 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="บทต่อไป">
+  <p class="course"># บทต่อไป</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 09<br>ดิกชันนารีและเซ็ต</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนจนจบบทนี้</p>
+  <div class="gap"></div><div class="gap"></div>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+  <p class="course">เนื้อหา CC BY 4.0   โค้ด MIT License</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

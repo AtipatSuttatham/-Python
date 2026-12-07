@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 09 ดิกชันนารีและเซ็ต — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="09_dicts_sets.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 09<br>dict และ set</h1>
+  <p class="sub">ดิกชันนารีและเซ็ต: หยิบข้อมูลด้วยชื่อ</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> prices[<span class="s">"ลาเต้"</span>]<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมายของบท -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>เก็บข้อมูลเป็นคู่ และหยิบด้วยชื่อแทนตำแหน่ง</li>
+    <li>เพิ่ม แก้ ลบ และวนลูปในดิกชันนารี</li>
+    <li>นับจำนวนของแต่ละอย่างด้วย <code>get()</code></li>
+    <li>ใช้เซ็ตตัดค่าซ้ำ และเทียบสองกลุ่ม</li>
+  </ul>
+</section>
+
+<!-- 3 ดิกชันนารี -->
+<section class="slide" data-section="ดิกชันนารี">
+  <h1>ตำแหน่ง 0 คือเมนูอะไรนะ</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">ลิสต์ ต้องจำตำแหน่ง</span>prices = [45, 35, 50]
+print(prices[0])</div>
+<div class="screen"><span class="label">ดิกชันนารี ใช้ชื่อ</span>prices = {
+    <span class="s">"ลาเต้"</span>: 45,
+    <span class="s">"ชาเย็น"</span>: 35,
+    <span class="s">"โกโก้"</span>: 50,
+}
+print(prices[<span class="s">"ลาเต้"</span>])</div>
+  </div>
+  <div class="gap"></div>
+  <p>ได้ 45 เหมือนกัน แต่ทางขวาอ่านแล้วรู้ทันทีว่าราคาอะไร</p>
+</section>
+
+<!-- 4 ดิกชันนารี -->
+<section class="slide" data-section="ดิกชันนารี">
+  <h1>key คือชื่อ value คือข้อมูล</h1>
+  <div class="cells"><div class="on"><b>ลาเต้</b><i>45</i></div><div><b>ชาเย็น</b><i>35</i></div><div><b>โกโก้</b><i>50</i></div></div>
+  <div class="gap"></div>
+  <p>แถวบนคือ key แถวล่างคือ value</p>
+  <p>เขียนใน <code>{ }</code> แต่ละคู่ใช้ <code>:</code> คั่นแต่ละคู่ด้วย comma</p>
+  <p>key ซ้ำกันไม่ได้ แต่ value ซ้ำได้</p>
+  <p class="soft">เหมือนสมุดรายชื่อ เปิดหาชื่อ แล้วได้ข้อมูล</p>
+</section>
+
+<!-- 5 ดิกชันนารี -->
+<section class="slide" data-section="ดิกชันนารี">
+  <h1>in ค้นเฉพาะ key</h1>
+<div class="screen"><span class="label">price_dict.py (บางส่วน)</span>prices = {<span class="s">"ลาเต้"</span>: 45, <span class="s">"ชาเย็น"</span>: 35, <span class="s">"โกโก้"</span>: 50}
+print(prices[<span class="s">"ลาเต้"</span>])
+print(<span class="s">"ชาเย็น"</span> in prices)
+print(45 in prices)
+<span class="label">ผลลัพธ์</span><span class="o">45
+True
+False</span></div>
+</section>
+
+<!-- 6 เพิ่ม แก้ ลบ -->
+<section class="slide" data-section="เพิ่ม แก้ ลบ">
+  <h1>เพิ่มกับแก้ เขียนเหมือนกัน</h1>
+  <table>
+    <tr><th>คำสั่ง</th><th>ดิกชันนารีหลังทำ</th></tr>
+    <tr><td>เริ่มต้น</td><td>นม 4&emsp;ไข่ 12</td></tr>
+    <tr><td><code>stock["กาแฟ"] = 2</code></td><td>นม 4&emsp;ไข่ 12&emsp;<b>กาแฟ 2</b></td></tr>
+    <tr><td><code>stock["นม"] = 6</code></td><td><b>นม 6</b>&emsp;ไข่ 12&emsp;กาแฟ 2</td></tr>
+    <tr><td><code>stock["ไข่"] -= 3</code></td><td>นม 6&emsp;<b>ไข่ 9</b>&emsp;กาแฟ 2</td></tr>
+    <tr><td><code>stock.pop("กาแฟ")</code></td><td>นม 6&emsp;ไข่ 9</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ยังไม่มี key คือเพิ่ม มีแล้วคือแก้</p>
+</section>
+
+<!-- 7 key ที่ไม่มี -->
+<section class="slide" data-section="key ที่ไม่มี">
+  <h1>ตรวจด้วย in ก่อนหยิบ</h1>
+<div class="screen"><span class="label">lookup.py (บางส่วน)</span>prices = {<span class="s">"ลาเต้"</span>: 45, <span class="s">"ชาเย็น"</span>: 35, <span class="s">"โกโก้"</span>: 50}
+name = input(<span class="s">"เมนู: "</span>).strip()
+if name in prices:
+    print(f<span class="s">"{name} {prices[name]} บาท"</span>)
+else:
+    print(f<span class="s">"ไม่มี {name}"</span>)</div>
+  <div class="gap"></div>
+  <p>พิมพ์ โกโก้ ได้ โกโก้ 50 บาท&emsp;พิมพ์ มัทฉะ ได้ ไม่มี มัทฉะ</p>
+</section>
+
+<!-- 8 key ที่ไม่มี -->
+<section class="slide" data-section="key ที่ไม่มี">
+  <h1>get() มีค่าสำรองให้</h1>
+  <table>
+    <tr><th>เขียน</th><th>ผล</th></tr>
+    <tr><td><code>prices["มัทฉะ"]</code></td><td class="errname">KeyError</td></tr>
+    <tr><td><code>prices.get("มัทฉะ")</code></td><td>None</td></tr>
+    <tr><td><code>prices.get("มัทฉะ", 0)</code></td><td>0</td></tr>
+    <tr><td><code>prices.get("ลาเต้", 0)</code></td><td>45</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ต้องทำคนละอย่าง ใช้ <code>if</code> กับ <code>in</code></p>
+  <p>อยากได้ค่าสำรอง ใช้ <code>get()</code></p>
+</section>
+
+<!-- 9 วนลูป -->
+<section class="slide" data-section="วนลูป">
+  <h1>items() ได้ทั้ง key และ value</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">stock_loop.py</span>stock = {<span class="s">"นม"</span>: 6, <span class="s">"ไข่"</span>: 9, <span class="s">"กาแฟ"</span>: 1}
+for name, amount in stock.items():
+    print(f<span class="s">"{name} เหลือ {amount}"</span>)
+    if amount &lt; 3:
+        print(f<span class="s">"ต้องซื้อ {name} เพิ่ม"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">นม เหลือ 6
+ไข่ เหลือ 9
+กาแฟ เหลือ 1
+ต้องซื้อ กาแฟ เพิ่ม</span></div>
+  </div>
+  <div class="gap"></div>
+  <p><code>for name in stock:</code> ได้แค่ key</p>
+</section>
+
+<!-- 10 นับจำนวน -->
+<section class="slide" data-section="นับจำนวน">
+  <h1>ใครได้กี่คะแนน</h1>
+<div class="screen"><span class="label">count_votes.py</span>votes = [<span class="s">"แมว"</span>, <span class="s">"หมา"</span>, <span class="s">"แมว"</span>, <span class="s">"ปลา"</span>, <span class="s">"แมว"</span>]
+counts = {}
+for vote in votes:
+    counts[vote] = counts.get(vote, 0) + 1
+print(counts)
+<span class="label">ผลลัพธ์</span><span class="o">{'แมว': 3, 'หมา': 1, 'ปลา': 1}</span></div>
+</section>
+
+<!-- 11 นับจำนวน -->
+<section class="slide" data-section="นับจำนวน">
+  <h1>ไล่ดูทีละรอบ</h1>
+  <table>
+    <tr><th>รอบ</th><th>vote</th><th>counts.get(vote, 0)</th><th>บวก 1 แล้วเก็บ</th></tr>
+    <tr><td>1</td><td>แมว</td><td class="soft">0 ยังไม่มี</td><td>แมว 1</td></tr>
+    <tr><td>2</td><td>หมา</td><td class="soft">0 ยังไม่มี</td><td>หมา 1</td></tr>
+    <tr><td>3</td><td>แมว</td><td>1</td><td>แมว 2</td></tr>
+    <tr><td>4</td><td>ปลา</td><td class="soft">0 ยังไม่มี</td><td>ปลา 1</td></tr>
+    <tr><td>5</td><td>แมว</td><td>2</td><td>แมว 3</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ถ้าใช้ <code>counts[vote] += 1</code> รอบแรกจะได้ KeyError</p>
+</section>
+
+<!-- 12 เซ็ต -->
+<section class="slide" data-section="เซ็ต">
+  <h1>เซ็ต ไม่มีค่าซ้ำ</h1>
+<div class="screen"><span class="label">unique_names.py (บางส่วน)</span>visits = [<span class="s">"กานดา"</span>, <span class="s">"วิทย์"</span>, <span class="s">"กานดา"</span>, <span class="s">"ใบเตย"</span>]
+people = set(visits)
+print(len(visits))
+print(len(people))
+<span class="label">ผลลัพธ์ มา 4 ครั้ง แต่มี 3 คน</span><span class="o">4
+3</span></div>
+</section>
+
+<!-- 13 เซ็ต -->
+<section class="slide" data-section="เซ็ต">
+  <h1>เซ็ตทำอะไรได้ ทำอะไรไม่ได้</h1>
+  <table>
+    <tr><th>เขียน</th><th>ผล</th></tr>
+    <tr><td><code>people.add("ต้นน้ำ")</code></td><td>เพิ่มค่า ถ้ามีแล้วไม่เกิดอะไรขึ้น</td></tr>
+    <tr><td><code>"วิทย์" in people</code></td><td>ถามว่ามีไหม</td></tr>
+    <tr><td><code>people[0]</code></td><td class="errname">TypeError</td></tr>
+    <tr><td><code>sorted(people)</code></td><td>ได้ลิสต์ที่เรียงแล้ว</td></tr>
+    <tr><td><code>set()</code></td><td>เซ็ตว่าง</td></tr>
+    <tr><td><code>{}</code></td><td>ดิกชันนารีว่าง ไม่ใช่เซ็ต</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>เซ็ตไม่มีตำแหน่ง ลำดับตอนแสดงผลอาจเปลี่ยนทุกครั้ง</p>
+</section>
+
+<!-- 14 เซ็ต -->
+<section class="slide" data-section="เซ็ต">
+  <h1>ใครมาวันไหน</h1>
+<div class="screen"><span class="label">compare_sets.py (บางส่วน)</span>monday = {<span class="s">"กานดา"</span>, <span class="s">"วิทย์"</span>, <span class="s">"ใบเตย"</span>}
+tuesday = {<span class="s">"วิทย์"</span>, <span class="s">"ใบเตย"</span>, <span class="s">"ต้นน้ำ"</span>}</div>
+  <div class="gap"></div>
+  <table>
+    <tr><th>เขียน</th><th>ได้ใคร</th><th>ความหมาย</th></tr>
+    <tr><td><code>monday &amp; tuesday</code></td><td>วิทย์ ใบเตย</td><td>มาทั้งสองวัน</td></tr>
+    <tr><td><code>monday | tuesday</code></td><td>ครบ 4 คน</td><td>มาอย่างน้อยหนึ่งวัน</td></tr>
+    <tr><td><code>monday - tuesday</code></td><td>กานดา</td><td>มาแค่วันจันทร์</td></tr>
+    <tr><td><code>tuesday - monday</code></td><td>ต้นน้ำ</td><td>มาแค่วันอังคาร</td></tr>
+  </table>
+</section>
+
+<!-- 15 เลือกใช้ -->
+<section class="slide" data-section="เลือกใช้">
+  <h1>เก็บหลายค่า ใช้อะไรดี</h1>
+  <table>
+    <tr><th>ชนิด</th><th>เขียน</th><th>ใช้เมื่อ</th></tr>
+    <tr><td>ลิสต์</td><td><code>[1, 2]</code></td><td>มีลำดับ เพิ่มลดได้</td></tr>
+    <tr><td>ทูเพิล</td><td><code>(1, 2)</code></td><td>ข้อมูลชุดที่ตายตัว</td></tr>
+    <tr><td>ดิกชันนารี</td><td><code>{"a": 1}</code></td><td>หาข้อมูลด้วยชื่อ</td></tr>
+    <tr><td>เซ็ต</td><td><code>{1, 2}</code></td><td>ไม่เอาค่าซ้ำ หรือเทียบสองกลุ่ม</td></tr>
+  </table>
+</section>
+
+<!-- 16 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>ราคาอยู่ตัวหนึ่ง ตะกร้าอยู่อีกตัว</h1>
+<div class="screen"><span class="label">cart.py ส่วนที่ 1</span>prices = {<span class="s">"ลาเต้"</span>: 45, <span class="s">"ชาเย็น"</span>: 35, <span class="s">"โกโก้"</span>: 50}
+cart = {}
+while True:
+    name = input(<span class="s">"เมนู (Enter เพื่อจบ): "</span>).strip()
+    if name == <span class="s">""</span>:
+        break</div>
+  <div class="gap"></div>
+  <p><code>prices</code> เก็บราคา <code>cart</code> เก็บจำนวนแก้ว</p>
+</section>
+
+<!-- 17 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>ตรวจเมนู แล้วนับเพิ่ม</h1>
+<div class="screen"><span class="label">cart.py ส่วนที่ 2 (ต่อจากส่วนที่ 1)</span>    if name not in prices:
+        print(<span class="s">"ไม่มีเมนูนี้"</span>)
+        continue
+    cart[name] = cart.get(name, 0) + 1</div>
+  <div class="gap"></div>
+  <p>สั่งลาเต้ครั้งแรก <code>get</code> ได้ 0 จึงเก็บ 1</p>
+  <p>สั่งอีกครั้ง <code>get</code> ได้ 1 จึงเก็บ 2</p>
+</section>
+
+<!-- 18 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>ชื่อเดียว หยิบได้ทั้งราคาและจำนวน</h1>
+<div class="screen"><span class="label">cart.py ส่วนที่ 3 (ต่อจากส่วนที่ 2)</span>total = 0
+for name, cups in cart.items():
+    cost = prices[name] * cups
+    print(f<span class="s">"{name} {cups} แก้ว {cost} บาท"</span>)
+    total += cost
+print(f<span class="s">"รวม {total} บาท"</span>)</div>
+  <div class="gap"></div>
+  <p>ส่วนนี้ชิดซ้าย อยู่นอกลูป while จึงคิดเงินครั้งเดียวตอนจบ</p>
+</section>
+
+<!-- 19 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>สั่งลาเต้สองครั้ง รวมเป็นบรรทัดเดียว</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">รัน cart.py</span><span class="o">เมนู (Enter เพื่อจบ): </span><span class="u">ลาเต้</span><span class="o">
+เมนู (Enter เพื่อจบ): </span><span class="u">มัทฉะ</span><span class="o">
+ไม่มีเมนูนี้
+เมนู (Enter เพื่อจบ): </span><span class="u">โกโก้</span><span class="o">
+เมนู (Enter เพื่อจบ): </span><span class="u">ลาเต้</span><span class="o">
+เมนู (Enter เพื่อจบ):</span></div>
+<div class="screen"><span class="label">แล้วแสดง</span><span class="o">ลาเต้ 2 แก้ว 90 บาท
+โกโก้ 1 แก้ว 50 บาท
+รวม 140 บาท</span></div>
+  </div>
+</section>
+
+<!-- 20 ข้อผิดพลาดที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
+    <tr><td><code>prices["มัทฉะ"]</code></td><td class="errname">KeyError</td><td><code>prices.get("มัทฉะ", 0)</code></td></tr>
+    <tr><td><code>prices["name"]</code></td><td class="errname">KeyError</td><td><code>prices[name]</code></td></tr>
+    <tr><td><code>{"นม": 4, "ไข่", 12}</code></td><td class="errname">SyntaxError</td><td><code>{"นม": 4, "ไข่": 12}</code></td></tr>
+    <tr><td><code>stock.append("ไข่")</code></td><td class="errname">AttributeError</td><td><code>stock["ไข่"] = 12</code></td></tr>
+    <tr><td><code>for a, b in stock:</code></td><td class="errname">ValueError</td><td><code>for a, b in stock.items():</code></td></tr>
+    <tr><td><code>people[0]</code> เมื่อเป็นเซ็ต</td><td class="errname">TypeError</td><td><code>sorted(people)[0]</code></td></tr>
+  </table>
+</section>
+
+<!-- 21 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>ทายผลลัพธ์</h2>
+      <p>โค้ด 6 ชุด</p>
+      <p>in ค้นเฉพาะ key</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>ห้องยืมอุปกรณ์กีฬา</h2>
+      <p>จุดผิด 4 จุด</p>
+      <p>ทดสอบให้ครบทุกทาง</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>เช็กชื่อเข้าค่าย</h2>
+      <p>ใครมากี่ครั้ง</p>
+      <p>ใครยังไม่มา</p>
+    </div>
+  </div>
+</section>
+
+<!-- 22 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 09</h1>
+  <ul class="plain">
+    <li>ดิกชันนารีเก็บเป็นคู่ key กับ value หยิบด้วย key</li>
+    <li><code>d[key] = value</code> ใช้ทั้งเพิ่มและแก้</li>
+    <li><code>get(key, 0)</code> ได้ค่าสำรอง เหมาะกับการนับ</li>
+    <li>อยากได้ทั้ง key และ value ใช้ <code>.items()</code></li>
+    <li>เซ็ตไม่มีค่าซ้ำ และไม่มีตำแหน่ง</li>
+    <li><code>&amp;</code> ทั้งสองกลุ่ม&emsp;<code>|</code> รวมกัน&emsp;<code>-</code> มีแค่ฝั่งซ้าย</li>
+  </ul>
+</section>
+
+<!-- 23 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="บทต่อไป">
+  <p class="course"># บทต่อไป</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 10<br>ฟังก์ชัน</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนจนจบบทนี้</p>
+  <div class="gap"></div><div class="gap"></div>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+  <p class="course">เนื้อหา CC BY 4.0   โค้ด MIT License</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

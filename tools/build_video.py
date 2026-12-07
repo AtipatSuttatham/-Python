@@ -67,6 +67,7 @@ PRONOUNCE = [
     (r"ZeroDivisionError", "{en:zero division error}"),
     (r"ValueError", "{en:value error}"),
     (r"IndexError", "{en:index error}"),
+    (r"KeyError", "{en:key error}"),
     (r"IndentationError", "{en:indentation error}"),
     (r"(?<![A-Za-z])elif(?![A-Za-z])", "{en:el if}"),
     (r"AttributeError", "{en:attribute error}"),
@@ -123,7 +124,8 @@ def to_ssml(text):
     brk = ""
     text = re.sub(r"(?<!ๆ) +(?!ๆ)", brk, text)
     # ศัพท์ที่เขียนไทยแต่อ่านอังกฤษ เช่น "ลูป" อ่านว่า loop แทนตรงนี้ (ไม่ใช่ใน PRONOUNCE) เพื่อคงจังหวะหยุดรอบคำไว้
-    for th, en in (("ลูป", "loop"), ("ลิสต์", "list"), ("ทูเพิล", "tuple")):
+    for th, en in (("ลูป", "loop"), ("ลิสต์", "list"), ("ทูเพิล", "tuple"),
+                   ("ดิกชันนารี", "dictionary"), ("เซ็ต", "set")):
         text = text.replace(th, EN_OPEN + en + EN_CLOSE)
     segs = []
     for i, chunk in enumerate(re.split(r"([^]*)", text)):

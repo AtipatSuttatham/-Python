@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 07 ลูป for และ while — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="07_loops.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 07<br>for และ while</h1>
+  <p class="sub">ลูป: เขียนครั้งเดียว ทำกี่รอบก็ได้</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> for i in range(3):<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมายของบท -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>ทำซ้ำตามจำนวนรอบด้วย <code>for</code> และ <code>range()</code></li>
+    <li>ทำซ้ำตราบใดที่เงื่อนไขยังจริงด้วย <code>while</code></li>
+    <li>สะสมยอดหรือนับจำนวนในลูป</li>
+    <li>ออกจากลูปด้วย <code>break</code> ข้ามรอบด้วย <code>continue</code></li>
+  </ul>
+</section>
+
+<!-- 3 for -->
+<section class="slide" data-section="for">
+  <h1>สั่ง 3 แก้วยังพอไหว แล้ว 100 แก้วล่ะ</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">ไม่ใช้ลูป</span>print(<span class="s">"ชงลาเต้"</span>)
+print(<span class="s">"ชงลาเต้"</span>)
+print(<span class="s">"ชงลาเต้"</span>)</div>
+<div class="screen"><span class="label">ใช้ลูป</span>for i in range(3):
+    print(<span class="s">"ชงลาเต้"</span>)</div>
+  </div>
+  <div class="gap"></div>
+  <p>อยากได้ 100 รอบ เปลี่ยนแค่เลขใน <code>range(100)</code></p>
+</section>
+
+<!-- 4 for -->
+<section class="slide" data-section="for">
+  <h1>แถบเหลืองคือส่วนที่ทำซ้ำ</h1>
+<div class="screen"><span class="label">repeat.py</span>for i in range(3):
+<span class="blk">    print(f<span class="s">"ชงลาเต้แก้วที่ {i + 1}"</span>)</span>print(<span class="s">"ครบแล้ว"</span>)
+<span class="label">ผลลัพธ์</span><span class="o">ชงลาเต้แก้วที่ 1
+ชงลาเต้แก้วที่ 2
+ชงลาเต้แก้วที่ 3
+ครบแล้ว</span></div>
+</section>
+
+<!-- 5 range() -->
+<section class="slide" data-section="range()">
+  <h1>range(1, 6) ไม่รวมตัวหยุด</h1>
+  <div class="cells"><div><b>0</b></div><div class="on"><b>1</b></div><div class="on"><b>2</b></div><div class="on"><b>3</b></div><div class="on"><b>4</b></div><div class="on"><b>5</b></div><div><b>6</b></div></div>
+  <div class="gap"></div>
+  <p>เริ่มที่ 1 หยุดก่อน 6 ได้ 1 2 3 4 5</p>
+  <p>อยากได้ถึง 5 <span class="mark">ต้องเขียนหยุดที่ 6</span></p>
+  <p class="soft">กติกาเดียวกับการตัดข้อความในบทที่ 05</p>
+</section>
+
+<!-- 6 range() -->
+<section class="slide" data-section="range()">
+  <h1>range() ใส่ได้ 1 ถึง 3 ตัว</h1>
+  <table>
+    <tr><th>เขียน</th><th>ได้เลข</th><th>ความหมาย</th></tr>
+    <tr><td><code>range(5)</code></td><td>0 1 2 3 4</td><td>เริ่มที่ 0 หยุดก่อน 5</td></tr>
+    <tr><td><code>range(1, 6)</code></td><td>1 2 3 4 5</td><td>เริ่มที่ 1 หยุดก่อน 6</td></tr>
+    <tr><td><code>range(0, 10, 2)</code></td><td>0 2 4 6 8</td><td>เพิ่มทีละ 2</td></tr>
+    <tr><td><code>range(5, 0, -1)</code></td><td>5 4 3 2 1</td><td>ลดทีละ 1</td></tr>
+  </table>
+</section>
+
+<!-- 7 range() -->
+<section class="slide" data-section="range()">
+  <h1>ตารางราคาลาเต้</h1>
+<div class="screen"><span class="label">times_table.py</span>for i in range(1, 6):
+    print(f<span class="s">"45 x {i} = {45 * i}"</span>)
+<span class="label">ผลลัพธ์</span><span class="o">45 x 1 = 45
+45 x 2 = 90
+45 x 3 = 135
+45 x 4 = 180
+45 x 5 = 225</span></div>
+</section>
+
+<!-- 8 สะสมยอด -->
+<section class="slide" data-section="สะสมยอด">
+  <h1>เหมือนหยอดเหรียญใส่กระปุก</h1>
+<div class="screen"><span class="label">daily_sales.py</span>total = 0
+for day in range(1, 4):
+    sales = int(input(f<span class="s">"ยอดขายวันที่ {day}: "</span>))
+    total += sales
+print(f<span class="s">"รวม 3 วัน {total} บาท"</span>)</div>
+  <div class="gap"></div>
+  <p><code>total = 0</code> ต้องอยู่ก่อนลูป</p>
+  <p class="soft">ถ้าอยู่ในลูป กระปุกจะถูกเทออกทุกรอบ</p>
+</section>
+
+<!-- 9 สะสมยอด -->
+<section class="slide" data-section="สะสมยอด">
+  <h1>ไล่ดูทีละรอบ</h1>
+  <table>
+    <tr><th>รอบ</th><th>day</th><th>ผู้ใช้พิมพ์</th><th>total หลังจบรอบ</th></tr>
+    <tr><td>ก่อนลูป</td><td></td><td></td><td>0</td></tr>
+    <tr><td>1</td><td>1</td><td>850</td><td>850</td></tr>
+    <tr><td>2</td><td>2</td><td>1200</td><td>2050</td></tr>
+    <tr><td>3</td><td>3</td><td>640</td><td>2690</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>งงกับลูปเมื่อไร เขียนตารางแบบนี้ลงกระดาษ</p>
+</section>
+
+<!-- 10 for กับข้อความ -->
+<section class="slide" data-section="for กับข้อความ">
+  <h1>หยิบตัวอักษรทีละตัว</h1>
+<div class="screen"><span class="label">letters.py</span>code = <span class="s">"BS-0417"</span>
+digits = 0
+for letter in code:
+    if letter in <span class="s">"0123456789"</span>:
+        digits += 1
+print(f<span class="s">"มีตัวเลข {digits} ตัว"</span>)
+<span class="label">ผลลัพธ์</span><span class="o">มีตัวเลข 4 ตัว</span></div>
+</section>
+
+<!-- 11 while -->
+<section class="slide" data-section="while">
+  <h1>ทำซ้ำตราบใดที่เงื่อนไขยังจริง</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">countdown.py</span>n = 3
+while n &gt; 0:
+    print(n)
+    n -= 1
+print(<span class="s">"เปิดร้าน"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">3
+2
+1
+เปิดร้าน</span></div>
+  </div>
+  <div class="gap"></div>
+  <p>ต้องมีครบ: ค่าเริ่มต้น&emsp;เงื่อนไข&emsp;การเปลี่ยนค่าในลูป</p>
+</section>
+
+<!-- 12 while -->
+<section class="slide" data-section="while">
+  <h1>หยุดเมื่อเงื่อนไขเป็นเท็จ</h1>
+  <table>
+    <tr><th>n</th><th>n &gt; 0</th><th>ทำอะไร</th></tr>
+    <tr><td>3</td><td>True</td><td>แสดง 3 แล้วลดเหลือ 2</td></tr>
+    <tr><td>2</td><td>True</td><td>แสดง 2 แล้วลดเหลือ 1</td></tr>
+    <tr><td>1</td><td>True</td><td>แสดง 1 แล้วลดเหลือ 0</td></tr>
+    <tr><td>0</td><td>False</td><td>ออกจากลูป</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ลืม <code>n -= 1</code> ลูปจะไม่มีวันหยุด</p>
+  <p>หยุดโปรแกรมด้วยการกด <span class="mark">Ctrl + C</span> ในเทอร์มินัล</p>
+</section>
+
+<!-- 13 while -->
+<section class="slide" data-section="while">
+  <h1>ถามซ้ำจนกว่าจะตอบถูก</h1>
+<div class="screen"><span class="label">ask_again.py (บางส่วน)</span>answer = input(<span class="s">"เป็นสมาชิกไหม (y/n): "</span>).strip().lower()
+while answer != <span class="s">"y"</span> and answer != <span class="s">"n"</span>:
+    print(<span class="s">"กรุณาตอบ y หรือ n"</span>)
+    answer = input(<span class="s">"เป็นสมาชิกไหม (y/n): "</span>).strip().lower()
+<span class="label">รัน</span><span class="o">เป็นสมาชิกไหม (y/n): </span><span class="u">maybe</span><span class="o">
+กรุณาตอบ y หรือ n
+เป็นสมาชิกไหม (y/n): </span><span class="u">Y</span></div>
+</section>
+
+<!-- 14 เลือกใช้ -->
+<section class="slide" data-section="เลือกใช้">
+  <h1>for หรือ while</h1>
+  <table>
+    <tr><th>สถานการณ์</th><th>ใช้</th></tr>
+    <tr><td>รู้จำนวนรอบ เช่น 7 วัน 12 เดือน</td><td><code>for</code> กับ <code>range()</code></td></tr>
+    <tr><td>ไล่ดูทุกตัวอักษรในข้อความ</td><td><code>for</code></td></tr>
+    <tr><td>ไม่รู้จำนวนรอบ เช่น ถามจนกว่าจะตอบถูก</td><td><code>while</code></td></tr>
+  </table>
+</section>
+
+<!-- 15 break และ continue -->
+<section class="slide" data-section="break และ continue">
+  <h1>break ออก continue ข้าม</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">break</span>for i in range(4):
+    if i == 2:
+        break
+    print(i)
+<span class="label">ผลลัพธ์</span><span class="o">0
+1</span></div>
+<div class="screen"><span class="label">continue</span>for i in range(4):
+    if i == 2:
+        continue
+    print(i)
+<span class="label">ผลลัพธ์</span><span class="o">0
+1
+3</span></div>
+  </div>
+</section>
+
+<!-- 16 break และ continue -->
+<section class="slide" data-section="break และ continue">
+  <h1>เครื่องคิดเงิน</h1>
+<div class="screen"><span class="label">cashier.py (เฉพาะลูป)</span>while True:
+    price = int(input(<span class="s">"ราคา (0 เพื่อจบ): "</span>))
+    if price == 0:
+        break
+    if price &lt; 0:
+        print(<span class="s">"ราคาไม่ถูกต้อง"</span>)
+        continue
+    total += price</div>
+</section>
+
+<!-- 17 break และ continue -->
+<section class="slide" data-section="break และ continue">
+  <h1>ลบ 5 ไม่ถูกนำไปบวก</h1>
+<div class="screen"><span class="label">รัน cashier.py</span><span class="o">ราคา (0 เพื่อจบ): </span><span class="u">45</span><span class="o">
+ราคา (0 เพื่อจบ): </span><span class="u">-5</span><span class="o">
+ราคาไม่ถูกต้อง
+ราคา (0 เพื่อจบ): </span><span class="u">60</span><span class="o">
+ราคา (0 เพื่อจบ): </span><span class="u">0</span><span class="o">
+รวม 105 บาท</span></div>
+  <div class="gap"></div>
+  <p><code>while True</code> ตั้งใจให้วนไปเรื่อย ๆ มี <code>break</code> เป็นทางออก</p>
+</section>
+
+<!-- 18 ลูปซ้อนลูป -->
+<section class="slide" data-section="ลูปซ้อนลูป">
+  <h1>ลูปในครบ ลูปนอกจึงขยับ</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">seats.py</span>for row in range(1, 3):
+    for seat in range(1, 4):
+        print(f<span class="s">"แถว {row} ที่นั่ง {seat}"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">แถว 1 ที่นั่ง 1
+แถว 1 ที่นั่ง 2
+แถว 1 ที่นั่ง 3
+แถว 2 ที่นั่ง 1
+แถว 2 ที่นั่ง 2
+แถว 2 ที่นั่ง 3</span></div>
+  </div>
+  <p>2 แถว แถวละ 3 ที่นั่ง ได้ 6 บรรทัด</p>
+</section>
+
+<!-- 19 ข้อผิดพลาดที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
+    <tr><td><code>while</code> ไม่เปลี่ยนค่า</td><td class="soft">ลูปไม่หยุด</td><td><code>n -= 1</code> ในบล็อก</td></tr>
+    <tr><td><code>range(1, 7)</code> อยากได้ 7 วัน</td><td class="soft">ได้แค่ 6 วัน</td><td><code>range(1, 8)</code></td></tr>
+    <tr><td><code>total = 0</code> ในลูป</td><td class="soft">ได้แค่รอบสุดท้าย</td><td>ย้ายไปก่อนลูป</td></tr>
+    <tr><td><code>range("3")</code></td><td class="errname">TypeError</td><td>แปลงด้วย <code>int()</code></td></tr>
+    <tr><td><code>for i in 5:</code></td><td class="errname">TypeError</td><td><code>for i in range(5):</code></td></tr>
+    <tr><td><code>range(5, 0)</code></td><td class="soft">ไม่ทำงานเลย</td><td><code>range(5, 0, -1)</code></td></tr>
+  </table>
+</section>
+
+<!-- 20 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>ทายผลลัพธ์</h2>
+      <p>ลูป 6 ชุด</p>
+      <p>เขียนตารางทีละรอบ</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>กระปุกออมสิน</h2>
+      <p>จุดผิด 4 จุด</p>
+      <p>ถามครบทุกวันไหม</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>ลิฟต์ขนของ</h2>
+      <p>รับได้ 300 กก.</p>
+      <p>ใช้ break และ continue</p>
+    </div>
+  </div>
+</section>
+
+<!-- 21 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 07</h1>
+  <ul class="plain">
+    <li>รู้จำนวนรอบใช้ <code>for</code> ไม่รู้จำนวนรอบใช้ <code>while</code></li>
+    <li><code>range(เริ่ม, หยุด)</code> ไม่รวมตัวหยุด</li>
+    <li><code>total = 0</code> ก่อนลูป แล้ว <code>total +=</code> ในลูป</li>
+    <li><code>while</code> ต้องเปลี่ยนค่าในลูป หยุดฉุกเฉินด้วย Ctrl + C</li>
+    <li><code>break</code> ออกจากลูป <code>continue</code> ข้ามไปรอบถัดไป</li>
+  </ul>
+</section>
+
+<!-- 22 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="บทต่อไป">
+  <p class="course"># บทต่อไป</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 08<br>ลิสต์และทูเพิล</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนจนจบบทนี้</p>
+  <div class="gap"></div><div class="gap"></div>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+  <p class="course">เนื้อหา CC BY 4.0   โค้ด MIT License</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

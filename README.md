@@ -58,7 +58,7 @@
 | 04 | [รับข้อมูลด้วย `input()`](lessons/04-input.md) · [สไลด์](slides/04-input.pdf) · [สรุป](summaries/04-input.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 05 | [สตริง](lessons/05-strings.md) · [สไลด์](slides/05-strings.pdf) · [สรุป](summaries/05-strings.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 06 | [เงื่อนไข ตัดสินใจด้วย `if`](lessons/06-conditions.md) · [สไลด์](slides/06-conditions.pdf) · [สรุป](summaries/06-conditions.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
-| 07 | ลูป `while` และ `for` | กำลังจัดทำ |
+| 07 | [ลูป `for` และ `while`](lessons/07-loops.md) · [สไลด์](slides/07-loops.pdf) · [สรุป](summaries/07-loops.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 08 | ลิสต์และทูเพิล | กำลังจัดทำ |
 | 09 | ดิกชันนารีและเซ็ต | กำลังจัดทำ |
 | 10 | ฟังก์ชัน | กำลังจัดทำ |

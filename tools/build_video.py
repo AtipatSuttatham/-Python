@@ -120,6 +120,8 @@ def to_ssml(text):
     text = text.replace(OPEN, "").replace(CLOSE, "")
     brk = ""
     text = re.sub(r"(?<!ๆ) +(?!ๆ)", brk, text)
+    # "ลูป" อ่านว่า loop แทนตรงนี้ (ไม่ใช่ใน PRONOUNCE) เพื่อคงจังหวะหยุดรอบคำไว้
+    text = text.replace("ลูป", EN_OPEN + "loop" + EN_CLOSE)
     segs = []
     for i, chunk in enumerate(re.split(r"([^]*)", text)):
         if not chunk.strip(NBSP + " "):

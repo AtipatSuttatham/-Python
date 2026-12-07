@@ -56,7 +56,7 @@
 | 02 | [ตัวแปรและชนิดข้อมูล](lessons/02-variables-and-types.md) · [สไลด์](slides/02-variables-and-types.pdf) · [สรุป](summaries/02-variables-and-types.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 03 | [ตัวดำเนินการ](lessons/03-operators.md) · [สไลด์](slides/03-operators.pdf) · [สรุป](summaries/03-operators.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 04 | [รับข้อมูลด้วย `input()`](lessons/04-input.md) · [สไลด์](slides/04-input.pdf) · [สรุป](summaries/04-input.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
-| 05 | สตริง | กำลังจัดทำ |
+| 05 | [สตริง](lessons/05-strings.md) · [สไลด์](slides/05-strings.pdf) · [สรุป](summaries/05-strings.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 06 | เงื่อนไข `if` / `elif` / `else` | กำลังจัดทำ |
 | 07 | ลูป `while` และ `for` | กำลังจัดทำ |
 | 08 | ลิสต์และทูเพิล | กำลังจัดทำ |

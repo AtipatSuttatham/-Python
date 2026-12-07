@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 05 สตริง — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="05_strings.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 05<br>สตริง</h1>
+  <p class="sub">ประกอบ ตัด และทำความสะอาดข้อความ</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> f"สวัสดี {name}"<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมายของบท -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>แทรกตัวแปรและผลคำนวณลงในข้อความด้วย f-string</li>
+    <li>จัดรูปแบบตัวเลข ทศนิยม 2 ตำแหน่ง และ comma คั่นหลัก</li>
+    <li>หยิบตัวอักษร และตัดข้อความบางส่วนด้วย <code>[ ]</code></li>
+    <li>ใช้เมธอด <code>strip()</code>&emsp;<code>upper()</code>&emsp;<code>lower()</code>&emsp;<code>replace()</code></li>
+  </ul>
+</section>
+
+<!-- 3 f-string -->
+<section class="slide" data-section="f-string">
+  <h1>f-string เหมือนแบบฟอร์มเติมคำ</h1>
+<div class="screen"><span class="label">แบบเดิม ในบทที่ 04</span>print(<span class="s">"ยอดรวม "</span> + str(total) + <span class="s">" บาท"</span>)
+<span class="label">f-string</span>print(f<span class="s">"ยอดรวม {total} บาท"</span>)</div>
+  <div class="gap"></div>
+  <p>ใส่ <code>f</code> ติดหน้าเครื่องหมายคำพูด</p>
+  <p>ตรงไหนอยากให้เป็นค่า เขียนใน <code>{ }</code></p>
+</section>
+
+<!-- 4 f-string -->
+<section class="slide" data-section="f-string">
+  <h1>ใน { } ใส่ตัวแปรหรือคำนวณก็ได้</h1>
+<div class="screen"><span class="label">fstring.py</span>name = <span class="s">"กานดา"</span>
+cups = 3
+print(f<span class="s">"คุณ{name} สั่งลาเต้ {cups} แก้ว"</span>)
+print(f<span class="s">"ยอดรวม {cups * 45} บาท"</span>)
+<span class="label">ผลลัพธ์</span><span class="o">คุณกานดา สั่งลาเต้ 3 แก้ว
+ยอดรวม 135 บาท</span></div>
+</section>
+
+<!-- 5 จัดรูปแบบตัวเลข -->
+<section class="slide" data-section="จัดรูปแบบตัวเลข">
+  <h1>ใส่ : ต่อจากค่า แล้วบอกรูปแบบ</h1>
+  <table>
+    <tr><th>รูปแบบ</th><th>ความหมาย</th><th>ตัวอย่าง</th><th>ผล</th></tr>
+    <tr><td><code>:.2f</code></td><td>ทศนิยม 2 ตำแหน่ง</td><td><code>f"{1234.5:.2f}"</code></td><td>1234.50</td></tr>
+    <tr><td><code>:,</code></td><td>comma คั่นหลักพัน</td><td><code>f"{1500000:,}"</code></td><td>1,500,000</td></tr>
+    <tr><td><code>:,.2f</code></td><td>ทั้งสองอย่าง</td><td><code>f"{1234.5:,.2f}"</code></td><td>1,234.50</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>เปลี่ยนแค่หน้าตาตอนแสดงผล ค่าในตัวแปรยังเหมือนเดิม</p>
+</section>
+
+<!-- 6 จัดรูปแบบตัวเลข -->
+<section class="slide" data-section="จัดรูปแบบตัวเลข">
+  <h1>ยอดเงินที่อ่านง่าย</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">format_number.py</span>total = 1234.5
+share = total / 7
+print(f<span class="s">"ยอดรวม {total:.2f} บาท"</span>)
+print(f<span class="s">"ยอดรวม {total:,.2f} บาท"</span>)
+print(f<span class="s">"คนละ {share:.2f} บาท"</span>)
+print(f<span class="s">"คนดูคลิป {1500000:,} ครั้ง"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">ยอดรวม 1234.50 บาท
+ยอดรวม 1,234.50 บาท
+คนละ 176.36 บาท
+คนดูคลิป 1,500,000 ครั้ง</span></div>
+  </div>
+</section>
+
+<!-- 7 ตำแหน่ง -->
+<section class="slide" data-section="ตำแหน่ง">
+  <h1>ตำแหน่งเริ่มนับจาก 0</h1>
+  <div class="cells"><div><b>L</b><i>0</i><i>-9</i></div><div><b>A</b><i>1</i><i>-8</i></div><div><b>T</b><i>2</i><i>-7</i></div><div><b>T</b><i>3</i><i>-6</i></div><div><b>E</b><i>4</i><i>-5</i></div><div><b>-</b><i>5</i><i>-4</i></div><div><b>0</b><i>6</i><i>-3</i></div><div><b>4</b><i>7</i><i>-2</i></div><div><b>5</b><i>8</i><i>-1</i></div></div>
+  <div class="gap"></div>
+  <p>แถวบนนับจากหน้า แถวล่างนับจากหลัง</p>
+  <p><code>code[0]</code> ตัวแรก&emsp;<code>code[-1]</code> ตัวสุดท้าย</p>
+  <p><code>len(code)</code> ได้ 9 ตำแหน่งสุดท้ายจึงเป็น 8</p>
+</section>
+
+<!-- 8 ตัดข้อความ -->
+<section class="slide" data-section="ตัดข้อความ">
+  <h1>[เริ่ม:หยุด] ได้ถึงก่อนตำแหน่งหยุด</h1>
+  <div class="cells"><div class="on"><b>L</b><i>0</i><i>-9</i></div><div class="on"><b>A</b><i>1</i><i>-8</i></div><div class="on"><b>T</b><i>2</i><i>-7</i></div><div class="on"><b>T</b><i>3</i><i>-6</i></div><div class="on"><b>E</b><i>4</i><i>-5</i></div><div><b>-</b><i>5</i><i>-4</i></div><div><b>0</b><i>6</i><i>-3</i></div><div><b>4</b><i>7</i><i>-2</i></div><div><b>5</b><i>8</i><i>-1</i></div></div>
+  <div class="gap"></div>
+  <table>
+    <tr><th>โค้ด</th><th>ผล</th><th>ความหมาย</th></tr>
+    <tr><td><code>code[0:5]</code></td><td>LATTE</td><td>ตำแหน่ง 0 ถึง 4</td></tr>
+    <tr><td><code>code[:5]</code></td><td>LATTE</td><td>ไม่ใส่ตัวเริ่ม คือเริ่มจากต้น</td></tr>
+    <tr><td><code>code[6:]</code></td><td>045</td><td>ไม่ใส่ตัวหยุด คือไปจนจบ</td></tr>
+    <tr><td><code>code[-3:]</code></td><td>045</td><td>3 ตัวท้าย</td></tr>
+  </table>
+</section>
+
+<!-- 9 ตัดข้อความ -->
+<section class="slide" data-section="ตัดข้อความ">
+  <h1>ไล่เทียบทีละบรรทัด</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">index_slice.py</span>code = <span class="s">"LATTE-045"</span>
+print(len(code))
+print(code[0])
+print(code[-1])
+print(code[0:5])
+print(code[:5])
+print(code[6:])
+print(code[-3:])</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">9
+L
+5
+LATTE
+LATTE
+045
+045</span></div>
+  </div>
+</section>
+
+<!-- 10 ตัดข้อความ -->
+<section class="slide" data-section="ตัดข้อความ">
+  <h1>ภาษาไทย นับสระและวรรณยุกต์ด้วย</h1>
+  <p><code>len("ชื่อ")</code> ได้ 4 ไม่ใช่ 2</p>
+  <div class="gap"></div>
+  <table>
+    <tr><th>ตำแหน่ง</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+    <tr><td>ตัวที่เก็บ</td><td>ช ช้าง</td><td>สระอือ</td><td>ไม้เอก</td><td>อ อ่าง</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ถ้าตัดผิดที่ สระหรือวรรณยุกต์จะหลุดหายไป</p>
+  <p class="soft">บทนี้จึงฝึกตัดกับรหัสภาษาอังกฤษและตัวเลข</p>
+</section>
+
+<!-- 11 เมธอด -->
+<section class="slide" data-section="เมธอด">
+  <h1>เมธอด คือคำสั่งที่ติดมากับข้อมูล</h1>
+  <table>
+    <tr><th>เขียน</th><th>ทำอะไร</th></tr>
+    <tr><td><code>menu.strip()</code></td><td>ตัดเว้นวรรคหน้าและหลัง</td></tr>
+    <tr><td><code>menu.upper()</code></td><td>ตัวพิมพ์ใหญ่ทั้งหมด</td></tr>
+    <tr><td><code>menu.lower()</code></td><td>ตัวพิมพ์เล็กทั้งหมด</td></tr>
+    <tr><td><code>menu.replace("Iced", "Hot")</code></td><td>แทนที่ทุกจุดที่เจอ</td></tr>
+    <tr><td><code>menu.count("t")</code></td><td>นับว่ามีกี่ครั้ง</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p><code>"Latte" in menu</code> ถามว่ามีคำนี้ไหม ได้ True หรือ False</p>
+  <p class="soft">in ไม่ใช่เมธอด จึงไม่มีจุดและวงเล็บ</p>
+</section>
+
+<!-- 12 เมธอด -->
+<section class="slide" data-section="เมธอด">
+  <h1>จัดการชื่อเมนู</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">methods.py (บางส่วน)</span>menu = <span class="s">"  Iced Latte  "</span>
+clean = menu.strip()
+print(clean)
+print(clean.upper())
+print(clean.replace(<span class="s">"Iced"</span>, <span class="s">"Hot"</span>))
+print(<span class="s">"Latte"</span> in clean)
+print(clean)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">Iced Latte
+ICED LATTE
+Hot Latte
+True
+Iced Latte</span></div>
+  </div>
+</section>
+
+<!-- 13 เมธอด -->
+<section class="slide" data-section="เมธอด">
+  <h1>เมธอดไม่แก้สตริงเดิม</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">ไม่เก็บผล</span>city = <span class="s">"nan"</span>
+city.upper()
+print(city)
+<span class="label">ผลลัพธ์</span><span class="o">nan</span></div>
+<div class="screen"><span class="label">เก็บผล</span>city = <span class="s">"nan"</span>
+city = city.upper()
+print(city)
+<span class="label">ผลลัพธ์</span><span class="o">NAN</span></div>
+  </div>
+  <div class="gap"></div>
+  <p>เหมือนแก้บนสำเนา ต้นฉบับยังอยู่ <span class="mark">ต้องเก็บผลลงตัวแปร</span></p>
+</section>
+
+<!-- 14 ทำความสะอาดคำตอบ -->
+<section class="slide" data-section="ทำความสะอาดคำตอบ">
+  <h1>ตอบ Y ตัวใหญ่ก็ต้องได้</h1>
+<div class="screen"><span class="label">clean_answer.py</span>answer = input(<span class="s">"เป็นสมาชิกไหม (y/n): "</span>)
+is_member = answer.strip().lower() == <span class="s">"y"</span>
+print(f<span class="s">"สมาชิก: {is_member}"</span>)
+<span class="label">รัน แล้วพิมพ์ Y แบบมีเว้นวรรคหน้าหลัง</span><span class="o">เป็นสมาชิกไหม (y/n): </span><span class="u">  Y </span><span class="o">
+สมาชิก: True</span></div>
+</section>
+
+<!-- 15 ทำความสะอาดคำตอบ -->
+<section class="slide" data-section="ทำความสะอาดคำตอบ">
+  <h1>เมธอดต่อกัน ทำจากซ้ายไปขวา</h1>
+  <table>
+    <tr><th>ขั้น</th><th>ได้ค่า</th></tr>
+    <tr><td><code>answer</code></td><td><code>"&nbsp;&nbsp;Y "</code></td></tr>
+    <tr><td><code>.strip()</code></td><td><code>"Y"</code></td></tr>
+    <tr><td><code>.lower()</code></td><td><code>"y"</code></td></tr>
+    <tr><td><code>== "y"</code></td><td><code>True</code></td></tr>
+  </table>
+</section>
+
+<!-- 16 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>บัตรสมาชิกร้านกาแฟบ้านสวน</h1>
+<div class="screen"><span class="label">member_card.py</span>name = input(<span class="s">"ชื่อ: "</span>).strip()
+code = input(<span class="s">"รหัสสมาชิก: "</span>).strip().upper()
+spent = float(input(<span class="s">"ยอดซื้อสะสม: "</span>))
+branch = code[:2]
+hidden = <span class="s">"****"</span> + code[-2:]
+print(f<span class="s">"สมาชิก {name} สาขา {branch}"</span>)
+print(f<span class="s">"รหัส {hidden}"</span>)
+print(f<span class="s">"ยอดซื้อสะสม {spent:,.2f} บาท"</span>)</div>
+</section>
+
+<!-- 17 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>พิมพ์ตัวเล็กมา ก็ยังถูกต้อง</h1>
+<div class="screen"><span class="label">รัน member_card.py</span><span class="o">ชื่อ: </span><span class="u">กานดา</span><span class="o">
+รหัสสมาชิก: </span><span class="u">bs-0417</span><span class="o">
+ยอดซื้อสะสม: </span><span class="u">12850.5</span><span class="o">
+สมาชิก กานดา สาขา BS
+รหัส ****17
+ยอดซื้อสะสม 12,850.50 บาท</span></div>
+  <div class="gap"></div>
+  <p>ทำความสะอาดตั้งแต่ตอนรับข้อมูล ส่วนที่เหลือไม่ต้องกังวล</p>
+</section>
+
+<!-- 18 ข้อผิดพลาดที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
+    <tr><td><code>"สวัสดี {name}"</code></td><td class="soft">ได้ {name} ตามตัวอักษร</td><td><code>f"สวัสดี {name}"</code></td></tr>
+    <tr><td><code>city.upper()</code></td><td class="soft">ค่าเดิมไม่เปลี่ยน</td><td><code>city = city.upper()</code></td></tr>
+    <tr><td><code>"cha"[3]</code></td><td class="errname">IndexError</td><td><code>"cha"[-1]</code></td></tr>
+    <tr><td><code>word[0] = "C"</code></td><td class="errname">TypeError</td><td><code>word = "C" + word[1:]</code></td></tr>
+    <tr><td><code>f"{'45':.2f}"</code></td><td class="errname">ValueError</td><td>แปลงด้วย <code>float()</code> ก่อน</td></tr>
+    <tr><td><code>word.Upper()</code></td><td class="errname">AttributeError</td><td><code>word.upper()</code></td></tr>
+  </table>
+</section>
+
+<!-- 19 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>ทายผลลัพธ์</h2>
+      <p>ตัดข้อความ เมธอด</p>
+      <p>และ f-string</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>ป้ายส่งของ</h2>
+      <p>จุดผิด 4 จุด</p>
+      <p>ดูเว้นวรรคที่ซ่อนอยู่</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>อ่านรหัสพัสดุ</h2>
+      <p>แยกต้นทาง วันที่</p>
+      <p>และเลขคิว</p>
+    </div>
+  </div>
+</section>
+
+<!-- 20 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 05</h1>
+  <ul class="plain">
+    <li><code>f"ยอดรวม {total:,.2f} บาท"</code> แทรกค่าและจัดรูปแบบ</li>
+    <li>ตำแหน่งเริ่มจาก 0 ตัวสุดท้ายคือ <code>[-1]</code></li>
+    <li><code>[เริ่ม:หยุด]</code> ได้ถึงก่อนตำแหน่งหยุด ผลเป็น str</li>
+    <li>เมธอดไม่แก้สตริงเดิม ต้องเก็บผลลงตัวแปร</li>
+    <li><code>.strip().lower()</code> ก่อนเปรียบเทียบคำตอบผู้ใช้</li>
+  </ul>
+</section>
+
+<!-- 21 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="บทต่อไป">
+  <p class="course"># บทต่อไป</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 06<br>ตัดสินใจด้วย if</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนจนจบบทนี้</p>
+  <div class="gap"></div><div class="gap"></div>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+  <p class="course">เนื้อหา CC BY 4.0   โค้ด MIT License</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สรุปบทที่ 05</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — CC BY 4.0 -->
+<style>
+  :root { --u: 48px; --gut: 96px; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  .sheet {
+    position: relative; width: 1080px; height: 1350px; background: var(--paper);
+    padding: var(--u) 64px 0 calc(var(--gut) + 40px);
+    font-size: 29px; line-height: var(--u);
+  }
+  .sheet::before {
+    content: ""; position: absolute; left: 0; right: 0;
+    top: calc(var(--u) * 2); height: calc(var(--u) * 2); background: var(--line-hl);
+  }
+  .sheet > *:not(.gutter):not(.status) { position: relative; }
+  .gutter { top: 0; width: var(--gut); padding-right: 24px; font-size: 20px; height: calc(var(--u) * 27); }
+  .gutter span:first-child { visibility: hidden; }
+  .cmt { font-family: var(--mono); font-size: 22px; color: var(--ink-soft); }
+  h1 { font-size: 66px; line-height: calc(var(--u) * 2); margin: 0 0 var(--u); }
+  h2 { font-size: 32px; line-height: var(--u); }
+  p, li, td { font-size: 29px; line-height: var(--u); }
+  ul.plain li { padding-left: 44px; }
+  ul.plain li::before { left: 2px; top: calc(var(--u) / 2 - 6px); width: 12px; height: 12px; }
+  .row2 { display: grid; grid-template-columns: 1.45fr 1fr; column-gap: calc(var(--u) / 2); }
+  .screen { font-size: 26px; line-height: var(--u); padding: 24px 28px; }
+  .screen .label { font-size: 19px; line-height: var(--u); }
+  td { height: calc(var(--u) - 2px); padding-right: 20px; }
+  .gap { height: var(--u); }
+  table.types td:first-child { width: 150px; }
+  .errname { font-size: 26px; }
+  .status { height: var(--u); font-size: 20px; padding: 0 40px 0 calc(var(--gut) + 40px); gap: 32px; }
+  .status .right { gap: 32px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <p class="cmt"># สรุปบทที่ 05   Python พื้นฐาน 204101</p>
+  <h1>สตริง</h1>
+
+  <h2>f-string แทรกค่าลงในข้อความ</h2>
+<div class="screen"><span class="label">total = 1234.5</span>print(f<span class="s">"ยอดรวม {total:,.2f} บาท"</span>)
+<span class="o">ยอดรวม 1,234.50 บาท</span></div>
+  <p class="soft"><code>:.2f</code> ทศนิยม 2 ตำแหน่ง&emsp;<code>:,</code> คั่นหลักพัน</p>
+  <div class="gap"></div>
+
+  <h2>ตำแหน่งเริ่มจาก 0 ตัวสุดท้ายคือ -1</h2>
+  <div class="cells"><div class="on"><b>L</b><i>0</i><i>-9</i></div><div class="on"><b>A</b><i>1</i><i>-8</i></div><div class="on"><b>T</b><i>2</i><i>-7</i></div><div class="on"><b>T</b><i>3</i><i>-6</i></div><div class="on"><b>E</b><i>4</i><i>-5</i></div><div><b>-</b><i>5</i><i>-4</i></div><div><b>0</b><i>6</i><i>-3</i></div><div><b>4</b><i>7</i><i>-2</i></div><div><b>5</b><i>8</i><i>-1</i></div></div>
+  <p><code>code[:5]</code> ได้ LATTE&emsp;<code>code[-3:]</code> ได้ 045</p>
+  <div class="gap"></div>
+
+  <h2>เมธอด</h2>
+  <p><code>strip()</code>&emsp;<code>upper()</code>&emsp;<code>lower()</code>&emsp;<code>replace()</code>&emsp;<code>count()</code></p>
+  <p><span class="mark">ไม่แก้สตริงเดิม ต้องเก็บผล</span>&emsp;<code>s = s.strip()</code></p>
+  <div class="gap"></div>
+
+  <h2>ทำความสะอาดคำตอบก่อนเปรียบเทียบ</h2>
+  <p><code>answer.strip().lower() == "y"</code></p>
+</div>
+<script>
+  const sheet = document.querySelector(".sheet");
+  const g = document.createElement("div");
+  g.className = "gutter";
+  for (let n = 0; n <= 26; n++) {
+    const sp = document.createElement("span");
+    sp.textContent = n;
+    if (n === 2 || n === 3) sp.className = "cur";
+    g.appendChild(sp);
+  }
+  sheet.prepend(g);
+  const bar = document.createElement("div");
+  bar.className = "status";
+  bar.innerHTML = '<span class="file">05_strings.py</span><span class="right"><span>Python พื้นฐาน 204101</span><span>CC BY 4.0</span></span>';
+  sheet.appendChild(bar);
+</script>
+</body>
+</html>

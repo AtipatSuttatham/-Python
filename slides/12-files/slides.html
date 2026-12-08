@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 12 open และ with — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="12_files.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 12<br>open และ with</h1>
+  <p class="sub">อ่านและเขียนไฟล์ ให้ข้อมูลอยู่แม้ปิดโปรแกรม</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> open("note.txt")<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมายของบท -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>บันทึกข้อความลงไฟล์ด้วย <code>open()</code> และ <code>with</code></li>
+    <li>อ่านทั้งไฟล์ หรืออ่านทีละบรรทัด</li>
+    <li>เลือก <code>"w"</code> กับ <code>"a"</code> ได้ถูก ไม่เผลอลบข้อมูลเดิม</li>
+    <li>แยกข้อมูลในบรรทัดด้วย <code>split()</code></li>
+  </ul>
+</section>
+
+<!-- 3 ทำไมต้องใช้ไฟล์ -->
+<section class="slide" data-section="ทำไมต้องใช้ไฟล์">
+  <h1>ปิดโปรแกรมแล้ว ข้อมูลไปไหน</h1>
+  <table>
+    <tr><th></th><th>ตัวแปร</th><th>ไฟล์</th></tr>
+    <tr><td>เหมือนกับ</td><td>จำไว้ในหัว</td><td>จดลงสมุด</td></tr>
+    <tr><td>ปิดโปรแกรมแล้ว</td><td>หาย</td><td>ยังอยู่</td></tr>
+    <tr><td>เหมาะกับ</td><td>ใช้ระหว่างทำงาน</td><td>เก็บไว้ใช้ครั้งหน้า</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>บทนี้ใช้ไฟล์ข้อความ นามสกุล <code>.txt</code></p>
+</section>
+
+<!-- 4 เขียนไฟล์ -->
+<section class="slide" data-section="เขียนไฟล์">
+  <h1>เขียนสองบรรทัดลง note.txt</h1>
+<div class="screen"><span class="label">write_note.py</span>with open(<span class="s">"note.txt"</span>, <span class="s">"w"</span>, encoding=<span class="s">"utf-8"</span>) as file:
+    file.write(<span class="s">"ซื้อนม\n"</span>)
+    file.write(<span class="s">"รดน้ำต้นไม้\n"</span>)
+print(<span class="s">"บันทึกแล้ว"</span>)
+<span class="label">ใน note.txt</span><span class="o">ซื้อนม
+รดน้ำต้นไม้</span></div>
+</section>
+
+<!-- 5 เขียนไฟล์ -->
+<section class="slide" data-section="เขียนไฟล์">
+  <h1>แยกดูบรรทัด with ทีละส่วน</h1>
+  <table>
+    <tr><th>ส่วน</th><th>ความหมาย</th></tr>
+    <tr><td><code>open("note.txt", ...)</code></td><td>เปิดไฟล์ชื่อนี้</td></tr>
+    <tr><td><code>"w"</code></td><td>โหมดเขียน ยังไม่มีไฟล์ก็สร้างให้</td></tr>
+    <tr><td><code>encoding="utf-8"</code></td><td>วิธีเก็บตัวอักษรที่รองรับภาษาไทย</td></tr>
+    <tr><td><code>as file</code></td><td>ตั้งชื่อเรียกไฟล์ที่เปิดอยู่</td></tr>
+    <tr><td><code>with</code></td><td>ออกจากย่อหน้า แล้วปิดไฟล์ให้เอง</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p class="soft">เหมือนประตูที่ปิดเองหลังเราเดินผ่าน</p>
+</section>
+
+<!-- 6 เขียนไฟล์ -->
+<section class="slide" data-section="เขียนไฟล์">
+  <h1>write ไม่ขึ้นบรรทัดใหม่ให้</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">ไม่ใส่ \n</span>file.write(<span class="s">"ซื้อนม"</span>)
+file.write(<span class="s">"รดน้ำ"</span>)
+<span class="label">ในไฟล์</span><span class="o">ซื้อนมรดน้ำ</span></div>
+<div class="screen"><span class="label">ใส่ \n</span>file.write(<span class="s">"ซื้อนม\n"</span>)
+file.write(<span class="s">"รดน้ำ\n"</span>)
+<span class="label">ในไฟล์</span><span class="o">ซื้อนม
+รดน้ำ</span></div>
+  </div>
+  <div class="gap"></div>
+  <p><code>\n</code> คือขึ้นบรรทัดใหม่</p>
+</section>
+
+<!-- 7 เขียนไฟล์ -->
+<section class="slide" data-section="เขียนไฟล์">
+  <h1>note.txt ไปอยู่ที่ไหน</h1>
+  <table>
+    <tr><th>รันด้วย</th><th>ไฟล์อยู่ที่</th></tr>
+    <tr><td>IDLE กด F5</td><td>โฟลเดอร์เดียวกับไฟล์ .py</td></tr>
+    <tr><td>VS Code</td><td>โดยทั่วไปคือโฟลเดอร์ที่เปิดไว้</td></tr>
+    <tr><td>Terminal</td><td>โฟลเดอร์ที่ <code>cd</code> เข้าไป</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ง่ายที่สุด: เก็บ .py กับ .txt ไว้ในโฟลเดอร์เดียวกัน แล้วเปิดโฟลเดอร์นั้น</p>
+</section>
+
+<!-- 8 อ่านไฟล์ -->
+<section class="slide" data-section="อ่านไฟล์">
+  <h1>อ่านทั้งไฟล์ในครั้งเดียว</h1>
+<div class="screen"><span class="label">read_note.py (รัน write_note.py ก่อน)</span>with open(<span class="s">"note.txt"</span>, encoding=<span class="s">"utf-8"</span>) as file:
+    text = file.read()
+print(text)
+<span class="label">ผลลัพธ์</span><span class="o">ซื้อนม
+รดน้ำต้นไม้
+ </span></div>
+</section>
+
+<!-- 9 อ่านไฟล์ -->
+<section class="slide" data-section="อ่านไฟล์">
+  <h1>อ่านทีละบรรทัดด้วย for</h1>
+<div class="screen"><span class="label">read_lines.py</span>number = 1
+with open(<span class="s">"note.txt"</span>, encoding=<span class="s">"utf-8"</span>) as file:
+    for line in file:
+        print(number, line.strip())
+        number += 1
+<span class="label">ผลลัพธ์</span><span class="o">1 ซื้อนม
+2 รดน้ำต้นไม้</span></div>
+</section>
+
+<!-- 10 อ่านไฟล์ -->
+<section class="slide" data-section="อ่านไฟล์">
+  <h1>แต่ละบรรทัดมี \n ติดมาด้วย</h1>
+  <table>
+    <tr><th>โค้ดในลูป</th><th>ได้อะไร</th><th>ผลบนหน้าจอ</th></tr>
+    <tr><td><code>print(line)</code></td><td><code>"ซื้อนม\n"</code></td><td>มีบรรทัดว่างแทรก</td></tr>
+    <tr><td><code>print(line.strip())</code></td><td><code>"ซื้อนม"</code></td><td>พอดี ไม่มีบรรทัดว่าง</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p><code>print()</code> ขึ้นบรรทัดใหม่ให้อยู่แล้ว จึงกลายเป็นขึ้นสองครั้ง</p>
+</section>
+
+<!-- 11 เขียนต่อท้าย -->
+<section class="slide" data-section="เขียนต่อท้าย">
+  <h1>อยากเพิ่ม ใช้โหมด "a"</h1>
+<div class="screen"><span class="label">add_note.py</span>task = input(<span class="s">"ต้องทำอะไร: "</span>)
+with open(<span class="s">"note.txt"</span>, <span class="s">"a"</span>, encoding=<span class="s">"utf-8"</span>) as file:
+    file.write(f<span class="s">"{task}\n"</span>)
+print(<span class="s">"เพิ่มแล้ว"</span>)
+<span class="label">ใน note.txt หลังพิมพ์ ล้างจาน</span><span class="o">ซื้อนม
+รดน้ำต้นไม้
+ล้างจาน</span></div>
+</section>
+
+<!-- 12 เขียนต่อท้าย -->
+<section class="slide" data-section="เขียนต่อท้าย">
+  <h1>บันทึกวันละครั้ง สามวัน</h1>
+  <table>
+    <tr><th>วัน</th><th>เขียน</th><th>ใช้ "a" ในไฟล์มี</th><th>ใช้ "w" ในไฟล์มี</th></tr>
+    <tr><td>1</td><td>นม</td><td>นม</td><td>นม</td></tr>
+    <tr><td>2</td><td>ไข่</td><td>นม ไข่</td><td><b>ไข่</b></td></tr>
+    <tr><td>3</td><td>ข้าว</td><td>นม ไข่ ข้าว</td><td><b>ข้าว</b></td></tr>
+  </table>
+  <div class="gap"></div>
+  <p><span class="mark">"w" ล้างของเดิมทันทีที่เปิด และไม่ถามก่อน</span></p>
+</section>
+
+<!-- 13 เขียนต่อท้าย -->
+<section class="slide" data-section="เขียนต่อท้าย">
+  <h1>สามโหมดที่ใช้บ่อย</h1>
+  <table>
+    <tr><th>โหมด</th><th>ใช้ทำอะไร</th><th>มีไฟล์อยู่แล้ว</th><th>ยังไม่มีไฟล์</th></tr>
+    <tr><td><code>"r"</code> หรือไม่ใส่</td><td>อ่าน</td><td>อ่านได้</td><td class="errname">FileNotFoundError</td></tr>
+    <tr><td><code>"w"</code></td><td>เขียนใหม่</td><td><b>ล้างของเดิม</b></td><td>สร้างให้</td></tr>
+    <tr><td><code>"a"</code></td><td>เขียนต่อท้าย</td><td>เก็บของเดิม</td><td>สร้างให้</td></tr>
+  </table>
+</section>
+
+<!-- 14 ไม่มีไฟล์ -->
+<section class="slide" data-section="ไม่มีไฟล์">
+  <h1>ดัก FileNotFoundError</h1>
+<div class="screen"><span class="label">safe_read.py</span>try:
+    with open(<span class="s">"diary.txt"</span>, encoding=<span class="s">"utf-8"</span>) as file:
+        print(file.read())
+except FileNotFoundError:
+    print(<span class="s">"ยังไม่มีไฟล์ diary.txt"</span>)
+<span class="label">ผลลัพธ์</span><span class="o">ยังไม่มีไฟล์ diary.txt</span></div>
+</section>
+
+<!-- 15 ภาษาไทยในไฟล์ -->
+<section class="slide" data-section="ภาษาไทยในไฟล์">
+  <h1>ลืม encoding แล้วเกิดอะไรขึ้น</h1>
+  <table>
+    <tr><th>ตอนเขียน</th><th>ตอนอ่าน</th><th>ผล</th></tr>
+    <tr><td>utf-8</td><td>utf-8</td><td>อ่านได้ปกติ</td></tr>
+    <tr><td>utf-8</td><td>ไม่ใส่</td><td>บางเครื่องได้ตัวประหลาด</td></tr>
+    <tr><td>ไม่ใส่</td><td>ไม่ใส่</td><td>บางเครื่องบันทึกภาษาไทยไม่ได้</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ใส่ <code>encoding="utf-8"</code> ทุกครั้ง ทั้งเขียนและอ่าน</p>
+</section>
+
+<!-- 16 แยกข้อมูล -->
+<section class="slide" data-section="แยกข้อมูล">
+  <h1>สองค่าในบรรทัดเดียว คั่นด้วย comma</h1>
+<div class="screen"><span class="label">split_line.py</span>line = <span class="s">"ลาเต้,55\n"</span>
+name, price = line.strip().split(<span class="s">","</span>)
+print(name)
+print(price * 2)
+print(int(price) * 2)</div>
+  <div class="gap"></div>
+  <p>สองบรรทัดสุดท้าย ได้ผลเหมือนกันไหม</p>
+</section>
+
+<!-- 17 แยกข้อมูล -->
+<section class="slide" data-section="แยกข้อมูล">
+  <h1>strip แล้ว split แล้วแตกค่า</h1>
+  <table>
+    <tr><th>ขั้น</th><th>ได้อะไร</th></tr>
+    <tr><td><code>line</code></td><td><code>"ลาเต้,55\n"</code></td></tr>
+    <tr><td><code>.strip()</code></td><td><code>"ลาเต้,55"</code></td></tr>
+    <tr><td><code>.split(",")</code></td><td><code>["ลาเต้", "55"]</code></td></tr>
+    <tr><td><code>price * 2</code></td><td><code>"5555"</code> เพราะเป็นข้อความ</td></tr>
+    <tr><td><code>int(price) * 2</code></td><td><code>110</code></td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ทุกอย่างที่อ่านจากไฟล์เป็นข้อความเสมอ</p>
+</section>
+
+<!-- 18 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>อ่านรายการเดิม ไม่มีก็ได้ลิสต์ว่าง</h1>
+<div class="screen"><span class="label">expense.py ส่วนที่ 1</span>def read_items():
+    try:
+        with open(<span class="s">"expense.txt"</span>, encoding=<span class="s">"utf-8"</span>) as file:
+            return file.readlines()
+    except FileNotFoundError:
+        return []</div>
+  <div class="gap"></div>
+  <p><code>readlines()</code> ได้ลิสต์ของทุกบรรทัด</p>
+</section>
+
+<!-- 19 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>บันทึกรายการใหม่ต่อท้าย</h1>
+<div class="screen"><span class="label">expense.py ส่วนที่ 2 (ต่อจากส่วนที่ 1)</span>def add_item(name, price):
+    with open(<span class="s">"expense.txt"</span>, <span class="s">"a"</span>, encoding=<span class="s">"utf-8"</span>) as file:
+        file.write(f<span class="s">"{name},{price}\n"</span>)</div>
+  <div class="gap"></div>
+  <p>หนึ่งรายการคือหนึ่งบรรทัด เช่น <code>กาแฟ,45</code></p>
+</section>
+
+<!-- 20 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>แสดงรายการเดิมและยอดรวม</h1>
+<div class="screen"><span class="label">expense.py ส่วนที่ 3 (ต่อจากส่วนที่ 2)</span>total = 0
+for line in read_items():
+    name, price = line.strip().split(<span class="s">","</span>)
+    print(f<span class="s">"{name} {price} บาท"</span>)
+    total += int(price)
+print(f<span class="s">"รวม {total} บาท"</span>)</div>
+</section>
+
+<!-- 21 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>ถามรายการใหม่ แล้วบันทึก</h1>
+<div class="screen"><span class="label">expense.py ส่วนที่ 4 (ต่อจากส่วนที่ 3)</span>new_name = input(<span class="s">"จ่ายค่าอะไร: "</span>)
+new_price = int(input(<span class="s">"กี่บาท: "</span>))
+add_item(new_name, new_price)
+print(<span class="s">"บันทึกแล้ว"</span>)</div>
+</section>
+
+<!-- 22 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>ปิดแล้วเปิดใหม่ ข้อมูลยังอยู่</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">รันครั้งแรก</span><span class="o">รวม 0 บาท
+จ่ายค่าอะไร: </span><span class="u">ข้าวมันไก่</span><span class="o">
+กี่บาท: </span><span class="u">50</span><span class="o">
+บันทึกแล้ว</span></div>
+<div class="screen"><span class="label">รันครั้งที่สอง</span><span class="o">ข้าวมันไก่ 50 บาท
+รวม 50 บาท
+จ่ายค่าอะไร: </span><span class="u">กาแฟ</span><span class="o">
+กี่บาท: </span><span class="u">45</span><span class="o">
+บันทึกแล้ว</span></div>
+  </div>
+  <div class="gap"></div>
+  <p>โปรแกรมที่ใช้ไฟล์ ต้องทดสอบอย่างน้อยสองครั้ง</p>
+</section>
+
+<!-- 23 ข้อผิดพลาดที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
+    <tr><td><code>file.write(45)</code></td><td class="errname">TypeError</td><td><code>file.write(f"{45}\n")</code></td></tr>
+    <tr><td>ลืม <code>\n</code></td><td>ข้อความติดกัน</td><td>ใส่ท้ายทุกบรรทัด</td></tr>
+    <tr><td>ใช้ <code>"w"</code> ทั้งที่อยากเพิ่ม</td><td>ข้อมูลเดิมหาย</td><td>ใช้ <code>"a"</code></td></tr>
+    <tr><td>ชื่อหรือโฟลเดอร์ผิด</td><td class="errname">FileNotFoundError</td><td>ตรวจชื่อ แล้วตรวจโฟลเดอร์</td></tr>
+    <tr><td><code>file.read()</code> นอก <code>with</code></td><td class="errname">ValueError</td><td>ย้ายเข้า <code>with</code></td></tr>
+    <tr><td>ชื่อรายการมี comma</td><td class="errname">ValueError</td><td>อย่าใช้ comma ในชื่อ</td></tr>
+  </table>
+</section>
+
+<!-- 24 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>ทายผลลัพธ์</h2>
+      <p>โค้ด 6 ชุด</p>
+      <p>ดูโหมดให้ดี</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>สมุดดื่มน้ำ</h2>
+      <p>จุดผิด 4 จุด</p>
+      <p>ต้องรันสองครั้ง</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>สมุดคำศัพท์</h2>
+      <p>ไฟล์กับดิกชันนารี</p>
+      <p>ปิดแล้วยังจำได้</p>
+    </div>
+  </div>
+  <div class="gap"></div>
+  <p>สร้างโฟลเดอร์ใหม่สำหรับฝึก จะได้ไม่เผลอเขียนทับไฟล์อื่น</p>
+</section>
+
+<!-- 25 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 12</h1>
+  <ul class="plain">
+    <li><code>with open(...) as file:</code> เปิดแล้วปิดให้เอง</li>
+    <li><code>"w"</code> ล้างของเดิม <code>"a"</code> ต่อท้าย ไม่ใส่คืออ่าน</li>
+    <li><code>write()</code> ต้องใส่ <code>\n</code> เอง</li>
+    <li>อ่านด้วย <code>for</code> แล้วใช้ <code>strip()</code> และ <code>split()</code></li>
+    <li>ค่าที่อ่านจากไฟล์เป็นข้อความเสมอ</li>
+  </ul>
+</section>
+
+<!-- 26 อ้างอิง -->
+<section class="slide" data-section="อ้างอิง">
+  <h1>อ้างอิงและศึกษาเพิ่มเติม</h1>
+  <div class="refs">
+    <p>การอ่านและเขียนไฟล์</p>
+    <a href="https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files">docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files</a>
+    <p>เมธอดของไฟล์</p>
+    <a href="https://docs.python.org/3/tutorial/inputoutput.html#methods-of-file-objects">docs.python.org/3/tutorial/inputoutput.html#methods-of-file-objects</a>
+    <p>ฟังก์ชัน open() และโหมดต่าง ๆ</p>
+    <a href="https://docs.python.org/3/builtins/functions.html#open">docs.python.org/3/builtins/functions.html#open</a>
+  </div>
+  <div class="gap"></div>
+  <p class="small">Python Software Foundation, Python 3 Documentation (ภาษาอังกฤษ) เข้าถึงเมื่อ 9 ธันวาคม 2569</p>
+  <p class="small">คำอธิบาย ตัวอย่าง และแบบฝึกหัดในสไลด์นี้เขียนขึ้นใหม่ ไม่ได้คัดลอกหรือแปลจากเอกสารข้างต้น</p>
+</section>
+
+<!-- 27 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="บทต่อไป">
+  <p class="course"># บทต่อไป</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 13<br>import random</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนจนจบบทนี้</p>
+  <div class="gap"></div>
+  <p class="course">© 2026 นายอธิภัทร สุตธรรม&emsp;เนื้อหา CC BY 4.0&emsp;โค้ด MIT License</p>
+  <p class="course">ศึกษาเพิ่มเติม: เอกสารทางการ docs.python.org/3/tutorial</p>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

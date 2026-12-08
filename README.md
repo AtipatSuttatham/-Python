@@ -62,7 +62,7 @@
 | 08 | [ลิสต์และทูเพิล](lessons/08-lists-tuples.md) · [สไลด์](slides/08-lists-tuples.pdf) · [สรุป](summaries/08-lists-tuples.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 09 | [ดิกชันนารีและเซ็ต](lessons/09-dicts-sets.md) · [สไลด์](slides/09-dicts-sets.pdf) · [สรุป](summaries/09-dicts-sets.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 10 | [ฟังก์ชัน](lessons/10-functions.md) · [สไลด์](slides/10-functions.pdf) · [สรุป](summaries/10-functions.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
-| 11 | อ่าน error และ `try` / `except` | กำลังจัดทำ |
+| 11 | [อ่าน error และ `try` / `except`](lessons/11-errors.md) · [สไลด์](slides/11-errors.pdf) · [สรุป](summaries/11-errors.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 12 | อ่าน/เขียนไฟล์ | กำลังจัดทำ |
 | 13 | โมดูลมาตรฐาน | กำลังจัดทำ |
 | 14 | แนะนำคลาสและออบเจกต์ | กำลังจัดทำ |

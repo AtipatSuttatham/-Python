@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 11 try และ except — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="11_errors.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 11<br>try และ except</h1>
+  <p class="sub">อ่าน error ให้เป็น แล้วทำให้โปรแกรมไปต่อได้</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> int("ห้า")<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมายของบท -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>อ่านข้อความ error แล้วบอกได้ว่าเกิดอะไร ที่ไหน</li>
+    <li>ใช้ <code>print()</code> หาจุดผิด แม้ไม่มี error</li>
+    <li>ใช้ <code>try</code> และ <code>except</code> รับมือเมื่อผู้ใช้พิมพ์ผิด</li>
+    <li>ดัก error เฉพาะชนิดที่คาดไว้</li>
+  </ul>
+</section>
+
+<!-- 3 อ่าน error -->
+<section class="slide" data-section="อ่าน error">
+  <h1>โปรแกรมนี้จะพังที่บรรทัดไหน</h1>
+<div class="screen"><span class="label">split_bill.py (ตั้งใจให้พัง)</span>def per_person(total, people):
+    return total / people       <span class="c"># บรรทัด 2</span>
+
+
+print(<span class="s">"หารค่าอาหาร"</span>)
+print(per_person(900, 0))       <span class="c"># บรรทัด 6</span></div>
+  <div class="gap"></div>
+  <p>บรรทัด 2 ในฟังก์ชัน หรือบรรทัด 6 ที่เรียก</p>
+</section>
+
+<!-- 4 อ่าน error -->
+<section class="slide" data-section="อ่าน error">
+  <h1>Python รายงานว่าผ่านบรรทัดไหนมาบ้าง</h1>
+<div class="screen"><span class="label">ผลลัพธ์ (ตัดเส้นที่ชี้ตำแหน่งออก เพื่อให้อ่านง่าย)</span><span class="o">หารค่าอาหาร
+Traceback (most recent call last):
+  File "split_bill.py", line 6, in &lt;module&gt;
+    print(per_person(900, 0))
+  File "split_bill.py", line 2, in per_person
+    return total / people
+ZeroDivisionError: division by zero</span></div>
+</section>
+
+<!-- 5 อ่าน error -->
+<section class="slide" data-section="อ่าน error">
+  <h1>อ่านจากล่างขึ้นบน</h1>
+  <table>
+    <tr><th>ดูตรงไหน</th><th>เจออะไร</th><th>รู้อะไร</th></tr>
+    <tr><td>1. บรรทัดล่างสุด</td><td class="errname">ZeroDivisionError</td><td>เกิดอะไร: หารด้วยศูนย์</td></tr>
+    <tr><td>2. line ตัวล่าง</td><td><code>line 2, in per_person</code></td><td>พังที่ไหน</td></tr>
+    <tr><td>3. line ตัวบน</td><td><code>line 6, in &lt;module&gt;</code></td><td>ใครเรียกมา</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>พังที่บรรทัด 2 แต่ต้นเหตุคือเลข 0 ที่บรรทัด 6</p>
+  <p><span class="mark">บรรทัดที่พัง ไม่ใช่บรรทัดที่ผิดเสมอไป</span></p>
+</section>
+
+<!-- 6 อ่าน error -->
+<section class="slide" data-section="อ่าน error">
+  <h1>ความผิดพลาดมีสามแบบ</h1>
+  <table>
+    <tr><th>แบบ</th><th>อาการ</th><th>ตัวอย่าง</th><th>รับมือ</th></tr>
+    <tr><td>เขียนผิดรูปแบบ</td><td>ไม่เริ่มทำงานเลย</td><td>ลืม <code>:</code></td><td>แก้โค้ด</td></tr>
+    <tr><td>พังระหว่างทำงาน</td><td>ทำได้บางส่วนแล้วหยุด</td><td><code>int("ห้า")</code></td><td>แก้โค้ด หรือ <code>try</code></td></tr>
+    <tr><td>คิดผิด</td><td>ไม่มี error แต่คำตอบผิด</td><td>บวกผิดตัว</td><td>ตรวจด้วย <code>print()</code></td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>แบบที่สามหายากที่สุด เพราะไม่มีอะไรเตือน</p>
+</section>
+
+<!-- 7 อ่าน error -->
+<section class="slide" data-section="อ่าน error">
+  <h1>ชื่อ error บอกว่าควรตรวจอะไร</h1>
+  <table>
+    <tr><th>ชื่อ</th><th>ความหมาย</th><th>ตรวจอะไรก่อน</th></tr>
+    <tr><td class="errname">NameError</td><td>ไม่รู้จักชื่อนี้</td><td>สะกดผิด หรือยังไม่ได้สร้าง</td></tr>
+    <tr><td class="errname">TypeError</td><td>ชนิดใช้ด้วยกันไม่ได้</td><td>ลืม <code>int()</code> หรือ <code>return</code></td></tr>
+    <tr><td class="errname">ValueError</td><td>ชนิดถูก แต่ค่าใช้ไม่ได้</td><td>ข้อความที่ส่งให้ <code>int()</code></td></tr>
+    <tr><td class="errname">IndexError</td><td>ลิสต์ไม่มีตำแหน่งนี้</td><td>ตำแหน่งเริ่มที่ 0</td></tr>
+    <tr><td class="errname">KeyError</td><td>ดิกชันนารีไม่มี key นี้</td><td>สะกด key</td></tr>
+    <tr><td class="errname">ZeroDivisionError</td><td>หารด้วยศูนย์</td><td>ตัวหาร</td></tr>
+  </table>
+</section>
+
+<!-- 8 หาจุดผิด -->
+<section class="slide" data-section="หาจุดผิด">
+  <h1>ต้องได้ 125 แต่โปรแกรมตอบ 30</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">find_bug.py (ตั้งใจให้คิดผิด)</span>def total_price(prices):
+    total = 0
+    for price in prices:
+        total = price
+        print(<span class="s">"ตรวจ"</span>, price, total)
+    return total
+
+print(total_price([40, 55, 30]))</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">ตรวจ 40 40
+ตรวจ 55 55
+ตรวจ 30 30
+30</span></div>
+  </div>
+</section>
+
+<!-- 9 หาจุดผิด -->
+<section class="slide" data-section="หาจุดผิด">
+  <h1>เทียบค่าที่เห็น กับค่าที่ควรเป็น</h1>
+  <table>
+    <tr><th>รอบ</th><th>price</th><th>total ที่เห็น</th><th>total ที่ควรเป็น</th></tr>
+    <tr><td>1</td><td>40</td><td>40</td><td>40</td></tr>
+    <tr><td>2</td><td>55</td><td><b>55</b></td><td>95</td></tr>
+    <tr><td>3</td><td>30</td><td><b>30</b></td><td>125</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ผิดตั้งแต่รอบที่ 2 เพราะ <code>total = price</code> เขียนทับค่าเดิม</p>
+  <p>แก้เป็น <code>total += price</code> แล้วลบ print ที่ใช้ตรวจ</p>
+</section>
+
+<!-- 10 try และ except -->
+<section class="slide" data-section="try และ except">
+  <h1>ลองทำก่อน ถ้าพังมีแผนสำรอง</h1>
+<div class="screen"><span class="label">next_age.py</span>try:
+    age = int(input(<span class="s">"อายุ: "</span>))
+    print(f<span class="s">"ปีหน้าอายุ {age + 1}"</span>)
+except ValueError:
+    print(<span class="s">"พิมพ์ตัวเลขเท่านั้น"</span>)
+print(<span class="s">"จบโปรแกรม"</span>)</div>
+  <div class="gap"></div>
+  <p><code>try</code> คือลองทำ ส่วน <code>except</code> คือทำเมื่อเกิด error ชนิดนี้</p>
+</section>
+
+<!-- 11 try และ except -->
+<section class="slide" data-section="try และ except">
+  <h1>พังตรงไหน ข้ามที่เหลือใน try</h1>
+  <table>
+    <tr><th>บรรทัด</th><th>พิมพ์ 20</th><th>พิมพ์ ยี่สิบ</th></tr>
+    <tr><td><code>age = int(...)</code></td><td>ได้ 20</td><td class="errname">ValueError</td></tr>
+    <tr><td><code>print(...)</code> ใน try</td><td>ปีหน้าอายุ 21</td><td class="soft">ถูกข้าม</td></tr>
+    <tr><td><code>print(...)</code> ใน except</td><td class="soft">ถูกข้าม</td><td>พิมพ์ตัวเลขเท่านั้น</td></tr>
+    <tr><td>บรรทัดสุดท้าย</td><td>จบโปรแกรม</td><td>จบโปรแกรม</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ทั้งสองแบบไปถึงบรรทัดสุดท้าย โปรแกรมไม่หยุดกลางทาง</p>
+</section>
+
+<!-- 12 try และ except -->
+<section class="slide" data-section="try และ except">
+  <h1>พังได้สองแบบ ก็มี except สองอัน</h1>
+<div class="screen"><span class="label">two_errors.py</span>try:
+    total = int(input(<span class="s">"ค่าอาหาร: "</span>))
+    people = int(input(<span class="s">"กี่คน: "</span>))
+    print(f<span class="s">"คนละ {total / people} บาท"</span>)
+except ValueError:
+    print(<span class="s">"พิมพ์ตัวเลขเท่านั้น"</span>)
+except ZeroDivisionError:
+    print(<span class="s">"จำนวนคนเป็น 0 ไม่ได้"</span>)</div>
+</section>
+
+<!-- 13 try และ except -->
+<section class="slide" data-section="try และ except">
+  <h1>ทำเฉพาะ except ที่ชนิดตรงกัน</h1>
+  <table>
+    <tr><th>ค่าอาหาร</th><th>กี่คน</th><th>เกิดอะไร</th><th>ผลลัพธ์</th></tr>
+    <tr><td>900</td><td>3</td><td>ไม่มี error</td><td>คนละ 300.0 บาท</td></tr>
+    <tr><td>900</td><td>สาม</td><td class="errname">ValueError</td><td>พิมพ์ตัวเลขเท่านั้น</td></tr>
+    <tr><td>900</td><td>0</td><td class="errname">ZeroDivisionError</td><td>จำนวนคนเป็น 0 ไม่ได้</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>Python ไล่ดูจากบนลงล่าง แล้วทำเพียงอันเดียว</p>
+</section>
+
+<!-- 14 ถามซ้ำ -->
+<section class="slide" data-section="ถามซ้ำ">
+  <h1>ถามจนกว่าจะได้ตัวเลข</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">ask_again.py</span>while True:
+    try:
+        cups = int(input(<span class="s">"กี่แก้ว: "</span>))
+    except ValueError:
+        print(<span class="s">"พิมพ์ตัวเลขเท่านั้น"</span>)
+    else:
+        break
+print(f<span class="s">"รับ {cups} แก้ว"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">กี่แก้ว: </span><span class="u">สอง</span><span class="o">
+พิมพ์ตัวเลขเท่านั้น
+กี่แก้ว: </span><span class="u">2</span><span class="o">
+รับ 2 แก้ว</span></div>
+  </div>
+</section>
+
+<!-- 15 ถามซ้ำ -->
+<section class="slide" data-section="ถามซ้ำ">
+  <h1>try except else ทำเมื่อไร</h1>
+  <table>
+    <tr><th>ส่วน</th><th>ทำเมื่อไร</th><th>ใน ask_again.py</th></tr>
+    <tr><td><code>try</code></td><td>ลองทำเสมอ</td><td>แปลงเป็นตัวเลข</td></tr>
+    <tr><td><code>except</code></td><td>เกิด error ชนิดที่ระบุ</td><td>เตือน แล้ววนไปถามใหม่</td></tr>
+    <tr><td><code>else</code></td><td>try ผ่าน ไม่มี error</td><td>ออกจากลูป</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ใน <code>try</code> ใส่แค่บรรทัดที่อาจพัง</p>
+</section>
+
+<!-- 16 ดูข้อความ error -->
+<section class="slide" data-section="ดูข้อความ error">
+  <h1>as เก็บ error ไว้ในตัวแปร</h1>
+<div class="screen"><span class="label">show_error.py</span>try:
+    number = int(<span class="s">"ห้า"</span>)
+except ValueError as error:
+    print(<span class="s">"เกิดปัญหา:"</span>, error)
+<span class="label">ผลลัพธ์</span><span class="o">เกิดปัญหา: invalid literal for int() with base 10: 'ห้า'</span></div>
+  <div class="gap"></div>
+  <p>ไว้หาสาเหตุเอง ส่วนผู้ใช้ควรได้ข้อความที่อ่านเข้าใจ</p>
+</section>
+
+<!-- 17 ข้อควรระวัง -->
+<section class="slide" data-section="ข้อควรระวัง">
+  <h1>พิมพ์ตัวเลขแล้ว ทำไมยังโดนเตือน</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">hidden_bug.py (ไม่ควรทำตาม)</span>try:
+    price = int(<span class="s">"50"</span>)
+    print(prise * 2)
+except:
+    print(<span class="s">"พิมพ์ตัวเลขเท่านั้น"</span>)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">พิมพ์ตัวเลขเท่านั้น</span></div>
+  </div>
+  <div class="gap"></div>
+  <p><code>except:</code> เปล่า ๆ รับ error ทุกชนิด จึงซ่อนจุดผิดของเราไว้</p>
+</section>
+
+<!-- 18 ข้อควรระวัง -->
+<section class="slide" data-section="ข้อควรระวัง">
+  <h1>ใช้ if หรือ try</h1>
+  <table>
+    <tr><th>สถานการณ์</th><th>ใช้</th></tr>
+    <tr><td>ตรวจก่อนได้ง่าย เช่น ต้องมากกว่า 0</td><td><code>if</code></td></tr>
+    <tr><td>ต้องลองก่อนถึงรู้ เช่น แปลงเป็นตัวเลข</td><td><code>try</code></td></tr>
+    <tr><td>เราเขียนโค้ดผิดเอง</td><td>แก้โค้ด</td></tr>
+  </table>
+</section>
+
+<!-- 19 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>ด่านแรก แปลงเป็นตัวเลขได้ไหม</h1>
+<div class="screen"><span class="label">parcel.py ส่วนที่ 1</span>def ask_number(text):
+    while True:
+        try:
+            number = int(input(text))
+        except ValueError:
+            print(<span class="s">"พิมพ์ตัวเลขเท่านั้น"</span>)</div>
+  <div class="gap"></div>
+  <p>ไม่ได้ ก็เตือน แล้ววนกลับไปถามใหม่</p>
+</section>
+
+<!-- 20 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>ด่านที่สอง มากกว่า 0 ไหม</h1>
+<div class="screen"><span class="label">parcel.py ส่วนที่ 2 (ต่อจากส่วนที่ 1 ยังอยู่ใน ask_number)</span>        else:
+            if number &gt; 0:
+                return number
+            print(<span class="s">"ต้องมากกว่า 0"</span>)</div>
+  <div class="gap"></div>
+  <p><code>else</code> ต้องย่อหน้าตรงกับ <code>try</code> และ <code>except</code></p>
+  <p>ผ่านทั้งสองด่าน จึง <code>return</code></p>
+</section>
+
+<!-- 21 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>shipping เหมือนบทที่ 10</h1>
+<div class="screen"><span class="label">parcel.py ส่วนที่ 3 (ต่อจากส่วนที่ 2)</span>def shipping(weight, express=False):
+    cost = 30
+    if weight &gt; 2:
+        cost += (weight - 2) * 10
+    if express:
+        cost += 40
+    return cost</div>
+</section>
+
+<!-- 22 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>ส่วนหลักก็ไม่ต้องแก้</h1>
+<div class="screen"><span class="label">parcel.py ส่วนที่ 4 (ต่อจากส่วนที่ 3)</span>kilos = ask_number(<span class="s">"น้ำหนัก (กก.): "</span>)
+normal = shipping(kilos)
+fast = shipping(kilos, express=True)
+print(f<span class="s">"ส่งธรรมดา {normal} บาท"</span>)
+print(f<span class="s">"ส่งด่วน {fast} บาท"</span>)</div>
+  <div class="gap"></div>
+  <p>อยากปรับวิธีถาม ก็แก้ที่ฟังก์ชันเดียว</p>
+</section>
+
+<!-- 23 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>สองด่านก่อนคิดเงิน</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">รัน parcel.py</span><span class="o">น้ำหนัก (กก.): </span><span class="u">ห้า</span><span class="o">
+พิมพ์ตัวเลขเท่านั้น
+น้ำหนัก (กก.): </span><span class="u">0</span><span class="o">
+ต้องมากกว่า 0
+น้ำหนัก (กก.): </span><span class="u">5</span><span class="o">
+ส่งธรรมดา 60 บาท
+ส่งด่วน 100 บาท</span></div>
+<div>  <table>
+    <tr><th>พิมพ์</th><th>try</th><th>if</th></tr>
+    <tr><td>ห้า</td><td>ไม่ผ่าน</td><td class="soft">ไม่ได้ถาม</td></tr>
+    <tr><td>0</td><td>ผ่าน</td><td>ไม่ผ่าน</td></tr>
+    <tr><td>5</td><td>ผ่าน</td><td>ผ่าน</td></tr>
+  </table></div>
+  </div>
+</section>
+
+<!-- 24 ข้อผิดพลาดที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
+    <tr><td>มี <code>try</code> ไม่มี <code>except</code></td><td class="errname">SyntaxError</td><td>เติม <code>except ValueError:</code></td></tr>
+    <tr><td><code>except TypeError:</code></td><td class="errname">ValueError</td><td><code>except ValueError:</code></td></tr>
+    <tr><td><code>int()</code> อยู่นอก <code>try</code></td><td class="errname">ValueError</td><td>ย้ายเข้า <code>try</code></td></tr>
+    <tr><td>ใช้ตัวแปรที่ไม่ได้ค่า</td><td class="errname">NameError</td><td>ย้ายไปไว้ใน <code>else</code></td></tr>
+    <tr><td><code>except Valueerror:</code></td><td class="errname">NameError</td><td>ตัวใหญ่ V และ E</td></tr>
+    <tr><td><code>except:</code> เปล่า ๆ</td><td>จุดผิดถูกซ่อน</td><td>ระบุชนิดเสมอ</td></tr>
+  </table>
+</section>
+
+<!-- 25 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>ทายผลลัพธ์</h2>
+      <p>โค้ด 6 ชุด</p>
+      <p>ไล่นิ้วทีละบรรทัด</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>ตู้ขนม</h2>
+      <p>จุดผิด 4 จุด</p>
+      <p>บางจุดไม่มี error</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>สมุดนับก้าว</h2>
+      <p>พิมพ์ผิดแล้วไม่พัง</p>
+      <p>หาค่าเฉลี่ย</p>
+    </div>
+  </div>
+</section>
+
+<!-- 26 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 11</h1>
+  <ul class="plain">
+    <li>อ่าน error จากล่างขึ้นบน</li>
+    <li>ไม่มี error แต่คำตอบผิด ใช้ <code>print()</code> ตรวจค่า</li>
+    <li><code>try</code> ลองทำ <code>except</code> แผนสำรอง <code>else</code> ทำเมื่อผ่าน</li>
+    <li>พังตรงไหน ที่เหลือใน <code>try</code> ถูกข้าม</li>
+    <li>ระบุชนิด error เสมอ</li>
+  </ul>
+</section>
+
+<!-- 27 อ้างอิง -->
+<section class="slide" data-section="อ้างอิง">
+  <h1>อ้างอิงและศึกษาเพิ่มเติม</h1>
+  <div class="refs">
+    <p>ข้อผิดพลาดและการอ่านข้อความ error</p>
+    <a href="https://docs.python.org/3/tutorial/errors.html#exceptions">docs.python.org/3/tutorial/errors.html#exceptions</a>
+    <p>การจัดการด้วย try และ except</p>
+    <a href="https://docs.python.org/3/tutorial/errors.html#handling-exceptions">docs.python.org/3/tutorial/errors.html#handling-exceptions</a>
+    <p>รายชื่อ error ใน Python</p>
+    <a href="https://docs.python.org/3/builtins/exceptions.html#concrete-exceptions">docs.python.org/3/builtins/exceptions.html#concrete-exceptions</a>
+  </div>
+  <div class="gap"></div>
+  <p class="small">Python Software Foundation, Python 3 Documentation (ภาษาอังกฤษ) เข้าถึงเมื่อ 9 ธันวาคม 2569</p>
+  <p class="small">คำอธิบาย ตัวอย่าง และแบบฝึกหัดในสไลด์นี้เขียนขึ้นใหม่ ไม่ได้คัดลอกหรือแปลจากเอกสารข้างต้น</p>
+</section>
+
+<!-- 28 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="บทต่อไป">
+  <p class="course"># บทต่อไป</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 12<br>open และ with</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนจนจบบทนี้</p>
+  <div class="gap"></div>
+  <p class="course">© 2026 นายอธิภัทร สุตธรรม&emsp;เนื้อหา CC BY 4.0&emsp;โค้ด MIT License</p>
+  <p class="course">ศึกษาเพิ่มเติม: เอกสารทางการ docs.python.org/3/tutorial</p>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

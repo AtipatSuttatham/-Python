@@ -70,5 +70,13 @@ is_member = input("เป็นสมาชิกไหม (y/n): ").strip().low
 | `f"{'45':.2f}"` | `ValueError` | แปลงด้วย `float()` ก่อน |
 | `word.Upper()` | `AttributeError` | `upper()` |
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [ข้อความเบื้องต้น](https://docs.python.org/3/tutorial/introduction.html#text)
+- [เมธอดของสตริง](https://docs.python.org/3/builtins/stdtypes.html#string-methods)
+- [f-string](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

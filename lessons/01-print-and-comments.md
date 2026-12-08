@@ -461,5 +461,12 @@ NameError: name 'แสดงชื่อร้าน' is not defined
 
 บทต่อไป: **บทที่ 02 — ตัวแปรและชนิดข้อมูล**
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [ฟังก์ชัน print()](https://docs.python.org/3/builtins/functions.html#print)
+- [แนะนำ Python แบบไม่เป็นทางการ (มีเรื่อง comment)](https://docs.python.org/3/tutorial/introduction.html)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

@@ -67,5 +67,12 @@ is_member = input("เป็นสมาชิกไหม (y/n): ") == "y"
 | `int(input("n: ")` | `SyntaxError` | `))` |
 | `bool(input(...))` | ไม่มี error ค่าผิด | `input(...) == "y"` |
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [ฟังก์ชัน input()](https://docs.python.org/3/builtins/functions.html#input)
+- [ฟังก์ชัน int()](https://docs.python.org/3/builtins/functions.html#int)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

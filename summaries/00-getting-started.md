@@ -62,5 +62,12 @@ print("นี่คือโปรแกรมแรกของฉัน")
 | `NameError` | ลืมใส่ `" "` รอบข้อความ |
 | `SyntaxError: invalid character` | พิมพ์ `( )` และ `" "` ใหม่ด้วยแป้นภาษาอังกฤษ |
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [การใช้ Python บน Windows](https://docs.python.org/3/using/windows.html)
+- [โหมดโต้ตอบ](https://docs.python.org/3/tutorial/interpreter.html#interactive-mode)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

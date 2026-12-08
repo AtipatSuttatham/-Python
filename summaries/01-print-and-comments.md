@@ -65,5 +65,12 @@ print("รวม", 125, "บาท")  # อธิบายบรรทัดน�
 | `can only concatenate str` | ใช้ `+` ต่อข้อความกับตัวเลข | ใช้ `,` แทน |
 | `NameError` กับข้อความไทย | เขียน comment ไม่มี `#` | ใส่ `#` |
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [ฟังก์ชัน print()](https://docs.python.org/3/builtins/functions.html#print)
+- [แนะนำ Python แบบไม่เป็นทางการ (มีเรื่อง comment)](https://docs.python.org/3/tutorial/introduction.html)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

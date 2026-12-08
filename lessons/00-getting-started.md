@@ -327,5 +327,12 @@ SyntaxError: invalid character '“' (U+201C)
 
 บทต่อไป: **บทที่ 01 — แสดงผลด้วย `print()` และ comment**
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [การใช้ Python บน Windows](https://docs.python.org/3/using/windows.html)
+- [โหมดโต้ตอบ](https://docs.python.org/3/tutorial/interpreter.html#interactive-mode)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

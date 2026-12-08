@@ -64,5 +64,13 @@ while n > 0:               # 2. เงื่อนไข
 | `for i in 5:` | `TypeError` | `range(5)` |
 | `range(5, 0)` | ไม่ทำงานเลย | `range(5, 0, -1)` |
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [คำสั่ง for](https://docs.python.org/3/tutorial/controlflow.html#for-statements)
+- [ฟังก์ชัน range()](https://docs.python.org/3/tutorial/controlflow.html#the-range-function)
+- [break และ continue](https://docs.python.org/3/tutorial/controlflow.html#break-and-continue-statements)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

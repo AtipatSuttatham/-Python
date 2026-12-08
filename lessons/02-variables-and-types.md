@@ -385,5 +385,12 @@ price
 
 บทต่อไป: **บทที่ 03 — ตัวดำเนินการ**
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [ตัวเลขและข้อความเบื้องต้น](https://docs.python.org/3/tutorial/introduction.html#using-python-as-a-calculator)
+- [ฟังก์ชัน type()](https://docs.python.org/3/builtins/functions.html#type)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

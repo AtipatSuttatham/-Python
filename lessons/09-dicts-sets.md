@@ -369,5 +369,12 @@ TypeError: 'set' object is not subscriptable
 
 บทต่อไป: **บทที่ 10 — ฟังก์ชัน**
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [ดิกชันนารี](https://docs.python.org/3/tutorial/datastructures.html#dictionaries)
+- [เซ็ต](https://docs.python.org/3/tutorial/datastructures.html#sets)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

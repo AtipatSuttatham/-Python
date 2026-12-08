@@ -70,5 +70,12 @@ croissants = croissants - 6   # ทำฝั่งขวาก่อน: 20 - 6 
 | `NameError: name 'true'` | `true` ตัวเล็ก | `True` |
 | `can only concatenate str` | `+` ระหว่างข้อความกับตัวเลข | ใช้ `,` แทน |
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [ตัวเลขและข้อความเบื้องต้น](https://docs.python.org/3/tutorial/introduction.html#using-python-as-a-calculator)
+- [ฟังก์ชัน type()](https://docs.python.org/3/builtins/functions.html#type)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

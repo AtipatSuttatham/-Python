@@ -65,5 +65,13 @@ elif is_student and age <= 22:
 | `a == "y" or "Y"` | ไม่มี error จริงเสมอ | `a == "y" or a == "Y"` |
 | `>= 50` อยู่บน `>= 500` | ไม่มี error ค่าผิด | เงื่อนไขที่เข้ายากไว้บนสุด |
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [คำสั่ง if](https://docs.python.org/3/tutorial/controlflow.html#if-statements)
+- [การเปรียบเทียบ](https://docs.python.org/3/builtins/stdtypes.html#comparisons)
+- [and, or, not](https://docs.python.org/3/builtins/stdtypes.html#boolean-operations-and-or-not)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

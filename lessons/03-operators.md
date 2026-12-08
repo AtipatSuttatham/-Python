@@ -417,5 +417,12 @@ False
 
 บทต่อไป: **บทที่ 04 — รับข้อมูลด้วย `input()`**
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [ตัวเลขและการคำนวณ](https://docs.python.org/3/tutorial/introduction.html#numbers)
+- [ลำดับความสำคัญของตัวดำเนินการ](https://docs.python.org/3/reference/expressions.html#operator-precedence)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

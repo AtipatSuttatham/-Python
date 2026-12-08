@@ -319,5 +319,12 @@ is_member = bool(input("เป็นสมาชิกไหม (True/False): ")
 
 บทต่อไป: **บทที่ 05 — สตริง**
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [ฟังก์ชัน input()](https://docs.python.org/3/builtins/functions.html#input)
+- [ฟังก์ชัน int()](https://docs.python.org/3/builtins/functions.html#int)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

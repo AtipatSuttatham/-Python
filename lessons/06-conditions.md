@@ -365,5 +365,13 @@ NameError: name 'level' is not defined
 
 บทต่อไป: **บทที่ 07 — ลูป**
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [คำสั่ง if](https://docs.python.org/3/tutorial/controlflow.html#if-statements)
+- [การเปรียบเทียบ](https://docs.python.org/3/builtins/stdtypes.html#comparisons)
+- [and, or, not](https://docs.python.org/3/builtins/stdtypes.html#boolean-operations-and-or-not)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

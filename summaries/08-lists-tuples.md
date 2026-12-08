@@ -63,5 +63,12 @@ width, height = size       # แตกค่า
 | `w, h = (30, 20, 10)` | `ValueError` | ตัวแปรเท่าจำนวนค่า |
 | `["นม" "ไข่"]` | รวมเป็นตัวเดียว | ใส่ comma |
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [ลิสต์และเมธอดของลิสต์](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists)
+- [ทูเพิล](https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

@@ -378,5 +378,12 @@ print(len(items))
 
 บทต่อไป: **บทที่ 09 — ดิกชันนารีและเซ็ต**
 
+## ศึกษาเพิ่มเติม
+
+เอกสารทางการของ Python (ภาษาอังกฤษ) เปิดอ่านหรือใช้ตรวจสอบรายละเอียดได้
+
+- [ลิสต์และเมธอดของลิสต์](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists)
+- [ทูเพิล](https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences)
+
 ---
 © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License

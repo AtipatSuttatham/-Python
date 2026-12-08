@@ -68,6 +68,7 @@ PRONOUNCE = [
     (r"ValueError", "{en:value error}"),
     (r"IndexError", "{en:index error}"),
     (r"KeyError", "{en:key error}"),
+    (r"UnboundLocalError", "{en:unbound local error}"),
     (r"IndentationError", "{en:indentation error}"),
     (r"(?<![A-Za-z])elif(?![A-Za-z])", "{en:el if}"),
     (r"AttributeError", "{en:attribute error}"),

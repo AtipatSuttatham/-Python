@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สรุปบทที่ 10</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — CC BY 4.0 -->
+<style>
+  :root { --u: 48px; --gut: 96px; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; }
+  .sheet {
+    position: relative; width: 1080px; height: 1350px; background: var(--paper);
+    padding: var(--u) 64px 0 calc(var(--gut) + 40px);
+    font-size: 29px; line-height: var(--u);
+  }
+  .sheet::before {
+    content: ""; position: absolute; left: 0; right: 0;
+    top: calc(var(--u) * 2); height: calc(var(--u) * 2); background: var(--line-hl);
+  }
+  .sheet > *:not(.gutter):not(.status) { position: relative; }
+  .gutter { top: 0; width: var(--gut); padding-right: 24px; font-size: 20px; height: calc(var(--u) * 27); }
+  .gutter span:first-child { visibility: hidden; }
+  .cmt { font-family: var(--mono); font-size: 22px; color: var(--ink-soft); }
+  h1 { font-size: 66px; line-height: calc(var(--u) * 2); margin: 0 0 var(--u); }
+  h2 { font-size: 32px; line-height: var(--u); }
+  p, li, td { font-size: 29px; line-height: var(--u); }
+  ul.plain li { padding-left: 44px; }
+  ul.plain li::before { left: 2px; top: calc(var(--u) / 2 - 6px); width: 12px; height: 12px; }
+  .row2 { display: grid; grid-template-columns: 1.45fr 1fr; column-gap: calc(var(--u) / 2); }
+  .screen { font-size: 26px; line-height: var(--u); padding: 24px 28px; }
+  .screen .label { font-size: 19px; line-height: var(--u); }
+  td { height: calc(var(--u) - 2px); padding-right: 20px; }
+  .gap { height: var(--u); }
+  table.types td:first-child { width: 150px; }
+  .errname { font-size: 26px; }
+  .status { height: var(--u); font-size: 20px; padding: 0 40px 0 calc(var(--gut) + 40px); gap: 32px; }
+  .status .right { gap: 32px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <p class="cmt"># สรุปบทที่ 10   Python พื้นฐาน 204101</p>
+  <h1>ฟังก์ชัน</h1>
+
+  <h2>สร้าง แล้วเรียก</h2>
+<div class="screen">def area(width, height):   <span class="c"># สร้าง</span>
+    return width * height  <span class="c"># ส่งกลับ</span>
+room = area(4, 3)          <span class="c"># เรียก ได้ 12</span></div>
+  <div class="gap"></div>
+
+  <h2>print กับ return</h2>
+  <table class="types">
+    <tr><td><code>print()</code></td><td>แสดงให้คนดู เก็บใส่ตัวแปรได้ None</td></tr>
+    <tr><td><code>return</code></td><td>ส่งค่าให้โปรแกรมใช้ต่อ แล้วจบฟังก์ชัน</td></tr>
+  </table>
+  <div class="gap"></div>
+
+  <h2>ค่าเริ่มต้น และการระบุชื่อ</h2>
+<div class="screen">def order(menu, cups=1, sweet=50):
+    print(menu, cups, sweet)
+order(<span class="s">"ลาเต้"</span>)             <span class="c"># cups 1 sweet 50</span>
+order(<span class="s">"ชาเย็น"</span>, sweet=25)  <span class="c"># ข้าม cups</span></div>
+  <div class="gap"></div>
+
+  <h2>ตัวแปรข้างในแยกจากข้างนอก</h2>
+  <p>ชื่อเหมือนกันก็เป็นคนละตัว</p>
+  <p><span class="mark">รับเข้าทางพารามิเตอร์ ส่งออกทาง return</span></p>
+</div>
+<script>
+  const sheet = document.querySelector(".sheet");
+  const g = document.createElement("div");
+  g.className = "gutter";
+  for (let n = 0; n <= 26; n++) {
+    const sp = document.createElement("span");
+    sp.textContent = n;
+    if (n === 2 || n === 3) sp.className = "cur";
+    g.appendChild(sp);
+  }
+  sheet.prepend(g);
+  const bar = document.createElement("div");
+  bar.className = "status";
+  bar.innerHTML = '<span class="file">10_functions.py</span><span class="right"><span>© 2026 นายอธิภัทร สุตธรรม</span><span>CC BY 4.0</span></span>';
+  sheet.appendChild(bar);
+</script>
+</body>
+</html>

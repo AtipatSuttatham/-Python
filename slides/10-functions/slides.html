@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 10 ฟังก์ชัน — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="10_functions.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 10<br>def และ return</h1>
+  <p class="sub">ฟังก์ชัน: ตั้งชื่อให้โค้ด แล้วเรียกใช้ซ้ำ</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> area(4, 3)<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมายของบท -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>สร้างฟังก์ชันด้วย <code>def</code> และเรียกใช้ซ้ำ</li>
+    <li>ส่งข้อมูลเข้าทางพารามิเตอร์ และตั้งค่าเริ่มต้น</li>
+    <li>รับผลลัพธ์ด้วย <code>return</code> และแยกให้ออกจาก <code>print()</code></li>
+    <li>รู้ว่าตัวแปรในฟังก์ชันกับข้างนอกแยกกัน</li>
+  </ul>
+</section>
+
+<!-- 3 สร้างและเรียก -->
+<section class="slide" data-section="สร้างและเรียก">
+  <h1>อยากให้เส้นยาวขึ้น ต้องแก้กี่ที่</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">ไม่มีฟังก์ชัน แก้ทุกเส้น</span>print(<span class="s">"-"</span> * 20)
+print(<span class="s">"ร้านกาแฟบ้านสวน"</span>)
+print(<span class="s">"-"</span> * 20)</div>
+<div class="screen"><span class="label">มีฟังก์ชัน แก้ที่เดียว</span>def show_line():
+    print(<span class="s">"-"</span> * 20)
+
+show_line()
+print(<span class="s">"ร้านกาแฟบ้านสวน"</span>)
+show_line()</div>
+  </div>
+  <div class="gap"></div>
+  <p>ผลลัพธ์เหมือนกัน แต่ทางขวาเขียนเส้นไว้ที่เดียว</p>
+</section>
+
+<!-- 4 สร้างและเรียก -->
+<section class="slide" data-section="สร้างและเรียก">
+  <h1>def คือสร้าง ชื่อ() คือเรียก</h1>
+  <table>
+    <tr><th>โค้ด</th><th>ความหมาย</th></tr>
+    <tr><td><code>def show_line():</code></td><td>สร้าง Python จำไว้ แต่ยังไม่ทำงาน</td></tr>
+    <tr><td><code>&emsp;&emsp;print("-" * 20)</code></td><td>โค้ดข้างใน ต้องย่อหน้า</td></tr>
+    <tr><td><code>show_line()</code></td><td>เรียก ให้ทำงานตอนนี้</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ต้องสร้างก่อนเรียก และตอนเรียกต้องมีวงเล็บ</p>
+  <p class="soft">เหมือนสูตรเครื่องดื่มติดผนัง เขียนครั้งเดียว สั่งกี่แก้วก็ได้</p>
+</section>
+
+<!-- 5 พารามิเตอร์ -->
+<section class="slide" data-section="พารามิเตอร์">
+  <h1>ส่งข้อมูลเข้าไปในวงเล็บ</h1>
+<div class="screen"><span class="label">call_queue.py</span>def call_queue(name, drink):
+    print(f<span class="s">"คุณ{name} {drink}ได้แล้วครับ"</span>)
+
+call_queue(<span class="s">"กานดา"</span>, <span class="s">"ลาเต้"</span>)
+call_queue(<span class="s">"วิทย์"</span>, <span class="s">"โกโก้"</span>)
+<span class="label">ผลลัพธ์</span><span class="o">คุณกานดา ลาเต้ได้แล้วครับ
+คุณวิทย์ โกโก้ได้แล้วครับ</span></div>
+</section>
+
+<!-- 6 พารามิเตอร์ -->
+<section class="slide" data-section="พารามิเตอร์">
+  <h1>ค่าจับคู่ตามลำดับ</h1>
+  <table>
+    <tr><th>เรียก</th><th>name</th><th>drink</th></tr>
+    <tr><td><code>call_queue("กานดา", "ลาเต้")</code></td><td>กานดา</td><td>ลาเต้</td></tr>
+    <tr><td><code>call_queue("วิทย์", "โกโก้")</code></td><td>วิทย์</td><td>โกโก้</td></tr>
+    <tr><td><code>call_queue("ลาเต้", "กานดา")</code></td><td><b>ลาเต้</b></td><td><b>กานดา</b></td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>แถวสุดท้ายสลับที่ จึงได้ คุณลาเต้ กานดาได้แล้วครับ</p>
+  <p class="soft">พารามิเตอร์คือชื่อที่เตรียมไว้ อาร์กิวเมนต์คือค่าที่ส่งจริง</p>
+</section>
+
+<!-- 7 return -->
+<section class="slide" data-section="return">
+  <h1>return ส่งผลลัพธ์กลับมา</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">area.py</span>def area(width, height):
+    return width * height
+
+room = area(4, 3)
+hall = area(10, 6)
+print(room, hall)
+print(room + hall)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">12 60
+72</span></div>
+  </div>
+</section>
+
+<!-- 8 return -->
+<section class="slide" data-section="return">
+  <h1>area(4, 3) กลายเป็น 12</h1>
+  <table>
+    <tr><th>บรรทัด</th><th>width</th><th>height</th><th>ส่งกลับ</th></tr>
+    <tr><td><code>room = area(4, 3)</code></td><td>4</td><td>3</td><td>12 เก็บใน room</td></tr>
+    <tr><td><code>hall = area(10, 6)</code></td><td>10</td><td>6</td><td>60 เก็บใน hall</td></tr>
+    <tr><td><code>print(room + hall)</code></td><td></td><td></td><td>12 + 60 ได้ 72</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ได้ค่ากลับมาแล้ว จะเก็บ คำนวณต่อ หรือแสดงก็ได้</p>
+</section>
+
+<!-- 9 return -->
+<section class="slide" data-section="return">
+  <h1>print กับ return ต่างกันตรงไหน</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">ใช้ print</span>def add_print(a, b):
+    print(a + b)
+x = add_print(2, 3)
+print(x)
+<span class="label">ผลลัพธ์</span><span class="o">5
+None</span></div>
+<div class="screen"><span class="label">ใช้ return</span>def add_return(a, b):
+    return a + b
+y = add_return(2, 3)
+print(y)
+<span class="label">ผลลัพธ์</span><span class="o">5</span></div>
+  </div>
+</section>
+
+<!-- 10 return -->
+<section class="slide" data-section="return">
+  <h1>print ให้คนดู return ให้โปรแกรมใช้ต่อ</h1>
+  <table>
+    <tr><th></th><th>print ในฟังก์ชัน</th><th>return</th></tr>
+    <tr><td>ทำอะไร</td><td>แสดงบนหน้าจอ</td><td>ส่งค่ากลับไปจุดที่เรียก</td></tr>
+    <tr><td>เก็บใส่ตัวแปร</td><td>ได้ None</td><td>ได้ค่าจริง</td></tr>
+    <tr><td>เอาไปบวกต่อ</td><td class="errname">TypeError</td><td>ได้</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ฟังก์ชันที่ไม่มี <code>return</code> จะส่ง None กลับมา</p>
+</section>
+
+<!-- 11 return -->
+<section class="slide" data-section="return">
+  <h1>เจอ return แล้วจบทันที</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">ticket.py</span>def ticket(age):
+    if age &lt; 12:
+        return 80
+    if age &gt;= 60:
+        return 100
+    return 160
+for age in [8, 12, 60]:
+    print(age, ticket(age))</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">8 80
+12 160
+60 100</span></div>
+  </div>
+</section>
+
+<!-- 12 return -->
+<section class="slide" data-section="return">
+  <h1>อายุไหนจบที่บรรทัดไหน</h1>
+  <table>
+    <tr><th>age</th><th>age < 12</th><th>age >= 60</th><th>ได้ราคา</th></tr>
+    <tr><td>8</td><td>จริง จบเลย</td><td class="soft">ไม่ได้ถาม</td><td>80</td></tr>
+    <tr><td>12</td><td>ไม่จริง</td><td>ไม่จริง</td><td>160</td></tr>
+    <tr><td>60</td><td>ไม่จริง</td><td>จริง จบเลย</td><td>100</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ผ่านมาถึงบรรทัดสุดท้ายได้ แปลว่าไม่ตรงเงื่อนไขไหนเลย</p>
+  <p>จึงไม่ต้องใช้ <code>else</code></p>
+</section>
+
+<!-- 13 ค่าเริ่มต้น -->
+<section class="slide" data-section="ค่าเริ่มต้น">
+  <h1>ไม่ส่งมา ก็ใช้ค่าที่ตั้งไว้</h1>
+<div class="screen"><span class="label">order.py</span>def order(menu, cups=1, sweet=50):
+    print(f<span class="s">"{menu} {cups} แก้ว หวาน {sweet}%"</span>)
+
+order(<span class="s">"ลาเต้"</span>)
+order(<span class="s">"โกโก้"</span>, 2)
+order(<span class="s">"ชาเย็น"</span>, sweet=25)</div>
+  <div class="gap"></div>
+  <p><code>cups=1</code> และ <code>sweet=50</code> คือค่าเริ่มต้น</p>
+</section>
+
+<!-- 14 ค่าเริ่มต้น -->
+<section class="slide" data-section="ค่าเริ่มต้น">
+  <h1>เรียกได้สามแบบ</h1>
+  <table>
+    <tr><th>เรียก</th><th>ผลลัพธ์</th></tr>
+    <tr><td><code>order("ลาเต้")</code></td><td>ลาเต้ 1 แก้ว หวาน 50%</td></tr>
+    <tr><td><code>order("โกโก้", 2)</code></td><td>โกโก้ 2 แก้ว หวาน 50%</td></tr>
+    <tr><td><code>order("ชาเย็น", sweet=25)</code></td><td>ชาเย็น 1 แก้ว หวาน 25%</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>แถวสุดท้ายระบุชื่อ จึงข้าม cups ไปได้</p>
+  <p>ตัวที่มีค่าเริ่มต้น ต้องอยู่หลังตัวที่ไม่มี</p>
+</section>
+
+<!-- 15 return -->
+<section class="slide" data-section="return">
+  <h1>ส่งกลับสองค่าก็ได้</h1>
+<div class="screen"><span class="label">low_high.py</span>def low_high(temps):
+    return min(temps), max(temps)
+
+low, high = low_high([31, 28, 34])
+print(f<span class="s">"ต่ำสุด {low} สูงสุด {high}"</span>)
+<span class="label">ผลลัพธ์</span><span class="o">ต่ำสุด 28 สูงสุด 34</span></div>
+</section>
+
+<!-- 16 ขอบเขตตัวแปร -->
+<section class="slide" data-section="ขอบเขตตัวแปร">
+  <h1>ชื่อเหมือนกัน แต่คนละตัว</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">scope.py</span>price = 100
+
+def sale():
+    price = 80
+    print(<span class="s">"ข้างใน"</span>, price)
+
+sale()
+print(<span class="s">"ข้างนอก"</span>, price)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">ข้างใน 80
+ข้างนอก 100</span></div>
+  </div>
+</section>
+
+<!-- 17 ขอบเขตตัวแปร -->
+<section class="slide" data-section="ขอบเขตตัวแปร">
+  <h1>ข้างในกับข้างนอกเห็นกันแค่ไหน</h1>
+  <table>
+    <tr><th>ทำอะไร</th><th>ผล</th></tr>
+    <tr><td>ข้างนอก ใช้ตัวแปรข้างใน</td><td class="errname">NameError</td></tr>
+    <tr><td>ข้างใน อ่านตัวแปรข้างนอก</td><td>ได้</td></tr>
+    <tr><td>ข้างใน ตั้งค่าชื่อเดียวกัน</td><td>ได้ตัวใหม่ ข้างนอกไม่เปลี่ยน</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>รับเข้าทางพารามิเตอร์ ส่งออกทาง <code>return</code></p>
+  <p class="soft">เหมือนกระดาษทดในครัว ใช้เสร็จแล้วทิ้ง</p>
+</section>
+
+<!-- 18 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>ถามจนกว่าจะได้เลขที่ใช้ได้</h1>
+<div class="screen"><span class="label">parcel.py ส่วนที่ 1</span>def ask_number(text):
+    while True:
+        number = int(input(text))
+        if number &gt; 0:
+            return number
+        print(<span class="s">"ต้องมากกว่า 0"</span>)</div>
+  <div class="gap"></div>
+  <p><code>return</code> ออกจากทั้งลูปและฟังก์ชัน ไม่ต้องใช้ <code>break</code></p>
+</section>
+
+<!-- 19 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>shipping คิดเงินอย่างเดียว</h1>
+<div class="screen"><span class="label">parcel.py ส่วนที่ 2 (ต่อจากส่วนที่ 1)</span>def shipping(weight, express=False):
+    cost = 30
+    if weight &gt; 2:
+        cost += (weight - 2) * 10
+    if express:
+        cost += 40
+    return cost</div>
+</section>
+
+<!-- 20 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>ส่วนหลักเหลือแค่ ถาม คิด แสดง</h1>
+<div class="screen"><span class="label">parcel.py ส่วนที่ 3 (ต่อจากส่วนที่ 2)</span>kilos = ask_number(<span class="s">"น้ำหนัก (กก.): "</span>)
+normal = shipping(kilos)
+fast = shipping(kilos, express=True)
+print(f<span class="s">"ส่งธรรมดา {normal} บาท"</span>)
+print(f<span class="s">"ส่งด่วน {fast} บาท"</span>)</div>
+  <div class="gap"></div>
+  <p>ฟังก์ชันเดียว เรียกสองครั้ง ได้ราคาสองแบบ</p>
+</section>
+
+<!-- 21 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>พัสดุ 5 กิโลกรัม ค่าส่งเท่าไร</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">รัน parcel.py</span><span class="o">น้ำหนัก (กก.): </span><span class="u">0</span><span class="o">
+ต้องมากกว่า 0
+น้ำหนัก (กก.): </span><span class="u">5</span><span class="o">
+ส่งธรรมดา 60 บาท
+ส่งด่วน 100 บาท</span></div>
+<div class="screen"><span class="label">วิธีคิด</span>เริ่มต้น 30
+เกินมา 3 กก. = 30
+ธรรมดา 30 + 30 = 60
+ด่วน 60 + 40 = 100</div>
+  </div>
+  <div class="gap"></div>
+  <p>ถ้าพิมพ์ตัวหนังสือจะยังได้ ValueError เราจะแก้ในบทที่ 11</p>
+</section>
+
+<!-- 22 ข้อผิดพลาดที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
+    <tr><td><code>show_line</code></td><td>ไม่มีอะไรเกิดขึ้น</td><td><code>show_line()</code></td></tr>
+    <tr><td>เรียกก่อน <code>def</code></td><td class="errname">NameError</td><td>ย้าย <code>def</code> ขึ้นบน</td></tr>
+    <tr><td><code>call_queue("กานดา")</code></td><td class="errname">TypeError</td><td>ส่งให้ครบสองค่า</td></tr>
+    <tr><td>ใช้ <code>print</code> แล้วเอาไปบวก</td><td class="errname">TypeError</td><td>ใช้ <code>return</code></td></tr>
+    <tr><td>ใช้ตัวแปรข้างในจากข้างนอก</td><td class="errname">NameError</td><td><code>room = area(4, 3)</code></td></tr>
+    <tr><td><code>count += 1</code> กับตัวข้างนอก</td><td class="errname">UnboundLocalError</td><td>รับเข้า แล้ว <code>return</code></td></tr>
+  </table>
+</section>
+
+<!-- 23 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>ทายผลลัพธ์</h2>
+      <p>โค้ด 6 ชุด</p>
+      <p>หา return ให้เจอ</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>สนามแบดให้เช่า</h2>
+      <p>จุดผิด 4 จุด</p>
+      <p>ระวังคำว่า None</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>หารค่าทริป</h2>
+      <p>เขียนสองฟังก์ชัน</p>
+      <p>ส่งกลับสองค่า</p>
+    </div>
+  </div>
+</section>
+
+<!-- 24 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 10</h1>
+  <ul class="plain">
+    <li><code>def</code> คือสร้าง ส่วน <code>ชื่อ()</code> คือเรียก</li>
+    <li>พารามิเตอร์รับข้อมูลเข้า ตั้งค่าเริ่มต้นได้</li>
+    <li><code>return</code> ส่งค่ากลับ และจบฟังก์ชันทันที</li>
+    <li>ไม่มี <code>return</code> จะได้ None</li>
+    <li>ตัวแปรในฟังก์ชันแยกจากข้างนอก</li>
+  </ul>
+</section>
+
+<!-- 25 อ้างอิง -->
+<section class="slide" data-section="อ้างอิง">
+  <h1>อ้างอิงและศึกษาเพิ่มเติม</h1>
+  <div class="refs">
+    <p>การสร้างฟังก์ชัน</p>
+    <a href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions">docs.python.org/3/tutorial/controlflow.html#defining-functions</a>
+    <p>ค่าเริ่มต้นของพารามิเตอร์</p>
+    <a href="https://docs.python.org/3/tutorial/controlflow.html#default-argument-values">docs.python.org/3/tutorial/controlflow.html#default-argument-values</a>
+    <p>การระบุชื่อตอนเรียก</p>
+    <a href="https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments">docs.python.org/3/tutorial/controlflow.html#keyword-arguments</a>
+  </div>
+  <div class="gap"></div>
+  <p class="small">Python Software Foundation, Python 3 Documentation (ภาษาอังกฤษ) เข้าถึงเมื่อ 9 ธันวาคม 2569</p>
+  <p class="small">คำอธิบาย ตัวอย่าง และแบบฝึกหัดในสไลด์นี้เขียนขึ้นใหม่ ไม่ได้คัดลอกหรือแปลจากเอกสารข้างต้น</p>
+</section>
+
+<!-- 26 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="บทต่อไป">
+  <p class="course"># บทต่อไป</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 11<br>try และ except</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนจนจบบทนี้</p>
+  <div class="gap"></div>
+  <p class="course">© 2026 นายอธิภัทร สุตธรรม&emsp;เนื้อหา CC BY 4.0&emsp;โค้ด MIT License</p>
+  <p class="course">ศึกษาเพิ่มเติม: เอกสารทางการ docs.python.org/3/tutorial</p>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

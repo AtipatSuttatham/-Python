@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 13 โมดูลมาตรฐาน — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="13_modules.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 13<br>import random</h1>
+  <p class="sub">โมดูลมาตรฐาน: สุ่ม คำนวณ และนับวัน</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> random.randint(1, 6)<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมายของบท -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>นำโมดูลมาใช้ด้วย <code>import</code></li>
+    <li>สุ่มตัวเลข สุ่มเลือก และสลับลำดับด้วย <code>random</code></li>
+    <li>ปัดเศษและหารากที่สองด้วย <code>math</code></li>
+    <li>หาวันที่ นับวัน และบวกวันด้วย <code>datetime</code></li>
+  </ul>
+</section>
+
+<!-- 3 โมดูล -->
+<section class="slide" data-section="โมดูล">
+  <h1>โมดูลคือกล่องเครื่องมือที่มีมาให้</h1>
+  <table>
+    <tr><th>โมดูล</th><th>ใช้ทำอะไร</th><th>ตัวอย่าง</th></tr>
+    <tr><td><code>random</code></td><td>สุ่ม</td><td>ทอยลูกเต๋า จับฉลาก</td></tr>
+    <tr><td><code>math</code></td><td>คณิตศาสตร์</td><td>ปัดเศษ รากที่สอง</td></tr>
+    <tr><td><code>datetime</code></td><td>วันที่และเวลา</td><td>นับวันถึงวันสอบ</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>มีมาพร้อม Python ไม่ต้องติดตั้งเพิ่ม แค่ <code>import</code> ก่อนใช้</p>
+</section>
+
+<!-- 4 random -->
+<section class="slide" data-section="random">
+  <h1>import แล้วเรียกผ่านชื่อโมดูล</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">dice.py</span>import random
+
+for i in range(3):
+    print(random.randint(1, 6))</div>
+<div class="screen"><span class="label">ผลลัพธ์ (สุ่ม)</span><span class="o">6
+6
+1</span></div>
+  </div>
+  <div class="gap"></div>
+  <p>เรียกแบบ <code>ชื่อโมดูล.ชื่อฟังก์ชัน()</code></p>
+</section>
+
+<!-- 5 random -->
+<section class="slide" data-section="random">
+  <h1>randint รวมเลขท้าย</h1>
+  <table>
+    <tr><th>เขียน</th><th>ได้เลขอะไรบ้าง</th></tr>
+    <tr><td><code>random.randint(1, 6)</code></td><td>1 2 3 4 5 6</td></tr>
+    <tr><td><code>range(1, 6)</code></td><td>1 2 3 4 5</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p><span class="mark">randint รวม 6 แต่ range ไม่รวม</span></p>
+  <p class="soft">หน้าตาคล้ายกัน แต่นับไม่เหมือนกัน</p>
+</section>
+
+<!-- 6 random -->
+<section class="slide" data-section="random">
+  <h1>สุ่มหยิบ และสลับลำดับ</h1>
+<div class="screen"><span class="label">pick.py</span>import random
+menus = [<span class="s">"ลาเต้"</span>, <span class="s">"โกโก้"</span>, <span class="s">"ชาเย็น"</span>]
+print(random.choice(menus))
+queue = [<span class="s">"กานดา"</span>, <span class="s">"วิทย์"</span>, <span class="s">"ใบเตย"</span>, <span class="s">"ต้นน้ำ"</span>]
+random.shuffle(queue)
+print(queue)
+<span class="label">ผลลัพธ์ (สุ่ม)</span><span class="o">ชาเย็น
+['ใบเตย', 'กานดา', 'วิทย์', 'ต้นน้ำ']</span></div>
+</section>
+
+<!-- 7 random -->
+<section class="slide" data-section="random">
+  <h1>สามฟังก์ชันที่ใช้บ่อย</h1>
+  <table>
+    <tr><th>ฟังก์ชัน</th><th>ทำอะไร</th></tr>
+    <tr><td><code>random.randint(a, b)</code></td><td>สุ่มจำนวนเต็ม a ถึง b รวมทั้งสองฝั่ง</td></tr>
+    <tr><td><code>random.choice(ลิสต์)</code></td><td>สุ่มหยิบมาหนึ่งตัว</td></tr>
+    <tr><td><code>random.shuffle(ลิสต์)</code></td><td>สลับลิสต์เดิม แล้วส่ง None กลับ</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>อย่าเขียน <code>queue = random.shuffle(queue)</code> จะได้ None</p>
+</section>
+
+<!-- 8 math -->
+<section class="slide" data-section="math">
+  <h1>23 คน รถตู้คันละ 10 คน ต้องใช้กี่คัน</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">math_tools.py</span>import math
+
+people = 23
+print(people / 10)
+print(math.ceil(people / 10))
+print(math.floor(people / 10))
+print(math.sqrt(49))
+print(math.pi)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">2.3
+3
+2
+7.0
+3.141592653589793</span></div>
+  </div>
+</section>
+
+<!-- 9 math -->
+<section class="slide" data-section="math">
+  <h1>ปัดขึ้น ปัดลง รากที่สอง</h1>
+  <table>
+    <tr><th>เขียน</th><th>ทำอะไร</th><th>ตัวอย่าง</th></tr>
+    <tr><td><code>math.ceil(x)</code></td><td>ปัดขึ้น</td><td>2.3 ได้ 3</td></tr>
+    <tr><td><code>math.floor(x)</code></td><td>ปัดลง</td><td>2.3 ได้ 2</td></tr>
+    <tr><td><code>math.sqrt(x)</code></td><td>รากที่สอง ได้ทศนิยมเสมอ</td><td>49 ได้ 7.0</td></tr>
+    <tr><td><code>math.pi</code></td><td>ค่าพาย ไม่มีวงเล็บ</td><td>3.14159...</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>รถตู้ต้องใช้ 3 คัน เพราะเหลือ 3 คนก็ต้องมีรถ</p>
+</section>
+
+<!-- 10 from import -->
+<section class="slide" data-section="from import">
+  <h1>หยิบมาเฉพาะชื่อที่ใช้</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">from_import.py</span>from math import ceil, sqrt
+
+print(ceil(4.1))
+print(sqrt(81))
+<span class="label">ผลลัพธ์</span><span class="o">5
+9.0</span></div>
+<div>  <table>
+    <tr><th>import แบบ</th><th>เรียกแบบ</th></tr>
+    <tr><td><code>import math</code></td><td><code>math.ceil(4.1)</code></td></tr>
+    <tr><td><code>from math import ceil</code></td><td><code>ceil(4.1)</code></td></tr>
+  </table></div>
+  </div>
+</section>
+
+<!-- 11 datetime -->
+<section class="slide" data-section="datetime">
+  <h1>วันนี้วันที่เท่าไร</h1>
+<div class="screen"><span class="label">today.py</span>from datetime import date
+today = date.today()
+print(today)
+print(today.day, today.month, today.year)
+print(f<span class="s">"ปี พ.ศ. {today.year + 543}"</span>)
+<span class="label">ผลลัพธ์ (รันวันที่ 9 ธันวาคม 2569)</span><span class="o">2026-12-09
+9 12 2026
+ปี พ.ศ. 2569</span></div>
+</section>
+
+<!-- 12 datetime -->
+<section class="slide" data-section="datetime">
+  <h1>นับวันถึงวันสอบ และบวกวัน</h1>
+<div class="screen"><span class="label">days_left.py</span>from datetime import date, timedelta
+start = date(2026, 12, 9)
+exam = date(2027, 1, 18)
+print((exam - start).days)
+due = start + timedelta(days=14)
+print(due)
+print(f<span class="s">"{due.day}/{due.month}/{due.year + 543}"</span>)</div>
+  <p>อีกกี่วันจะถึงวันสอบ และบวก 14 วันได้วันไหน</p>
+</section>
+
+<!-- 13 datetime -->
+<section class="slide" data-section="datetime">
+  <h1>คำนวณกับวันที่</h1>
+  <table>
+    <tr><th>ใน days_left.py</th><th>ได้</th></tr>
+    <tr><td><code>(exam - start).days</code></td><td><code>40</code> วัน</td></tr>
+    <tr><td><code>start + timedelta(days=14)</code></td><td><code>2026-12-23</code></td></tr>
+    <tr><td><code>f"{due.day}/{due.month}/{due.year + 543}"</code></td><td><code>23/12/2569</code></td></tr>
+    <tr><td><code>start + 14</code></td><td class="errname">TypeError</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>วันลบวันได้ระยะห่าง วันบวก timedelta ได้วันใหม่ ข้ามเดือนข้ามปีให้เอง</p>
+</section>
+
+<!-- 14 ข้อควรระวัง -->
+<section class="slide" data-section="ข้อควรระวัง">
+  <h1>อย่าตั้งชื่อไฟล์ซ้ำกับโมดูล</h1>
+<div class="screen"><span class="label">random.py (ชื่อไฟล์ที่ผิด)</span>import random
+print(random.randint(1, 6))
+<span class="label">ผลลัพธ์</span><span class="o">AttributeError: module 'random' has no
+attribute 'randint' (consider renaming ...)</span></div>
+  <div class="gap"></div>
+  <p>Python หยิบไฟล์ของเราแทนโมดูลมาตรฐาน ให้เปลี่ยนชื่อไฟล์ เช่น <code>dice.py</code></p>
+</section>
+
+<!-- 15 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>import และฟังก์ชันแปลงวันที่</h1>
+<div class="screen"><span class="label">plant_duty.py ส่วนที่ 1</span>import random
+from datetime import date, timedelta
+
+def thai_date(day):
+    return f<span class="s">"{day.day}/{day.month}/{day.year + 543}"</span></div>
+  <div class="gap"></div>
+  <p><code>thai_date</code> ใช้ซ้ำได้ทุกที่</p>
+</section>
+
+<!-- 16 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>สลับรายชื่อ แล้วไล่ให้คนละวัน</h1>
+<div class="screen"><span class="label">plant_duty.py ส่วนที่ 2 (ต่อจากส่วนที่ 1)</span>names = [<span class="s">"กานดา"</span>, <span class="s">"วิทย์"</span>, <span class="s">"ใบเตย"</span>, <span class="s">"ต้นน้ำ"</span>, <span class="s">"สายฟ้า"</span>]
+random.shuffle(names)
+start = date(2026, 12, 28)
+
+for i in range(len(names)):
+    day = start + timedelta(days=i)
+    print(thai_date(day), names[i])</div>
+</section>
+
+<!-- 17 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>ข้ามปีให้เอง</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">ผลลัพธ์ (สุ่ม)</span><span class="o">28/12/2569 ต้นน้ำ
+29/12/2569 สายฟ้า
+30/12/2569 ใบเตย
+31/12/2569 วิทย์
+1/1/2570 กานดา</span></div>
+  <table>
+    <tr><th>i</th><th>บวก</th></tr>
+    <tr><td>0</td><td>0 วัน</td></tr>
+    <tr><td>1</td><td>1 วัน</td></tr>
+    <tr><td>4</td><td>4 วัน</td></tr>
+  </table>
+  </div>
+  <div class="gap"></div>
+  <p>รันใหม่ ลำดับคนเปลี่ยน วันที่เหมือนเดิม</p>
+</section>
+
+<!-- 18 ข้อผิดพลาดที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
+    <tr><td>ลืม <code>import random</code></td><td class="errname">NameError</td><td>import ไว้บนสุด</td></tr>
+    <tr><td>import แค่ <code>sqrt</code> แล้วเรียก <code>math.sqrt</code></td><td class="errname">NameError</td><td>เรียก <code>sqrt()</code></td></tr>
+    <tr><td>ไฟล์ชื่อ <code>random.py</code></td><td class="errname">AttributeError</td><td>เปลี่ยนชื่อไฟล์</td></tr>
+    <tr><td><code>randint(0, 3)</code> เป็นตำแหน่ง</td><td>บางครั้ง IndexError</td><td><code>random.choice(ลิสต์)</code></td></tr>
+    <tr><td>วันที่ <code>+ 7</code></td><td class="errname">TypeError</td><td><code>+ timedelta(days=7)</code></td></tr>
+    <tr><td><code>date(2026, 2, 30)</code></td><td class="errname">ValueError</td><td>ตรวจวันและเดือน</td></tr>
+  </table>
+</section>
+
+<!-- 19 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>ทายผลลัพธ์</h2>
+      <p>โค้ด 6 ชุด</p>
+      <p>ผลเหมือนเดิมทุกครั้ง</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>สุ่มเมนูกลางวัน</h2>
+      <p>จุดผิด 4 จุด</p>
+      <p>ต้องรันหลายครั้ง</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>จับฉลากของขวัญ</h2>
+      <p>ห้ามจับได้ตัวเอง</p>
+      <p>นับวันถึงงาน</p>
+    </div>
+  </div>
+  <div class="gap"></div>
+  <p>อย่าตั้งชื่อไฟล์ว่า random.py math.py หรือ datetime.py</p>
+</section>
+
+<!-- 20 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 13</h1>
+  <ul class="plain">
+    <li><code>import</code> หยิบโมดูลมาใช้ หรือ <code>from ... import ...</code></li>
+    <li><code>random</code>: randint รวมเลขท้าย choice หยิบ shuffle สลับ</li>
+    <li><code>math</code>: ceil ปัดขึ้น floor ปัดลง sqrt รากที่สอง</li>
+    <li><code>datetime</code>: วันลบวันได้ .days บวกวันด้วย timedelta</li>
+    <li>อย่าตั้งชื่อไฟล์ซ้ำกับโมดูล</li>
+  </ul>
+</section>
+
+<!-- 21 อ้างอิง -->
+<section class="slide" data-section="อ้างอิง">
+  <h1>อ้างอิงและศึกษาเพิ่มเติม</h1>
+  <div class="refs">
+    <p>การใช้โมดูลและ import</p>
+    <a href="https://docs.python.org/3/tutorial/modules.html#modules">docs.python.org/3/tutorial/modules.html#modules</a>
+    <p>ฟังก์ชันสุ่มใน random</p>
+    <a href="https://docs.python.org/3/library/random.html#random.randint">docs.python.org/3/library/random.html#random.randint</a>
+    <p>วันที่และช่วงเวลาใน datetime</p>
+    <a href="https://docs.python.org/3/library/datetime.html#available-types">docs.python.org/3/library/datetime.html#available-types</a>
+  </div>
+  <div class="gap"></div>
+  <p class="small">Python Software Foundation, Python 3 Documentation (ภาษาอังกฤษ) เข้าถึงเมื่อ 9 ธันวาคม 2569</p>
+  <p class="small">คำอธิบาย ตัวอย่าง และแบบฝึกหัดในสไลด์นี้เขียนขึ้นใหม่ ไม่ได้คัดลอกหรือแปลจากเอกสารข้างต้น</p>
+</section>
+
+<!-- 22 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="บทต่อไป">
+  <p class="course"># บทต่อไป</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 14<br>class</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนจนจบบทนี้</p>
+  <div class="gap"></div>
+  <p class="course">© 2026 นายอธิภัทร สุตธรรม&emsp;เนื้อหา CC BY 4.0&emsp;โค้ด MIT License</p>
+  <p class="course">ศึกษาเพิ่มเติม: เอกสารทางการ docs.python.org/3/tutorial</p>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

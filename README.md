@@ -64,7 +64,7 @@
 | 10 | [ฟังก์ชัน](lessons/10-functions.md) · [สไลด์](slides/10-functions.pdf) · [สรุป](summaries/10-functions.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 11 | [อ่าน error และ `try` / `except`](lessons/11-errors.md) · [สไลด์](slides/11-errors.pdf) · [สรุป](summaries/11-errors.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 12 | [อ่าน/เขียนไฟล์](lessons/12-files.md) · [สไลด์](slides/12-files.pdf) · [สรุป](summaries/12-files.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
-| 13 | โมดูลมาตรฐาน | กำลังจัดทำ |
+| 13 | [โมดูลมาตรฐาน](lessons/13-modules.md) · [สไลด์](slides/13-modules.pdf) · [สรุป](summaries/13-modules.md) | รอฟังตรวจเสียงพากย์ (รออัปโหลดวิดีโอ) |
 | 14 | แนะนำคลาสและออบเจกต์ | กำลังจัดทำ |
 | 15 | โปรเจกต์ท้ายคอร์ส | กำลังจัดทำ |
 

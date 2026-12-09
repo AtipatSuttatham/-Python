@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 14 คลาสและออบเจกต์ — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="14_classes.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 14<br>class Card</h1>
+  <p class="sub">แนะนำคลาสและออบเจกต์</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> card.add(4)<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมายของบท -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>อธิบายได้ว่าคลาสกับออบเจกต์ต่างกันอย่างไร</li>
+    <li>สร้างคลาสด้วย <code>class</code> และ <code>__init__</code></li>
+    <li>เก็บข้อมูลในออบเจกต์ด้วย <code>self.ชื่อ</code></li>
+    <li>เขียนเมธอดและเรียกใช้ด้วยจุด</li>
+  </ul>
+</section>
+
+<!-- 3 ออบเจกต์ -->
+<section class="slide" data-section="ออบเจกต์">
+  <h1>เราใช้ออบเจกต์มาตลอด</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">already.py</span>from datetime import date
+name = <span class="s">"latte"</span>
+day = date(2026, 12, 9)
+print(type(name))
+print(type(day))
+print(name.upper())
+print(day.year)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">&lt;class 'str'&gt;
+&lt;class 'datetime.date'&gt;
+LATTE
+2026</span></div>
+  </div>
+  <p>ข้อความและวันที่ ต่างก็เป็นออบเจกต์ มีทั้งข้อมูลและเมธอด</p>
+</section>
+
+<!-- 4 คลาสและออบเจกต์ -->
+<section class="slide" data-section="คลาสและออบเจกต์">
+  <h1>คลาสคือแม่พิมพ์ ออบเจกต์คือชิ้นที่ได้</h1>
+  <table>
+    <tr><th>บัตรสะสมแต้ม</th><th>ในโค้ด</th><th>เรียกว่า</th></tr>
+    <tr><td>แม่พิมพ์บัตร</td><td><code>Card</code></td><td>คลาส</td></tr>
+    <tr><td>บัตรของกานดา</td><td><code>Card("กานดา")</code></td><td>ออบเจกต์</td></tr>
+    <tr><td>ชื่อและแต้มบนบัตร</td><td><code>owner</code> <code>points</code></td><td>แอตทริบิวต์</td></tr>
+    <tr><td>สิ่งที่ทำกับบัตร</td><td><code>add()</code> <code>redeem()</code></td><td>เมธอด</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ร้านกาแฟบ้านสวน บัตรทุกใบหน้าตาเหมือนกัน แต่ค่าในบัตรต่างกัน</p>
+</section>
+
+<!-- 5 class -->
+<section class="slide" data-section="class">
+  <h1>สร้างคลาสแรก</h1>
+<div class="screen"><span class="label">first_class.py ส่วนที่ 1</span>class Card:
+    def __init__(self, owner):
+        self.owner = owner
+        self.points = 0</div>
+  <table>
+    <tr><th>โค้ด</th><th>ความหมาย</th></tr>
+    <tr><td><code>__init__</code></td><td>ทำงานเองตอนสร้างออบเจกต์ ขีดล่างสองตัวหน้าและหลัง</td></tr>
+    <tr><td><code>self</code></td><td>ออบเจกต์ใบที่กำลังสร้าง</td></tr>
+  </table>
+</section>
+
+<!-- 6 class -->
+<section class="slide" data-section="class">
+  <h1>สร้างบัตรสองใบ</h1>
+  <div class="cols wider-left">
+<div class="screen"><span class="label">first_class.py ส่วนที่ 2 (ต่อจากส่วนที่ 1)</span>a = Card(<span class="s">"กานดา"</span>)
+b = Card(<span class="s">"วิทย์"</span>)
+a.points = 3
+print(a.owner, a.points)
+print(b.owner, b.points)</div>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">กานดา 3
+วิทย์ 0</span></div>
+  </div>
+  <div class="gap"></div>
+  <p><span class="mark">บัตรคนละใบ แก้ใบหนึ่ง อีกใบไม่เปลี่ยน</span></p>
+</section>
+
+<!-- 7 เมธอด -->
+<section class="slide" data-section="เมธอด">
+  <h1>เมธอดคือฟังก์ชันที่อยู่ในคลาส</h1>
+<div class="screen"><span class="label">methods.py ส่วนที่ 1</span>class Card:
+    def __init__(self, owner):
+        self.owner = owner
+        self.points = 0
+
+    def add(self, cups):
+        self.points += cups</div>
+  <p>พารามิเตอร์ตัวแรกของเมธอดเป็น <code>self</code> เสมอ</p>
+</section>
+
+<!-- 8 เมธอด -->
+<section class="slide" data-section="เมธอด">
+  <h1>แลกแต้มเมื่อครบ 10</h1>
+<div class="screen"><span class="label">methods.py ส่วนที่ 2 (ต่อจากส่วนที่ 1)</span>    def redeem(self):
+        if self.points &gt;= 10:
+            self.points -= 10
+            return True
+        return False</div>
+  <div class="gap"></div>
+  <p>แลกได้ส่ง <code>True</code> กลับ แต้มไม่พอส่ง <code>False</code> กลับ</p>
+</section>
+
+<!-- 9 เมธอด -->
+<section class="slide" data-section="เมธอด">
+  <h1>ลองทายผลลัพธ์</h1>
+<div class="screen"><span class="label">methods.py ส่วนที่ 3 (ต่อจากส่วนที่ 2)</span>card = Card(<span class="s">"ใบเตย"</span>)
+card.add(4)
+card.add(7)
+print(card.points)
+print(card.redeem())
+print(card.points)
+print(card.redeem())</div>
+  <p>หยุดวิดีโอ แล้วทายผลลัพธ์ทั้งสี่บรรทัดก่อน</p>
+</section>
+
+<!-- 10 เมธอด -->
+<section class="slide" data-section="เมธอด">
+  <h1>แต้มเปลี่ยนไปทีละบรรทัด</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">11
+True
+1
+False</span></div>
+  <table>
+    <tr><th>เรียก</th><th>แต้ม</th><th>ส่งกลับ</th></tr>
+    <tr><td><code>add(4)</code></td><td>4</td><td>-</td></tr>
+    <tr><td><code>add(7)</code></td><td>11</td><td>-</td></tr>
+    <tr><td><code>redeem()</code></td><td>1</td><td><code>True</code></td></tr>
+    <tr><td><code>redeem()</code></td><td>1</td><td><code>False</code></td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- 11 self -->
+<section class="slide" data-section="self">
+  <h1>self มาจากไหน</h1>
+  <table>
+    <tr><th>ตอนเรียก</th><th>Python ส่งค่าให้</th></tr>
+    <tr><td><code>card.add(4)</code></td><td><code>self</code> คือ <code>card</code> และ <code>cups</code> คือ <code>4</code></td></tr>
+    <tr><td><code>card.redeem()</code></td><td><code>self</code> คือ <code>card</code></td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>เราไม่ต้องส่ง <code>self</code> เอง Python ส่งออบเจกต์หน้าจุดไปให้</p>
+  <p class="soft">เมธอดเดียวจึงใช้กับบัตรกี่ใบก็ได้</p>
+</section>
+
+<!-- 12 เมธอด -->
+<section class="slide" data-section="เมธอด">
+  <h1>เมธอดที่ส่งข้อความกลับ</h1>
+<div class="screen"><span class="label">info.py ส่วนที่ 1</span>class Card:
+    def __init__(self, owner):
+        self.owner = owner
+        self.points = 0
+
+    def info(self):
+        return f<span class="s">"{self.owner}: {self.points} แต้ม"</span></div>
+  <p>เมธอดก็ใช้ <code>return</code> ได้ เหมือนฟังก์ชัน</p>
+</section>
+
+<!-- 13 เมธอด -->
+<section class="slide" data-section="เมธอด">
+  <h1>print ออบเจกต์ตรง ๆ</h1>
+<div class="screen"><span class="label">info.py ส่วนที่ 2 (ต่อจากส่วนที่ 1)</span>card = Card(<span class="s">"ต้นน้ำ"</span>)
+print(card.info())
+print(card)
+<span class="label">ผลลัพธ์ (เลขท้ายเปลี่ยนทุกครั้ง)</span><span class="o">ต้นน้ำ: 0 แต้ม
+&lt;__main__.Card object at 0x000002CDC0C470E0&gt;</span></div>
+  <div class="gap"></div>
+  <p><code>print(card)</code> ได้แค่ชื่อคลาสกับตำแหน่งในหน่วยความจำ</p>
+</section>
+
+<!-- 14 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>คลาสบัตรสะสมแต้ม</h1>
+<div class="screen"><span class="label">coffee_points.py ส่วนที่ 1</span>class Card:
+    def __init__(self, owner):
+        self.owner = owner
+        self.points = 0
+    def add(self, cups):
+        self.points += cups
+    def info(self):
+        return f<span class="s">"{self.owner}: {self.points} แต้ม"</span></div>
+  <div class="gap"></div>
+  <p>รวม <code>add</code> กับ <code>info</code> ไว้ในคลาสเดียว</p>
+</section>
+
+<!-- 15 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>รวมแต้มของทุกคน</h1>
+<div class="screen"><span class="label">coffee_points.py ส่วนที่ 2 (ต่อจากส่วนที่ 1)</span>orders = [(<span class="s">"กานดา"</span>, 3), (<span class="s">"วิทย์"</span>, 2), (<span class="s">"กานดา"</span>, 8), (<span class="s">"สายฟ้า"</span>, 1)]
+cards = {}
+for name, cups in orders:
+    if name not in cards:
+        cards[name] = Card(name)
+    cards[name].add(cups)
+for name, card in cards.items():
+    print(card.info())</div>
+</section>
+
+<!-- 16 รวมทุกอย่าง -->
+<section class="slide" data-section="รวมทุกอย่าง">
+  <h1>คนเดิมใช้บัตรใบเดิม</h1>
+  <div class="cols ">
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">กานดา: 11 แต้ม
+วิทย์: 2 แต้ม
+สายฟ้า: 1 แต้ม</span></div>
+  <table>
+    <tr><th>รายการ</th><th>บัตร</th></tr>
+    <tr><td>กานดา 3</td><td>ทำบัตรใหม่</td></tr>
+    <tr><td>วิทย์ 2</td><td>ทำบัตรใหม่</td></tr>
+    <tr><td>กานดา 8</td><td>มีแล้ว รวมเป็น 11</td></tr>
+    <tr><td>สายฟ้า 1</td><td>ทำบัตรใหม่</td></tr>
+  </table>
+  </div>
+  <div class="gap"></div>
+  <p>ดิกชันนารีเก็บออบเจกต์เป็น value ได้</p>
+</section>
+
+<!-- 17 ใช้เมื่อไร -->
+<section class="slide" data-section="ใช้เมื่อไร">
+  <h1>เมื่อไรควรใช้คลาส</h1>
+  <ul class="plain">
+    <li>ข้อมูลหลายอย่างไปด้วยกันเสมอ และมีคำสั่งที่ทำกับข้อมูลชุดนั้น</li>
+    <li>ต้องมีของแบบเดียวกันหลายชิ้น เช่น บัตรหลายใบ</li>
+    <li>งานสั้น ๆ ใช้ตัวแปร ลิสต์ ดิกชันนารี และฟังก์ชันก็พอ</li>
+  </ul>
+  <div class="gap"></div>
+  <p class="soft">บทนี้เป็นแค่จุดเริ่มต้นของการเขียนโปรแกรมเชิงวัตถุ (OOP)</p>
+</section>
+
+<!-- 18 ข้อผิดพลาดที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
+    <tr><td><code>def add(cups):</code></td><td class="errname">TypeError</td><td>ใส่ <code>self</code> ตัวแรก</td></tr>
+    <tr><td><code>points = 0</code> ใน <code>__init__</code></td><td class="errname">AttributeError</td><td><code>self.points = 0</code></td></tr>
+    <tr><td><code>def _init_</code></td><td class="errname">TypeError</td><td>ขีดล่างสองตัว</td></tr>
+    <tr><td><code>Card()</code></td><td class="errname">TypeError</td><td><code>Card("กานดา")</code></td></tr>
+    <tr><td><code>print(card.info)</code></td><td>bound method</td><td><code>card.info()</code></td></tr>
+    <tr><td><code>card.Add(1)</code></td><td class="errname">AttributeError</td><td>สะกดให้ตรง</td></tr>
+  </table>
+</section>
+
+<!-- 19 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>ทายผลลัพธ์</h2>
+      <p>โค้ด 6 ชุด</p>
+      <p>กล่องสองใบ</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>ซ่อมคลาสต้นไม้</h2>
+      <p>จุดผิด 4 จุด</p>
+      <p>อ่าน error ทุกครั้ง</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>กระปุกออมสิน</h2>
+      <p>เขียนคลาสเอง</p>
+      <p>มี 3 เมธอด</p>
+    </div>
+  </div>
+  <div class="gap"></div>
+  <p>ทำให้ได้ก่อน แล้วค่อยเปิดดูเฉลย</p>
+</section>
+
+<!-- 20 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 14</h1>
+  <ul class="plain">
+    <li>คลาสคือแม่พิมพ์ ออบเจกต์คือชิ้นที่สร้างจากแม่พิมพ์</li>
+    <li><code>__init__</code> ทำงานตอนสร้าง เก็บค่าด้วย <code>self.ชื่อ</code></li>
+    <li>เมธอดคือฟังก์ชันในคลาส ตัวแรกเป็น <code>self</code> เสมอ</li>
+    <li>เรียกด้วย <code>ออบเจกต์.เมธอด()</code> Python ส่ง self ให้เอง</li>
+    <li>ออบเจกต์แต่ละชิ้นเก็บค่าของตัวเอง</li>
+  </ul>
+</section>
+
+<!-- 21 อ้างอิง -->
+<section class="slide" data-section="อ้างอิง">
+  <h1>อ้างอิงและศึกษาเพิ่มเติม</h1>
+  <div class="refs">
+    <p>คลาสและออบเจกต์เบื้องต้น</p>
+    <a href="https://docs.python.org/3/tutorial/classes.html#a-first-look-at-classes">docs.python.org/3/tutorial/classes.html#a-first-look-at-classes</a>
+    <p>เมธอดและ self</p>
+    <a href="https://docs.python.org/3/tutorial/classes.html#method-objects">docs.python.org/3/tutorial/classes.html#method-objects</a>
+    <p>ความหมายของคำว่า object</p>
+    <a href="https://docs.python.org/3/glossary.html#term-object">docs.python.org/3/glossary.html#term-object</a>
+  </div>
+  <div class="gap"></div>
+  <p class="small">Python Software Foundation, Python 3 Documentation (ภาษาอังกฤษ) เข้าถึงเมื่อ 9 ธันวาคม 2569</p>
+  <p class="small">คำอธิบาย ตัวอย่าง และแบบฝึกหัดในสไลด์นี้เขียนขึ้นใหม่ ไม่ได้คัดลอกหรือแปลจากเอกสารข้างต้น</p>
+</section>
+
+<!-- 22 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="บทต่อไป">
+  <p class="course"># บทต่อไป</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 15<br>โปรเจกต์ท้ายคอร์ส</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนจนจบบทนี้</p>
+  <div class="gap"></div>
+  <p class="course">© 2026 นายอธิภัทร สุตธรรม&emsp;เนื้อหา CC BY 4.0&emsp;โค้ด MIT License</p>
+  <p class="course">ศึกษาเพิ่มเติม: เอกสารทางการ docs.python.org/3/tutorial</p>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

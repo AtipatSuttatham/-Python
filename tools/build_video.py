@@ -72,6 +72,8 @@ PRONOUNCE = [
     (r"FileNotFoundError", "{en:file not found error}"),
     (r"(?<![A-Za-z])randint(?![A-Za-z])", "{en:rand int}"),
     (r"(?<![A-Za-z])timedelta(?![A-Za-z])", "{en:time delta}"),
+    (r"(?<![A-Za-z])OOP(?![A-Za-z])", "{en:O O P}"),
+    (r"(?<![A-Za-z])LATTE(?![A-Za-z])", "{en:latte}"),
     (r"2\.01", "สอง จุด ศูนย์ หนึ่ง"),
     (r"2\.3", "สอง จุด สาม"),
     (r"7\.0", "เจ็ด จุด ศูนย์"),

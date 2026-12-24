@@ -189,7 +189,7 @@ print(card)
 <!-- 14 รวมทุกอย่าง -->
 <section class="slide" data-section="รวมทุกอย่าง">
   <h1>คลาสบัตรสะสมแต้ม</h1>
-<div class="screen"><span class="label">coffee_points.py ส่วนที่ 1</span>class Card:
+<div class="screen"><span class="label">coffee_points.py ส่วนที่ 1 รวม add กับ info ไว้ในคลาสเดียว</span>class Card:
     def __init__(self, owner):
         self.owner = owner
         self.points = 0
@@ -197,8 +197,6 @@ print(card)
         self.points += cups
     def info(self):
         return f<span class="s">"{self.owner}: {self.points} แต้ม"</span></div>
-  <div class="gap"></div>
-  <p>รวม <code>add</code> กับ <code>info</code> ไว้ในคลาสเดียว</p>
 </section>
 
 <!-- 15 รวมทุกอย่าง -->
@@ -250,12 +248,12 @@ for name, card in cards.items():
   <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
   <table>
     <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
-    <tr><td><code>def add(cups):</code></td><td class="errname">TypeError</td><td>ใส่ <code>self</code> ตัวแรก</td></tr>
-    <tr><td><code>points = 0</code> ใน <code>__init__</code></td><td class="errname">AttributeError</td><td><code>self.points = 0</code></td></tr>
-    <tr><td><code>def _init_</code></td><td class="errname">TypeError</td><td>ขีดล่างสองตัว</td></tr>
-    <tr><td><code>Card()</code></td><td class="errname">TypeError</td><td><code>Card("กานดา")</code></td></tr>
+    <tr><td><code>def add(cups):</code></td><td><span class="errname">TypeError</span></td><td>ใส่ <code>self</code> ตัวแรก</td></tr>
+    <tr><td><code>points = 0</code> ใน <code>__init__</code></td><td><span class="errname">AttributeError</span></td><td><code>self.points = 0</code></td></tr>
+    <tr><td><code>def _init_</code></td><td><span class="errname">TypeError</span></td><td>ขีดล่างสองตัว</td></tr>
+    <tr><td><code>Card()</code></td><td><span class="errname">TypeError</span></td><td><code>Card("กานดา")</code></td></tr>
     <tr><td><code>print(card.info)</code></td><td>bound method</td><td><code>card.info()</code></td></tr>
-    <tr><td><code>card.Add(1)</code></td><td class="errname">AttributeError</td><td>สะกดให้ตรง</td></tr>
+    <tr><td><code>card.Add(1)</code></td><td><span class="errname">AttributeError</span></td><td>สะกดให้ตรง</td></tr>
   </table>
 </section>
 

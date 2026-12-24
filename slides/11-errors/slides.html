@@ -59,7 +59,7 @@ ZeroDivisionError: division by zero</span></div>
   <h1>อ่านจากล่างขึ้นบน</h1>
   <table>
     <tr><th>ดูตรงไหน</th><th>เจออะไร</th><th>รู้อะไร</th></tr>
-    <tr><td>1. บรรทัดล่างสุด</td><td class="errname">ZeroDivisionError</td><td>เกิดอะไร: หารด้วยศูนย์</td></tr>
+    <tr><td>1. บรรทัดล่างสุด</td><td><span class="errname">ZeroDivisionError</span></td><td>เกิดอะไร: หารด้วยศูนย์</td></tr>
     <tr><td>2. line ตัวล่าง</td><td><code>line 2, in per_person</code></td><td>พังที่ไหน</td></tr>
     <tr><td>3. line ตัวบน</td><td><code>line 6, in &lt;module&gt;</code></td><td>ใครเรียกมา</td></tr>
   </table>
@@ -86,12 +86,12 @@ ZeroDivisionError: division by zero</span></div>
   <h1>ชื่อ error บอกว่าควรตรวจอะไร</h1>
   <table>
     <tr><th>ชื่อ</th><th>ความหมาย</th><th>ตรวจอะไรก่อน</th></tr>
-    <tr><td class="errname">NameError</td><td>ไม่รู้จักชื่อนี้</td><td>สะกดผิด หรือยังไม่ได้สร้าง</td></tr>
-    <tr><td class="errname">TypeError</td><td>ชนิดใช้ด้วยกันไม่ได้</td><td>ลืม <code>int()</code> หรือ <code>return</code></td></tr>
-    <tr><td class="errname">ValueError</td><td>ชนิดถูก แต่ค่าใช้ไม่ได้</td><td>ข้อความที่ส่งให้ <code>int()</code></td></tr>
-    <tr><td class="errname">IndexError</td><td>ลิสต์ไม่มีตำแหน่งนี้</td><td>ตำแหน่งเริ่มที่ 0</td></tr>
-    <tr><td class="errname">KeyError</td><td>ดิกชันนารีไม่มี key นี้</td><td>สะกด key</td></tr>
-    <tr><td class="errname">ZeroDivisionError</td><td>หารด้วยศูนย์</td><td>ตัวหาร</td></tr>
+    <tr><td><span class="errname">NameError</span></td><td>ไม่รู้จักชื่อนี้</td><td>สะกดผิด หรือยังไม่ได้สร้าง</td></tr>
+    <tr><td><span class="errname">TypeError</span></td><td>ชนิดใช้ด้วยกันไม่ได้</td><td>ลืม <code>int()</code> หรือ <code>return</code></td></tr>
+    <tr><td><span class="errname">ValueError</span></td><td>ชนิดถูก แต่ค่าใช้ไม่ได้</td><td>ข้อความที่ส่งให้ <code>int()</code></td></tr>
+    <tr><td><span class="errname">IndexError</span></td><td>ลิสต์ไม่มีตำแหน่งนี้</td><td>ตำแหน่งเริ่มที่ 0</td></tr>
+    <tr><td><span class="errname">KeyError</span></td><td>ดิกชันนารีไม่มี key นี้</td><td>สะกด key</td></tr>
+    <tr><td><span class="errname">ZeroDivisionError</span></td><td>หารด้วยศูนย์</td><td>ตัวหาร</td></tr>
   </table>
 </section>
 
@@ -146,7 +146,7 @@ print(<span class="s">"จบโปรแกรม"</span>)</div>
   <h1>พังตรงไหน ข้ามที่เหลือใน try</h1>
   <table>
     <tr><th>บรรทัด</th><th>พิมพ์ 20</th><th>พิมพ์ ยี่สิบ</th></tr>
-    <tr><td><code>age = int(...)</code></td><td>ได้ 20</td><td class="errname">ValueError</td></tr>
+    <tr><td><code>age = int(...)</code></td><td>ได้ 20</td><td><span class="errname">ValueError</span></td></tr>
     <tr><td><code>print(...)</code> ใน try</td><td>ปีหน้าอายุ 21</td><td class="soft">ถูกข้าม</td></tr>
     <tr><td><code>print(...)</code> ใน except</td><td class="soft">ถูกข้าม</td><td>พิมพ์ตัวเลขเท่านั้น</td></tr>
     <tr><td>บรรทัดสุดท้าย</td><td>จบโปรแกรม</td><td>จบโปรแกรม</td></tr>
@@ -174,8 +174,8 @@ except ZeroDivisionError:
   <table>
     <tr><th>ค่าอาหาร</th><th>กี่คน</th><th>เกิดอะไร</th><th>ผลลัพธ์</th></tr>
     <tr><td>900</td><td>3</td><td>ไม่มี error</td><td>คนละ 300.0 บาท</td></tr>
-    <tr><td>900</td><td>สาม</td><td class="errname">ValueError</td><td>พิมพ์ตัวเลขเท่านั้น</td></tr>
-    <tr><td>900</td><td>0</td><td class="errname">ZeroDivisionError</td><td>จำนวนคนเป็น 0 ไม่ได้</td></tr>
+    <tr><td>900</td><td>สาม</td><td><span class="errname">ValueError</span></td><td>พิมพ์ตัวเลขเท่านั้น</td></tr>
+    <tr><td>900</td><td>0</td><td><span class="errname">ZeroDivisionError</span></td><td>จำนวนคนเป็น 0 ไม่ได้</td></tr>
   </table>
   <div class="gap"></div>
   <p>Python ไล่ดูจากบนลงล่าง แล้วทำเพียงอันเดียว</p>
@@ -325,11 +325,11 @@ print(f<span class="s">"ส่งด่วน {fast} บาท"</span>)</div>
   <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
   <table>
     <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
-    <tr><td>มี <code>try</code> ไม่มี <code>except</code></td><td class="errname">SyntaxError</td><td>เติม <code>except ValueError:</code></td></tr>
-    <tr><td><code>except TypeError:</code></td><td class="errname">ValueError</td><td><code>except ValueError:</code></td></tr>
-    <tr><td><code>int()</code> อยู่นอก <code>try</code></td><td class="errname">ValueError</td><td>ย้ายเข้า <code>try</code></td></tr>
-    <tr><td>ใช้ตัวแปรที่ไม่ได้ค่า</td><td class="errname">NameError</td><td>ย้ายไปไว้ใน <code>else</code></td></tr>
-    <tr><td><code>except Valueerror:</code></td><td class="errname">NameError</td><td>ตัวใหญ่ V และ E</td></tr>
+    <tr><td>มี <code>try</code> ไม่มี <code>except</code></td><td><span class="errname">SyntaxError</span></td><td>เติม <code>except ValueError:</code></td></tr>
+    <tr><td><code>except TypeError:</code></td><td><span class="errname">ValueError</span></td><td><code>except ValueError:</code></td></tr>
+    <tr><td><code>int()</code> อยู่นอก <code>try</code></td><td><span class="errname">ValueError</span></td><td>ย้ายเข้า <code>try</code></td></tr>
+    <tr><td>ใช้ตัวแปรที่ไม่ได้ค่า</td><td><span class="errname">NameError</span></td><td>ย้ายไปไว้ใน <code>else</code></td></tr>
+    <tr><td><code>except Valueerror:</code></td><td><span class="errname">NameError</span></td><td>ตัวใหญ่ V และ E</td></tr>
     <tr><td><code>except:</code> เปล่า ๆ</td><td>จุดผิดถูกซ่อน</td><td>ระบุชนิดเสมอ</td></tr>
   </table>
 </section>

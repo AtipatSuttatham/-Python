@@ -162,7 +162,7 @@ print(<span class="s">"เพิ่มแล้ว"</span>)
   <h1>สามโหมดที่ใช้บ่อย</h1>
   <table>
     <tr><th>โหมด</th><th>ใช้ทำอะไร</th><th>มีไฟล์อยู่แล้ว</th><th>ยังไม่มีไฟล์</th></tr>
-    <tr><td><code>"r"</code> หรือไม่ใส่</td><td>อ่าน</td><td>อ่านได้</td><td class="errname">FileNotFoundError</td></tr>
+    <tr><td><code>"r"</code> หรือไม่ใส่</td><td>อ่าน</td><td>อ่านได้</td><td><span class="errname">FileNotFoundError</span></td></tr>
     <tr><td><code>"w"</code></td><td>เขียนใหม่</td><td><b>ล้างของเดิม</b></td><td>สร้างให้</td></tr>
     <tr><td><code>"a"</code></td><td>เขียนต่อท้าย</td><td>เก็บของเดิม</td><td>สร้างให้</td></tr>
   </table>
@@ -285,12 +285,12 @@ print(<span class="s">"บันทึกแล้ว"</span>)</div>
   <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
   <table>
     <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
-    <tr><td><code>file.write(45)</code></td><td class="errname">TypeError</td><td><code>file.write(f"{45}\n")</code></td></tr>
+    <tr><td><code>file.write(45)</code></td><td><span class="errname">TypeError</span></td><td><code>file.write(f"{45}\n")</code></td></tr>
     <tr><td>ลืม <code>\n</code></td><td>ข้อความติดกัน</td><td>ใส่ท้ายทุกบรรทัด</td></tr>
     <tr><td>ใช้ <code>"w"</code> ทั้งที่อยากเพิ่ม</td><td>ข้อมูลเดิมหาย</td><td>ใช้ <code>"a"</code></td></tr>
-    <tr><td>ชื่อหรือโฟลเดอร์ผิด</td><td class="errname">FileNotFoundError</td><td>ตรวจชื่อ แล้วตรวจโฟลเดอร์</td></tr>
-    <tr><td><code>file.read()</code> นอก <code>with</code></td><td class="errname">ValueError</td><td>ย้ายเข้า <code>with</code></td></tr>
-    <tr><td>ชื่อรายการมี comma</td><td class="errname">ValueError</td><td>อย่าใช้ comma ในชื่อ</td></tr>
+    <tr><td>ชื่อหรือโฟลเดอร์ผิด</td><td><span class="errname">FileNotFoundError</span></td><td>ตรวจชื่อ แล้วตรวจโฟลเดอร์</td></tr>
+    <tr><td><code>file.read()</code> นอก <code>with</code></td><td><span class="errname">ValueError</span></td><td>ย้ายเข้า <code>with</code></td></tr>
+    <tr><td>ชื่อรายการมี comma</td><td><span class="errname">ValueError</span></td><td>อย่าใช้ comma ในชื่อ</td></tr>
   </table>
 </section>
 

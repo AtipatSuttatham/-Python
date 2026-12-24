@@ -268,11 +268,11 @@ print(f<span class="s">"สั่ง {len(cart)} แก้ว รวม {total} 
   <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
   <table>
     <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
-    <tr><td><code>a[3]</code> เมื่อมี 3 ตัว</td><td class="errname">IndexError</td><td><code>a[-1]</code></td></tr>
+    <tr><td><code>a[3]</code> เมื่อมี 3 ตัว</td><td><span class="errname">IndexError</span></td><td><code>a[-1]</code></td></tr>
     <tr><td><code>a = a.sort()</code></td><td class="soft">a เป็น None</td><td><code>a.sort()</code></td></tr>
-    <tr><td><code>a.remove("ไข่")</code> แต่ไม่มี</td><td class="errname">ValueError</td><td>ตรวจด้วย <code>in</code> ก่อน</td></tr>
-    <tr><td><code>size[0] = 40</code></td><td class="errname">TypeError</td><td><code>size = (40, 20)</code></td></tr>
-    <tr><td><code>w, h = (30, 20, 10)</code></td><td class="errname">ValueError</td><td><code>w, h, d = (30, 20, 10)</code></td></tr>
+    <tr><td><code>a.remove("ไข่")</code> แต่ไม่มี</td><td><span class="errname">ValueError</span></td><td>ตรวจด้วย <code>in</code> ก่อน</td></tr>
+    <tr><td><code>size[0] = 40</code></td><td><span class="errname">TypeError</span></td><td><code>size = (40, 20)</code></td></tr>
+    <tr><td><code>w, h = (30, 20, 10)</code></td><td><span class="errname">ValueError</span></td><td><code>w, h, d = (30, 20, 10)</code></td></tr>
     <tr><td><code>["นม" "ไข่"]</code></td><td class="soft">เหลือค่าเดียว</td><td><code>["นม", "ไข่"]</code></td></tr>
   </table>
 </section>

@@ -226,10 +226,10 @@ else:
   <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
   <table>
     <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
-    <tr><td><code>if x &gt; 5</code></td><td class="errname">SyntaxError</td><td>ใส่ <code>:</code> ท้ายบรรทัด</td></tr>
-    <tr><td><code>else if x &gt; 3:</code></td><td class="errname">SyntaxError</td><td><code>elif x &gt; 3:</code></td></tr>
-    <tr><td>ไม่ย่อหน้าหลัง if</td><td class="errname">IndentationError</td><td>ย่อหน้า 4 เว้นวรรค</td></tr>
-    <tr><td><code>if x = 5:</code></td><td class="errname">SyntaxError</td><td><code>if x == 5:</code></td></tr>
+    <tr><td><code>if x &gt; 5</code></td><td><span class="errname">SyntaxError</span></td><td>ใส่ <code>:</code> ท้ายบรรทัด</td></tr>
+    <tr><td><code>else if x &gt; 3:</code></td><td><span class="errname">SyntaxError</span></td><td><code>elif x &gt; 3:</code></td></tr>
+    <tr><td>ไม่ย่อหน้าหลัง if</td><td><span class="errname">IndentationError</span></td><td>ย่อหน้า 4 เว้นวรรค</td></tr>
+    <tr><td><code>if x = 5:</code></td><td><span class="errname">SyntaxError</span></td><td><code>if x == 5:</code></td></tr>
     <tr><td><code>a == "y" or "Y"</code></td><td class="soft">จริงเสมอ</td><td><code>a == "y" or a == "Y"</code></td></tr>
     <tr><td><code>&gt;= 50</code> อยู่บน <code>&gt;= 500</code></td><td class="soft">ได้ระดับผิด</td><td>ข้อที่เข้ายากไว้บนสุด</td></tr>
   </table>

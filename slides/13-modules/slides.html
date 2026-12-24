@@ -74,7 +74,7 @@ for i in range(3):
 <!-- 6 random -->
 <section class="slide" data-section="random">
   <h1>สุ่มหยิบ และสลับลำดับ</h1>
-<div class="screen"><span class="label">pick.py</span>import random
+<div class="screen flush"><span class="label">pick.py</span>import random
 menus = [<span class="s">"ลาเต้"</span>, <span class="s">"โกโก้"</span>, <span class="s">"ชาเย็น"</span>]
 print(random.choice(menus))
 queue = [<span class="s">"กานดา"</span>, <span class="s">"วิทย์"</span>, <span class="s">"ใบเตย"</span>, <span class="s">"ต้นน้ำ"</span>]
@@ -141,18 +141,20 @@ print(ceil(4.1))
 print(sqrt(81))
 <span class="label">ผลลัพธ์</span><span class="o">5
 9.0</span></div>
-<div>  <table>
-    <tr><th>import แบบ</th><th>เรียกแบบ</th></tr>
-    <tr><td><code>import math</code></td><td><code>math.ceil(4.1)</code></td></tr>
-    <tr><td><code>from math import ceil</code></td><td><code>ceil(4.1)</code></td></tr>
-  </table></div>
+<div>  <div>
+    <p><code>import math</code></p>
+    <p>เรียกแบบ <code>math.ceil(4.1)</code></p>
+    <div class="gap"></div>
+    <p><code>from math import ceil</code></p>
+    <p>เรียกแบบ <code>ceil(4.1)</code></p>
+  </div></div>
   </div>
 </section>
 
 <!-- 11 datetime -->
 <section class="slide" data-section="datetime">
   <h1>วันนี้วันที่เท่าไร</h1>
-<div class="screen"><span class="label">today.py</span>from datetime import date
+<div class="screen flush"><span class="label">today.py</span>from datetime import date
 today = date.today()
 print(today)
 print(today.day, today.month, today.year)
@@ -183,7 +185,7 @@ print(f<span class="s">"{due.day}/{due.month}/{due.year + 543}"</span>)</div>
     <tr><td><code>(exam - start).days</code></td><td><code>40</code> วัน</td></tr>
     <tr><td><code>start + timedelta(days=14)</code></td><td><code>2026-12-23</code></td></tr>
     <tr><td><code>f"{due.day}/{due.month}/{due.year + 543}"</code></td><td><code>23/12/2569</code></td></tr>
-    <tr><td><code>start + 14</code></td><td class="errname">TypeError</td></tr>
+    <tr><td><code>start + 14</code></td><td><span class="errname">TypeError</span></td></tr>
   </table>
   <div class="gap"></div>
   <p>วันลบวันได้ระยะห่าง วันบวก timedelta ได้วันใหม่ ข้ามเดือนข้ามปีให้เอง</p>
@@ -249,12 +251,12 @@ for i in range(len(names)):
   <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
   <table>
     <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
-    <tr><td>ลืม <code>import random</code></td><td class="errname">NameError</td><td>import ไว้บนสุด</td></tr>
-    <tr><td>import แค่ <code>sqrt</code> แล้วเรียก <code>math.sqrt</code></td><td class="errname">NameError</td><td>เรียก <code>sqrt()</code></td></tr>
-    <tr><td>ไฟล์ชื่อ <code>random.py</code></td><td class="errname">AttributeError</td><td>เปลี่ยนชื่อไฟล์</td></tr>
+    <tr><td>ลืม <code>import random</code></td><td><span class="errname">NameError</span></td><td>import ไว้บนสุด</td></tr>
+    <tr><td>import แค่ <code>sqrt</code> แล้วเรียก <code>math.sqrt</code></td><td><span class="errname">NameError</span></td><td>เรียก <code>sqrt()</code></td></tr>
+    <tr><td>ไฟล์ชื่อ <code>random.py</code></td><td><span class="errname">AttributeError</span></td><td>เปลี่ยนชื่อไฟล์</td></tr>
     <tr><td><code>randint(0, 3)</code> เป็นตำแหน่ง</td><td>บางครั้ง IndexError</td><td><code>random.choice(ลิสต์)</code></td></tr>
-    <tr><td>วันที่ <code>+ 7</code></td><td class="errname">TypeError</td><td><code>+ timedelta(days=7)</code></td></tr>
-    <tr><td><code>date(2026, 2, 30)</code></td><td class="errname">ValueError</td><td>ตรวจวันและเดือน</td></tr>
+    <tr><td>วันที่ <code>+ 7</code></td><td><span class="errname">TypeError</span></td><td><code>+ timedelta(days=7)</code></td></tr>
+    <tr><td><code>date(2026, 2, 30)</code></td><td><span class="errname">ValueError</span></td><td>ตรวจวันและเดือน</td></tr>
   </table>
 </section>
 

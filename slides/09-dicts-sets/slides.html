@@ -102,7 +102,7 @@ else:
   <h1>get() มีค่าสำรองให้</h1>
   <table>
     <tr><th>เขียน</th><th>ผล</th></tr>
-    <tr><td><code>prices["มัทฉะ"]</code></td><td class="errname">KeyError</td></tr>
+    <tr><td><code>prices["มัทฉะ"]</code></td><td><span class="errname">KeyError</span></td></tr>
     <tr><td><code>prices.get("มัทฉะ")</code></td><td>None</td></tr>
     <tr><td><code>prices.get("มัทฉะ", 0)</code></td><td>0</td></tr>
     <tr><td><code>prices.get("ลาเต้", 0)</code></td><td>45</td></tr>
@@ -174,7 +174,7 @@ print(len(people))
     <tr><th>เขียน</th><th>ผล</th></tr>
     <tr><td><code>people.add("ต้นน้ำ")</code></td><td>เพิ่มค่า ถ้ามีแล้วไม่เกิดอะไรขึ้น</td></tr>
     <tr><td><code>"วิทย์" in people</code></td><td>ถามว่ามีไหม</td></tr>
-    <tr><td><code>people[0]</code></td><td class="errname">TypeError</td></tr>
+    <tr><td><code>people[0]</code></td><td><span class="errname">TypeError</span></td></tr>
     <tr><td><code>sorted(people)</code></td><td>ได้ลิสต์ที่เรียงแล้ว</td></tr>
     <tr><td><code>set()</code></td><td>เซ็ตว่าง</td></tr>
     <tr><td><code>{}</code></td><td>ดิกชันนารีว่าง ไม่ใช่เซ็ต</td></tr>
@@ -269,12 +269,12 @@ print(f<span class="s">"รวม {total} บาท"</span>)</div>
   <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
   <table>
     <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
-    <tr><td><code>prices["มัทฉะ"]</code></td><td class="errname">KeyError</td><td><code>prices.get("มัทฉะ", 0)</code></td></tr>
-    <tr><td><code>prices["name"]</code></td><td class="errname">KeyError</td><td><code>prices[name]</code></td></tr>
-    <tr><td><code>{"นม": 4, "ไข่", 12}</code></td><td class="errname">SyntaxError</td><td><code>{"นม": 4, "ไข่": 12}</code></td></tr>
-    <tr><td><code>stock.append("ไข่")</code></td><td class="errname">AttributeError</td><td><code>stock["ไข่"] = 12</code></td></tr>
-    <tr><td><code>for a, b in stock:</code></td><td class="errname">ValueError</td><td><code>for a, b in stock.items():</code></td></tr>
-    <tr><td><code>people[0]</code> เมื่อเป็นเซ็ต</td><td class="errname">TypeError</td><td><code>sorted(people)[0]</code></td></tr>
+    <tr><td><code>prices["มัทฉะ"]</code></td><td><span class="errname">KeyError</span></td><td><code>prices.get("มัทฉะ", 0)</code></td></tr>
+    <tr><td><code>prices["name"]</code></td><td><span class="errname">KeyError</span></td><td><code>prices[name]</code></td></tr>
+    <tr><td><code>{"นม": 4, "ไข่", 12}</code></td><td><span class="errname">SyntaxError</span></td><td><code>{"นม": 4, "ไข่": 12}</code></td></tr>
+    <tr><td><code>stock.append("ไข่")</code></td><td><span class="errname">AttributeError</span></td><td><code>stock["ไข่"] = 12</code></td></tr>
+    <tr><td><code>for a, b in stock:</code></td><td><span class="errname">ValueError</span></td><td><code>for a, b in stock.items():</code></td></tr>
+    <tr><td><code>people[0]</code> เมื่อเป็นเซ็ต</td><td><span class="errname">TypeError</span></td><td><code>sorted(people)[0]</code></td></tr>
   </table>
 </section>
 

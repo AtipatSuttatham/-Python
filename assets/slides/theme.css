@@ -81,6 +81,9 @@ p, li, td, th { font-size: 40px; line-height: var(--u); }
 strong { font-weight: 600; color: var(--violet-deep); }
 .mark { background: linear-gradient(transparent 18%, var(--marker) 18%, var(--marker) 88%, transparent 88%); padding: 0 6px; }
 code, .mono { font-family: var(--mono); font-size: .92em; color: var(--violet); font-weight: 500; }
+/* ฟอนต์โค้ดเส้นฐานต่างจากฟอนต์ไทย ถ้าไม่ตั้งเป็น 0 แถวจะสูงเกินบรรทัดแล้วเลื่อนจากเลขบรรทัด
+   ใช้ .errname กับ <span> ข้างใน <td> ไม่ใส่ที่ <td> โดยตรง */
+code, .errname, .mark { line-height: 0; }
 
 /* สถานะด้านล่าง เหมือนแถบสถานะของโปรแกรมเขียนโค้ด */
 .status {
@@ -100,7 +103,7 @@ code, .mono { font-family: var(--mono); font-size: .92em; color: var(--violet); 
 .cols.three { grid-template-columns: 1fr 1fr 1fr; column-gap: var(--u); }
 .divided > * + * { border-left: 2px solid var(--rule); padding-left: var(--u); }
 .gap { height: var(--u); }
-.cols > .screen, .cols > .win { align-self: start; }   /* กล่องโค้ดสูงเท่าเนื้อหา ไม่ยืดตามคอลัมน์ข้าง ๆ */
+.cols > .screen, .cols > .win, .cols > table { align-self: start; }   /* กล่องโค้ดสูงเท่าเนื้อหา ไม่ยืดตามคอลัมน์ข้าง ๆ */
 
 /* รายการทีละขั้น (ใช้เฉพาะเนื้อหาที่เป็นลำดับจริง) */
 ol.seq { list-style: none; counter-reset: n; }
@@ -118,6 +121,7 @@ ul.plain li::before { content: ""; position: absolute; left: 4px; top: calc(var(
   font-family: var(--mono); font-size: 37px; line-height: var(--u);
   padding: 32px 48px; white-space: pre; border-radius: 6px;
 }
+.screen.flush { padding-top: 0; padding-bottom: 0; }   /* โค้ด 10 บรรทัด: ไม่ให้กล่องชนแถบสถานะ */
 .screen .label { display: block; color: var(--screen-dim); font-size: 26px; }
 .screen .p { color: #B9A8FF; }
 .screen .o { color: var(--out); }
@@ -129,23 +133,23 @@ ul.plain li::before { content: ""; position: absolute; left: 4px; top: calc(var(
 /* หน้าต่างโปรแกรมแบบย่อ (วาดเอง ไม่มีโลโก้) */
 .win {
   border: 2px solid var(--violet); background: #fff; border-radius: 6px;
-  font-family: var(--mono); font-size: 34px; line-height: calc(var(--u) - 4px);
+  font-family: var(--mono); font-size: 34px; line-height: calc(var(--u) - 2px);
   white-space: pre; color: var(--ink); padding: 0 32px 0;
 }
 .win .bar {
-  display: block; margin: 0 -32px; padding: 0 32px; height: calc(var(--u) - 4px);
+  display: block; margin: 0 -32px; padding: 0 32px; height: calc(var(--u) - 2px);
   background: var(--line-hl); color: var(--violet-deep); font-size: 24px;
   border-bottom: 2px solid var(--violet);
 }
 .win .p { color: var(--violet); }
 .win.edit { border-style: dashed; }
 
-/* ตาราง */
-table { border-collapse: collapse; width: 100%; }
-th { text-align: left; font-weight: 600; color: var(--violet-deep); border-bottom: 2px solid var(--violet); padding: 0 24px 0 0; height: calc(var(--u) - 2px); }
-td { padding: 0 24px 0 0; border-bottom: 2px solid var(--rule); height: calc(var(--u) - 2px); vertical-align: top; }
+/* ตาราง: เส้นคั่นวาดด้วยเงาด้านใน แถวจึงสูงเท่าหนึ่งบรรทัดพอดี */
+table { border-collapse: separate; border-spacing: 0; width: 100%; }
+th { text-align: left; font-weight: 600; color: var(--violet-deep); box-shadow: inset 0 -2px 0 var(--violet); padding: 0 24px 0 0; height: var(--u); vertical-align: baseline; }
+td { padding: 0 24px 0 0; box-shadow: inset 0 -2px 0 var(--rule); height: var(--u); vertical-align: baseline; }
 td:first-child { white-space: nowrap; }
-tr.join td { border-bottom-color: transparent; }  /* แถวที่ข้อความยาวต่อบรรทัดถัดไป */
+tr.join td { box-shadow: none; }  /* แถวที่ข้อความยาวต่อบรรทัดถัดไป */
 
 /* ป้ายระดับความยาก: ช่องเติมสี 1–3 ช่อง */
 .level { display: flex; gap: 8px; align-items: center; height: var(--u); font-family: var(--mono); font-size: 28px; color: var(--ink-soft); }

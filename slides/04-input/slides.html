@@ -181,9 +181,9 @@ print(type(str(total)))</div>
     <tr><td><code>int(" 45 ")</code></td><td><code>45</code></td><td>ตัดเว้นวรรคหน้าหลังให้เอง</td></tr>
     <tr><td><code>int(3.9)</code></td><td><code>3</code></td><td>ตัดทศนิยมทิ้ง ไม่ปัดเศษ</td></tr>
     <tr><td><code>float("45")</code></td><td><code>45.0</code></td><td>จำนวนเต็มเป็น float ได้</td></tr>
-    <tr><td><code>int("3.5")</code></td><td class="errname">ValueError</td><td>มีจุดทศนิยม</td></tr>
-    <tr><td><code>int("abc")</code></td><td class="errname">ValueError</td><td>ไม่ใช่ตัวเลข</td></tr>
-    <tr><td><code>int("1,000")</code></td><td class="errname">ValueError</td><td>มี comma คั่นหลัก</td></tr>
+    <tr><td><code>int("3.5")</code></td><td><span class="errname">ValueError</span></td><td>มีจุดทศนิยม</td></tr>
+    <tr><td><code>int("abc")</code></td><td><span class="errname">ValueError</span></td><td>ไม่ใช่ตัวเลข</td></tr>
+    <tr><td><code>int("1,000")</code></td><td><span class="errname">ValueError</span></td><td>มี comma คั่นหลัก</td></tr>
   </table>
   <p class="soft">อยากได้ int จากเลขทศนิยม: int(float("3.5")) ได้ 3</p>
 </section>
@@ -267,10 +267,10 @@ print(<span class="s">"ได้แต้มสะสม"</span>, points, <span 
   <h1>error ที่เจอบ่อยในบทนี้</h1>
   <table>
     <tr><th>โค้ดที่ผิด</th><th>Python บอกว่า</th><th>แก้เป็น</th></tr>
-    <tr><td><code>input("อายุ: ") + 1</code></td><td class="errname">TypeError</td><td>แปลงด้วย <code>int()</code></td></tr>
-    <tr><td><code>int("สามแก้ว")</code></td><td class="errname">ValueError</td><td>บอกให้พิมพ์ตัวเลข</td></tr>
-    <tr><td><code>int("0.25")</code></td><td class="errname">ValueError</td><td><code>float()</code></td></tr>
-    <tr><td><code>int(input("n: ")</code></td><td class="errname">SyntaxError</td><td>ปิดให้ครบ <code>))</code></td></tr>
+    <tr><td><code>input("อายุ: ") + 1</code></td><td><span class="errname">TypeError</span></td><td>แปลงด้วย <code>int()</code></td></tr>
+    <tr><td><code>int("สามแก้ว")</code></td><td><span class="errname">ValueError</span></td><td>บอกให้พิมพ์ตัวเลข</td></tr>
+    <tr><td><code>int("0.25")</code></td><td><span class="errname">ValueError</span></td><td><code>float()</code></td></tr>
+    <tr><td><code>int(input("n: ")</code></td><td><span class="errname">SyntaxError</span></td><td>ปิดให้ครบ <code>))</code></td></tr>
     <tr><td><code>input("จำนวน: ") * 3</code></td><td class="soft">พิมพ์ 2 ได้ 222</td><td>แปลงด้วย <code>int()</code></td></tr>
     <tr><td><code>bool(input(...))</code></td><td class="soft">ตอบ n ได้ True</td><td><code>== "y"</code></td></tr>
   </table>

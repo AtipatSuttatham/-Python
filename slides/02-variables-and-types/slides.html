@@ -79,10 +79,10 @@ print(<span class="s">"สั่ง"</span>, cups, <span class="s">"แก้ว
   <h1>กฎการตั้งชื่อ ผิดแล้ว Python ไม่ยอม</h1>
   <table>
     <tr><th>กฎ</th><th>ใช้ได้</th><th>ใช้ไม่ได้</th></tr>
-    <tr><td>ตัวอักษร ตัวเลข และ <code>_</code></td><td><code>price_2</code></td><td class="errname">price-2</td></tr>
-    <tr><td>ห้ามขึ้นต้นด้วยตัวเลข</td><td><code>second_price</code></td><td class="errname">2nd_price</td></tr>
-    <tr><td>ห้ามมีเว้นวรรค</td><td><code>my_price</code></td><td class="errname">my price</td></tr>
-    <tr><td>ห้ามซ้ำคำสงวน</td><td><code>class_name</code></td><td class="errname">class</td></tr>
+    <tr><td>ตัวอักษร ตัวเลข และ <code>_</code></td><td><code>price_2</code></td><td><span class="errname">price-2</span></td></tr>
+    <tr><td>ห้ามขึ้นต้นด้วยตัวเลข</td><td><code>second_price</code></td><td><span class="errname">2nd_price</span></td></tr>
+    <tr><td>ห้ามมีเว้นวรรค</td><td><code>my_price</code></td><td><span class="errname">my price</span></td></tr>
+    <tr><td>ห้ามซ้ำคำสงวน</td><td><code>class_name</code></td><td><span class="errname">class</span></td></tr>
   </table>
   <div class="gap"></div>
   <p>ตัวพิมพ์ใหญ่เล็กต่างกัน <code>price</code>&emsp;<code>Price</code>&emsp;<code>PRICE</code> คือ 3 ตัวแปรที่ไม่เกี่ยวกัน</p>
@@ -275,12 +275,12 @@ print(x, type(x))</div>
   <h1>error ที่เจอบ่อยในบทนี้</h1>
   <table>
     <tr><th>โค้ดที่ผิด</th><th>Python บอกว่า</th><th>แก้เป็น</th></tr>
-    <tr><td><code>print(late_price)</code></td><td class="errname">NameError</td><td>สะกดให้ตรง สร้างก่อนใช้</td></tr>
-    <tr><td><code>2nd_price = 45</code></td><td class="errname">invalid decimal literal</td><td><code>price_2</code></td></tr>
-    <tr><td><code>my price = 45</code></td><td class="errname">invalid syntax</td><td><code>my_price</code></td></tr>
-    <tr><td><code>class = "ม.4"</code></td><td class="errname">invalid syntax</td><td><code>class_name</code></td></tr>
-    <tr><td><code>is_open = true</code></td><td class="errname">NameError</td><td><code>True</code> ตัวใหญ่</td></tr>
-    <tr><td><code>"ราคา " + price</code></td><td class="errname">TypeError</td><td>ใช้ <code>,</code> แทน <code>+</code></td></tr>
+    <tr><td><code>print(late_price)</code></td><td><span class="errname">NameError</span></td><td>สะกดให้ตรง สร้างก่อนใช้</td></tr>
+    <tr><td><code>2nd_price = 45</code></td><td><span class="errname">invalid decimal literal</span></td><td><code>price_2</code></td></tr>
+    <tr><td><code>my price = 45</code></td><td><span class="errname">invalid syntax</span></td><td><code>my_price</code></td></tr>
+    <tr><td><code>class = "ม.4"</code></td><td><span class="errname">invalid syntax</span></td><td><code>class_name</code></td></tr>
+    <tr><td><code>is_open = true</code></td><td><span class="errname">NameError</span></td><td><code>True</code> ตัวใหญ่</td></tr>
+    <tr><td><code>"ราคา " + price</code></td><td><span class="errname">TypeError</span></td><td>ใช้ <code>,</code> แทน <code>+</code></td></tr>
   </table>
 </section>
 

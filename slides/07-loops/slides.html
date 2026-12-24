@@ -254,8 +254,8 @@ while answer != <span class="s">"y"</span> and answer != <span class="s">"n"</sp
     <tr><td><code>while</code> ไม่เปลี่ยนค่า</td><td class="soft">ลูปไม่หยุด</td><td><code>n -= 1</code> ในบล็อก</td></tr>
     <tr><td><code>range(1, 7)</code> อยากได้ 7 วัน</td><td class="soft">ได้แค่ 6 วัน</td><td><code>range(1, 8)</code></td></tr>
     <tr><td><code>total = 0</code> ในลูป</td><td class="soft">ได้แค่รอบสุดท้าย</td><td>ย้ายไปก่อนลูป</td></tr>
-    <tr><td><code>range("3")</code></td><td class="errname">TypeError</td><td>แปลงด้วย <code>int()</code></td></tr>
-    <tr><td><code>for i in 5:</code></td><td class="errname">TypeError</td><td><code>for i in range(5):</code></td></tr>
+    <tr><td><code>range("3")</code></td><td><span class="errname">TypeError</span></td><td>แปลงด้วย <code>int()</code></td></tr>
+    <tr><td><code>for i in 5:</code></td><td><span class="errname">TypeError</span></td><td><code>for i in range(5):</code></td></tr>
     <tr><td><code>range(5, 0)</code></td><td class="soft">ไม่ทำงานเลย</td><td><code>range(5, 0, -1)</code></td></tr>
   </table>
 </section>

@@ -141,7 +141,7 @@ print(y)
     <tr><th></th><th>print ในฟังก์ชัน</th><th>return</th></tr>
     <tr><td>ทำอะไร</td><td>แสดงบนหน้าจอ</td><td>ส่งค่ากลับไปจุดที่เรียก</td></tr>
     <tr><td>เก็บใส่ตัวแปร</td><td>ได้ None</td><td>ได้ค่าจริง</td></tr>
-    <tr><td>เอาไปบวกต่อ</td><td class="errname">TypeError</td><td>ได้</td></tr>
+    <tr><td>เอาไปบวกต่อ</td><td><span class="errname">TypeError</span></td><td>ได้</td></tr>
   </table>
   <div class="gap"></div>
   <p>ฟังก์ชันที่ไม่มี <code>return</code> จะส่ง None กลับมา</p>
@@ -239,7 +239,7 @@ print(<span class="s">"ข้างนอก"</span>, price)</div>
   <h1>ข้างในกับข้างนอกเห็นกันแค่ไหน</h1>
   <table>
     <tr><th>ทำอะไร</th><th>ผล</th></tr>
-    <tr><td>ข้างนอก ใช้ตัวแปรข้างใน</td><td class="errname">NameError</td></tr>
+    <tr><td>ข้างนอก ใช้ตัวแปรข้างใน</td><td><span class="errname">NameError</span></td></tr>
     <tr><td>ข้างใน อ่านตัวแปรข้างนอก</td><td>ได้</td></tr>
     <tr><td>ข้างใน ตั้งค่าชื่อเดียวกัน</td><td>ได้ตัวใหม่ ข้างนอกไม่เปลี่ยน</td></tr>
   </table>
@@ -309,11 +309,11 @@ print(f<span class="s">"ส่งด่วน {fast} บาท"</span>)</div>
   <table>
     <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
     <tr><td><code>show_line</code></td><td>ไม่มีอะไรเกิดขึ้น</td><td><code>show_line()</code></td></tr>
-    <tr><td>เรียกก่อน <code>def</code></td><td class="errname">NameError</td><td>ย้าย <code>def</code> ขึ้นบน</td></tr>
-    <tr><td><code>call_queue("กานดา")</code></td><td class="errname">TypeError</td><td>ส่งให้ครบสองค่า</td></tr>
-    <tr><td>ใช้ <code>print</code> แล้วเอาไปบวก</td><td class="errname">TypeError</td><td>ใช้ <code>return</code></td></tr>
-    <tr><td>ใช้ตัวแปรข้างในจากข้างนอก</td><td class="errname">NameError</td><td><code>room = area(4, 3)</code></td></tr>
-    <tr><td><code>count += 1</code> กับตัวข้างนอก</td><td class="errname">UnboundLocalError</td><td>รับเข้า แล้ว <code>return</code></td></tr>
+    <tr><td>เรียกก่อน <code>def</code></td><td><span class="errname">NameError</span></td><td>ย้าย <code>def</code> ขึ้นบน</td></tr>
+    <tr><td><code>call_queue("กานดา")</code></td><td><span class="errname">TypeError</span></td><td>ส่งให้ครบสองค่า</td></tr>
+    <tr><td>ใช้ <code>print</code> แล้วเอาไปบวก</td><td><span class="errname">TypeError</span></td><td>ใช้ <code>return</code></td></tr>
+    <tr><td>ใช้ตัวแปรข้างในจากข้างนอก</td><td><span class="errname">NameError</span></td><td><code>room = area(4, 3)</code></td></tr>
+    <tr><td><code>count += 1</code> กับตัวข้างนอก</td><td><span class="errname">UnboundLocalError</span></td><td>รับเข้า แล้ว <code>return</code></td></tr>
   </table>
 </section>
 

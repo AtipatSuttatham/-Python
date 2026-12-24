@@ -247,10 +247,10 @@ print(f<span class="s">"ยอดซื้อสะสม {spent:,.2f} บาท
     <tr><th>โค้ดที่ผิด</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
     <tr><td><code>"สวัสดี {name}"</code></td><td class="soft">ได้ {name} ตามตัวอักษร</td><td><code>f"สวัสดี {name}"</code></td></tr>
     <tr><td><code>city.upper()</code></td><td class="soft">ค่าเดิมไม่เปลี่ยน</td><td><code>city = city.upper()</code></td></tr>
-    <tr><td><code>"cha"[3]</code></td><td class="errname">IndexError</td><td><code>"cha"[-1]</code></td></tr>
-    <tr><td><code>word[0] = "C"</code></td><td class="errname">TypeError</td><td><code>word = "C" + word[1:]</code></td></tr>
-    <tr><td><code>f"{'45':.2f}"</code></td><td class="errname">ValueError</td><td>แปลงด้วย <code>float()</code> ก่อน</td></tr>
-    <tr><td><code>word.Upper()</code></td><td class="errname">AttributeError</td><td><code>word.upper()</code></td></tr>
+    <tr><td><code>"cha"[3]</code></td><td><span class="errname">IndexError</span></td><td><code>"cha"[-1]</code></td></tr>
+    <tr><td><code>word[0] = "C"</code></td><td><span class="errname">TypeError</span></td><td><code>word = "C" + word[1:]</code></td></tr>
+    <tr><td><code>f"{'45':.2f}"</code></td><td><span class="errname">ValueError</span></td><td>แปลงด้วย <code>float()</code> ก่อน</td></tr>
+    <tr><td><code>word.Upper()</code></td><td><span class="errname">AttributeError</span></td><td><code>word.upper()</code></td></tr>
   </table>
 </section>
 

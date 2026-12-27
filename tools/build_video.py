@@ -258,7 +258,9 @@ def split_lines(pcm, lines, rate, wav):
         again = [z for y, z in gaps if a < y and z < b and z - y >= 30
                  and 0.6 < talk(z, b, raw) / ref_len[k] / usual < 1.5]
         costs = match_costs(refs, k, pcm, [(x / 100, b / 100) for x in [a] + again])
-        if again and min(costs[1:]) < costs[0] * 0.9:
+        if again and min(costs[1:]) > 0.55:   # รอบที่จะเก็บไม่ตรงกับบทพูด (ที่ฟังแล้วถูกต้องได้ราว 0.45)
+            problems.append(f"เสียงแถว {a / 100:.1f}-{b / 100:.1f}s ไม่ตรงกับบทพูด ลบไฟล์เสียงก้อนนี้แล้วรันใหม่: {lines[k]}")
+        elif again and min(costs[1:]) < costs[0] * 0.9:
             starts[k] = again[costs.index(min(costs[1:]), 1) - 1]
             print(f"  ตัดเสียงที่อ่านซ้ำออก {(starts[k] - a) / 100:.1f}s: {lines[k]}")
     usual = sum(talk(a, b, raw) for a, b in zip(starts, ends)) / sum(ref_len)

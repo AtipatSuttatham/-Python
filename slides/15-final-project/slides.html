@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บทที่ 15 โปรเจกต์ท้ายคอร์ส — Python พื้นฐาน (204101)</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — เนื้อหา CC BY 4.0 / โค้ด MIT License -->
+</head>
+<body data-file="15_final_project.py">
+
+<!-- 1 ปก -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="ปก">
+  <p class="course"># Python พื้นฐาน   รหัสวิชา 204101</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>บทที่ 15<br>money_book.py</h1>
+  <p class="sub">โปรเจกต์ท้ายคอร์ส: สมุดรายรับรายจ่าย</p>
+  <div class="gap"></div>
+  <p class="prompt"><span class="p">&gt;&gt;&gt;</span> entries = load_entries()<span class="cursor"></span></p>
+</section>
+
+<!-- 2 เป้าหมายของบท -->
+<section class="slide" data-section="เป้าหมายของบท">
+  <h1>จบบทนี้แล้ว คุณจะทำสิ่งเหล่านี้ได้</h1>
+  <ul class="plain">
+    <li>แบ่งโปรแกรมใหญ่เป็นชิ้นเล็ก แล้วทำทีละขั้น</li>
+    <li>ทดสอบแต่ละชิ้นก่อนนำมาต่อกัน</li>
+    <li>รวมคลาส ฟังก์ชัน ไฟล์ และเมนู เป็นโปรแกรมเดียว</li>
+  </ul>
+  <div class="gap"></div>
+  <p>บทนี้ไม่มีคำสั่งใหม่ สิ่งใหม่คือวิธีเอามาต่อกัน</p>
+</section>
+
+<!-- 3 โปรแกรมที่จะทำ -->
+<section class="slide" data-section="โปรแกรมที่จะทำ">
+  <h1>สมุดที่จำรายการได้ แม้ปิดโปรแกรม</h1>
+<div class="screen"><span class="label">ตัวอย่างการรัน</span><span class="o">1 รายรับ  2 รายจ่าย  3 ดูสมุด  0 ออก
+เลือก: </span><span class="u">2</span><span class="o">
+รายการ: </span><span class="u">ข้าวมันไก่</span><span class="o">
+กี่บาท: </span><span class="u">ห้าสิบ</span><span class="o">
+พิมพ์ตัวเลขเท่านั้น
+กี่บาท: </span><span class="u">50</span><span class="o">
+บันทึกแล้ว</span></div>
+</section>
+
+<!-- 4 วางแผน -->
+<section class="slide" data-section="วางแผน">
+  <h1>แบ่งเป็นห้าชิ้นก่อนเขียน</h1>
+  <table>
+    <tr><th>ขั้น</th><th>ชิ้นส่วน</th><th>หน้าที่</th><th>จากบท</th></tr>
+    <tr><td>1</td><td><code>Entry</code></td><td>เก็บหนึ่งรายการ</td><td>14</td></tr>
+    <tr><td>2</td><td><code>get_totals</code></td><td>รวมยอดรับและจ่าย</td><td>09, 10</td></tr>
+    <tr><td>3</td><td><code>save_entry</code> <code>load_entries</code></td><td>บันทึกและอ่านไฟล์</td><td>12</td></tr>
+    <tr><td>4</td><td><code>ask_amount</code></td><td>ถามจนกว่าจะได้ตัวเลข</td><td>11</td></tr>
+    <tr><td>5</td><td>เมนู</td><td>ต่อทุกชิ้นเข้าด้วยกัน</td><td>06, 07</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p>ถามตัวเองว่า โปรแกรมต้องจำอะไร และต้องทำอะไร</p>
+</section>
+
+<!-- 5 วางแผน -->
+<section class="slide" data-section="วางแผน">
+  <h1>วนสี่จังหวะนี้ในทุกขั้น</h1>
+  <ol class="seq">
+    <li>เขียนชิ้นเล็กหนึ่งชิ้น</li>
+    <li>ใส่ข้อมูลทดสอบเองตรง ๆ</li>
+    <li>รัน แล้วเทียบกับคำตอบที่คิดไว้</li>
+    <li>ถูกแล้วค่อยไปขั้นต่อไป</li>
+  </ol>
+  <div class="gap"></div>
+  <p>ถ้าพัง จุดผิดมักอยู่ที่ขั้นล่าสุด</p>
+</section>
+
+<!-- 6 ขั้นที่ 1 -->
+<section class="slide" data-section="ขั้นที่ 1">
+  <h1>คลาส Entry เก็บหนึ่งรายการ</h1>
+<div class="screen flush"><span class="label">step1_entry.py ส่วนที่ 1</span>class Entry:
+    def __init__(self, day, kind, name, amount):
+        self.day = day
+        self.kind = kind
+        self.name = name
+        self.amount = amount
+    def info(self):
+        text = f<span class="s">"{self.day} {self.kind} {self.name}"</span>
+        return f<span class="s">"{text} {self.amount:.2f} บาท"</span></div>
+</section>
+
+<!-- 7 ขั้นที่ 1 -->
+<section class="slide" data-section="ขั้นที่ 1">
+  <h1>ทดสอบด้วยสองรายการ</h1>
+<div class="screen"><span class="label">step1_entry.py ส่วนที่ 2 (ต่อจากส่วนที่ 1)</span>first = Entry(<span class="s">"2026-12-27"</span>, <span class="s">"รับ"</span>, <span class="s">"ค่าขนม"</span>, 500)
+second = Entry(<span class="s">"2026-12-27"</span>, <span class="s">"จ่าย"</span>, <span class="s">"ข้าวมันไก่"</span>, 50)
+print(first.info())
+print(second.info())
+<span class="label">ผลลัพธ์</span><span class="o">2026-12-27 รับ ค่าขนม 500.00 บาท
+2026-12-27 จ่าย ข้าวมันไก่ 50.00 บาท</span></div>
+</section>
+
+<!-- 8 ขั้นที่ 2 -->
+<section class="slide" data-section="ขั้นที่ 2">
+  <h1>รวมยอดด้วยดิกชันนารี</h1>
+<div class="screen"><span class="label">step2_totals.py (คลาส Entry เหมือนเดิม)</span>def get_totals(entries):
+    totals = {<span class="s">"รับ"</span>: 0, <span class="s">"จ่าย"</span>: 0}
+    for entry in entries:
+        totals[entry.kind] += entry.amount
+    return totals</div>
+  <div class="gap"></div>
+  <p><code>entry.kind</code> คือ รับ หรือ จ่าย ใช้เป็น key จึงบวกเข้าช่องที่ถูกเอง</p>
+</section>
+
+<!-- 9 ขั้นที่ 2 -->
+<section class="slide" data-section="ขั้นที่ 2">
+  <h1>คิดเลขเองก่อน แล้วค่อยรัน</h1>
+<div class="screen"><span class="label">step2_totals.py (ต่อ) หยุดวิดีโอ แล้วคิดยอดรับ ยอดจ่าย และยอดคงเหลือ</span>entries = [
+    Entry(<span class="s">"2026-12-27"</span>, <span class="s">"รับ"</span>, <span class="s">"ค่าขนม"</span>, 500),
+    Entry(<span class="s">"2026-12-27"</span>, <span class="s">"จ่าย"</span>, <span class="s">"ข้าวมันไก่"</span>, 50),
+    Entry(<span class="s">"2026-12-28"</span>, <span class="s">"จ่าย"</span>, <span class="s">"สมุด"</span>, 35),
+]
+totals = get_totals(entries)
+print(totals)
+print(totals[<span class="s">"รับ"</span>] - totals[<span class="s">"จ่าย"</span>])</div>
+</section>
+
+<!-- 10 ขั้นที่ 2 -->
+<section class="slide" data-section="ขั้นที่ 2">
+  <h1>ผลตรงกับที่คิดไว้</h1>
+<div class="screen"><span class="label">ผลลัพธ์</span><span class="o">{'รับ': 500, 'จ่าย': 85}
+415</span></div>
+  <div class="gap"></div>
+  <table>
+    <tr><th>รายการ</th><th>รับ</th><th>จ่าย</th></tr>
+    <tr><td>ค่าขนม 500</td><td>500</td><td>0</td></tr>
+    <tr><td>ข้าวมันไก่ 50</td><td>500</td><td>50</td></tr>
+    <tr><td>สมุด 35</td><td>500</td><td>85</td></tr>
+  </table>
+</section>
+
+<!-- 11 ขั้นที่ 3 -->
+<section class="slide" data-section="ขั้นที่ 3">
+  <h1>แปลงออบเจกต์เป็นหนึ่งบรรทัด</h1>
+<div class="screen" style="font-size:34px"><span class="label">step3_file.py ส่วนที่ 1 (คลาส Entry เหมือนเดิม)</span>def save_entry(entry):
+    line = f<span class="s">"{entry.day},{entry.kind},{entry.name},{entry.amount}"</span>
+    with open(<span class="s">"money.txt"</span>, <span class="s">"a"</span>, encoding=<span class="s">"utf-8"</span>) as file:
+        file.write(f<span class="s">"{line}\n"</span>)</div>
+  <div class="gap"></div>
+  <table>
+    <tr><th>ในโปรแกรม</th><th>ในไฟล์ money.txt</th></tr>
+    <tr><td>ออบเจกต์ <code>Entry</code></td><td><code>2026-12-27,รับ,ค่าขนม,500</code></td></tr>
+  </table>
+</section>
+
+<!-- 12 ขั้นที่ 3 -->
+<section class="slide" data-section="ขั้นที่ 3">
+  <h1>load_entries อ่านกลับเป็นออบเจกต์</h1>
+<div class="screen flush" style="font-size:34px"><span style="position:absolute;right:48px;top:0;color:var(--screen-dim);font-size:26px">step3_file.py ส่วนที่ 2</span>def load_entries():
+    entries = []
+    try:
+        with open(<span class="s">"money.txt"</span>, encoding=<span class="s">"utf-8"</span>) as file:
+            for line in file:
+                day, kind, name, amount = line.strip().split(<span class="s">","</span>)
+                entries.append(Entry(day, kind, name, float(amount)))
+    except FileNotFoundError:
+        print(<span class="s">"เริ่มสมุดเล่มใหม่"</span>)
+    return entries</div>
+</section>
+
+<!-- 13 ขั้นที่ 3 -->
+<section class="slide" data-section="ขั้นที่ 3">
+  <h1>รันสองครั้ง ต้องได้สองบรรทัด</h1>
+<div class="screen"><span class="label">step3_file.py ส่วนที่ 3 (ต่อจาก load_entries)</span>save_entry(Entry(<span class="s">"2026-12-27"</span>, <span class="s">"รับ"</span>, <span class="s">"ค่าขนม"</span>, 500))
+for entry in load_entries():
+    print(entry.info())
+<span class="label">ผลลัพธ์ของการรันครั้งที่สอง</span><span class="o">2026-12-27 รับ ค่าขนม 500.00 บาท
+2026-12-27 รับ ค่าขนม 500.00 บาท</span></div>
+  <p><span class="mark">ลบไฟล์ money.txt ก่อนไปขั้นต่อไป</span></p>
+</section>
+
+<!-- 14 ขั้นที่ 4 -->
+<section class="slide" data-section="ขั้นที่ 4">
+  <h1>ask_amount ถามจนกว่าจะถูก</h1>
+<div class="screen flush"><span style="position:absolute;right:48px;top:0;color:var(--screen-dim);font-size:26px">step4_ask.py ส่วนที่ 1</span>def ask_amount():
+    while True:
+        try:
+            amount = float(input(<span class="s">"กี่บาท: "</span>))
+        except ValueError:
+            print(<span class="s">"พิมพ์ตัวเลขเท่านั้น"</span>)
+        else:
+            if amount &gt; 0:
+                return amount
+            print(<span class="s">"ต้องมากกว่า 0"</span>)</div>
+</section>
+
+<!-- 15 ขั้นที่ 4 -->
+<section class="slide" data-section="ขั้นที่ 4">
+  <h1>ลองพิมพ์ผิดให้ครบทุกแบบ</h1>
+  <div class="cols wide-left">
+<div class="screen"><span class="label">step4_ask.py ส่วนที่ 2</span>print(ask_amount())
+<span class="label">ผลลัพธ์</span><span class="o">กี่บาท: </span><span class="u">ห้าสิบ</span><span class="o">
+พิมพ์ตัวเลขเท่านั้น
+กี่บาท: </span><span class="u">-5</span><span class="o">
+ต้องมากกว่า 0
+กี่บาท: </span><span class="u">45.5</span><span class="o">
+45.5</span></div>
+<div>  <table>
+    <tr><th>พิมพ์</th><th>ไปที่</th></tr>
+    <tr><td>ห้าสิบ</td><td><code>except</code></td></tr>
+    <tr><td>-5</td><td><code>else</code> ถามใหม่</td></tr>
+    <tr><td>45.5</td><td><code>return</code></td></tr>
+  </table>  <div class="gap"></div>  <p>ใช้ <code>float()</code> เพราะเงินมีสตางค์ได้</p></div>
+  </div>
+</section>
+
+<!-- 16 ขั้นที่ 5 -->
+<section class="slide" data-section="ขั้นที่ 5">
+  <h1>ลำดับในไฟล์ money_book.py</h1>
+  <ol class="seq">
+    <li><code>from datetime import date</code></li>
+    <li>คลาส <code>Entry</code></li>
+    <li>ฟังก์ชันจากขั้นที่ 2 ถึง 4 แล้วตามด้วยขั้นที่ 5 (หน้าต่อ ๆ ไป)</li>
+    <li>ส่วนเมนู อยู่ล่างสุด</li>
+  </ol>
+  <div class="gap"></div>
+  <p>ไม่ต้องเอาโค้ดทดสอบมาด้วย</p>
+</section>
+
+<!-- 17 ขั้นที่ 5 -->
+<section class="slide" data-section="ขั้นที่ 5">
+  <h1>เพิ่มรายการ</h1>
+<div class="screen"><span class="label">money_book.py เพิ่มฟังก์ชันนี้</span>def add_entry(entries, kind):
+    name = input(<span class="s">"รายการ: "</span>).strip().replace(<span class="s">","</span>, <span class="s">""</span>)
+    amount = ask_amount()
+    entry = Entry(date.today(), kind, name, amount)
+    entries.append(entry)
+    save_entry(entry)
+    print(<span class="s">"บันทึกแล้ว"</span>)</div>
+  <p><code>.replace(",", "")</code> ตัด comma ออก เพราะใช้คั่นข้อมูลในไฟล์</p>
+</section>
+
+<!-- 18 ขั้นที่ 5 -->
+<section class="slide" data-section="ขั้นที่ 5">
+  <h1>ข้อมูลอยู่สองที่</h1>
+  <table>
+    <tr><th>เก็บที่</th><th>ใช้คำสั่ง</th><th>ใช้เมื่อไร</th><th>ปิดโปรแกรมแล้ว</th></tr>
+    <tr><td>ลิสต์</td><td><code>entries.append(entry)</code></td><td>ตอนนี้</td><td>หาย</td></tr>
+    <tr><td>ไฟล์</td><td><code>save_entry(entry)</code></td><td>ครั้งหน้า</td><td>ยังอยู่</td></tr>
+  </table>
+  <div class="gap"></div>
+  <p><span class="mark">ต้องทำทั้งสองอย่างทุกครั้งที่เพิ่มรายการ</span></p>
+</section>
+
+<!-- 19 ขั้นที่ 5 -->
+<section class="slide" data-section="ขั้นที่ 5">
+  <h1>ดูสมุด ใช้ชิ้นที่ทดสอบแล้ว</h1>
+<div class="screen"><span class="label">money_book.py เพิ่มฟังก์ชันนี้</span>def show_book(entries):
+    for entry in entries:
+        print(entry.info())
+    totals = get_totals(entries)
+    income = totals[<span class="s">"รับ"</span>]
+    expense = totals[<span class="s">"จ่าย"</span>]
+    print(f<span class="s">"รับ {income:.2f} จ่าย {expense:.2f} บาท"</span>)
+    print(f<span class="s">"คงเหลือ {income - expense:.2f} บาท"</span>)</div>
+</section>
+
+<!-- 20 ขั้นที่ 5 -->
+<section class="slide" data-section="ขั้นที่ 5">
+  <h1>เมนู: อ่านไฟล์ครั้งเดียว แล้ววนถาม</h1>
+<div class="screen"><span class="label">money_book.py ส่วนเมนู 1</span>entries = load_entries()
+while True:
+    print(<span class="s">"1 รายรับ  2 รายจ่าย  3 ดูสมุด  0 ออก"</span>)
+    choice = input(<span class="s">"เลือก: "</span>).strip()
+    if choice == <span class="s">"1"</span>:
+        add_entry(entries, <span class="s">"รับ"</span>)
+    elif choice == <span class="s">"2"</span>:
+        add_entry(entries, <span class="s">"จ่าย"</span>)</div>
+</section>
+
+<!-- 21 ขั้นที่ 5 -->
+<section class="slide" data-section="ขั้นที่ 5">
+  <h1>เมนู: ดูสมุด ออก และเลือกผิด</h1>
+<div class="screen"><span class="label">money_book.py ส่วนเมนู 2 (ต่อจากส่วนเมนู 1)</span>    elif choice == <span class="s">"3"</span>:
+        show_book(entries)
+    elif choice == <span class="s">"0"</span>:
+        print(<span class="s">"แล้วพบกันใหม่"</span>)
+        break
+    else:
+        print(<span class="s">"ไม่มีเมนูนี้"</span>)</div>
+  <p>เทียบกับ <code>"3"</code> ที่มีเครื่องหมายคำพูด เพราะ <code>input()</code> ได้ข้อความ</p>
+</section>
+
+<!-- 22 รันจริง -->
+<section class="slide" data-section="รันจริง">
+  <h1>ปิดแล้วเปิดใหม่ ข้อมูลยังอยู่</h1>
+<div class="screen"><span class="label">รันครั้งที่สอง</span><span class="o">1 รายรับ  2 รายจ่าย  3 ดูสมุด  0 ออก
+เลือก: </span><span class="u">3</span><span class="o">
+2026-12-27 รับ ค่าขนม 500.00 บาท
+2026-12-27 จ่าย ข้าวมันไก่ 50.00 บาท
+รับ 500.00 จ่าย 50.00 บาท
+คงเหลือ 450.00 บาท</span></div>
+</section>
+
+<!-- 23 ทดสอบ -->
+<section class="slide" data-section="ทดสอบ">
+  <h1>ทดสอบเหมือนคนใช้ที่ชอบแกล้ง</h1>
+  <table>
+    <tr><th>ลองทำ</th><th>ควรได้</th></tr>
+    <tr><td>เปิดครั้งแรก ยังไม่มีไฟล์</td><td>เริ่มสมุดเล่มใหม่</td></tr>
+    <tr><td>ดูสมุดตอนยังไม่มีรายการ</td><td>คงเหลือ 0.00</td></tr>
+    <tr><td>พิมพ์จำนวนเงินเป็น ห้าสิบ</td><td>ถามใหม่</td></tr>
+    <tr><td>ตั้งชื่อว่า ข้าว, น้ำ</td><td>บันทึกเป็น ข้าว น้ำ</td></tr>
+    <tr><td>เลือกเมนู 9</td><td>ไม่มีเมนูนี้</td></tr>
+    <tr><td>ปิดแล้วเปิดใหม่</td><td>รายการเดิมยังอยู่</td></tr>
+  </table>
+</section>
+
+<!-- 24 ข้อผิดพลาดที่พบบ่อย -->
+<section class="slide" data-section="ข้อผิดพลาดที่พบบ่อย">
+  <h1>จุดผิดที่เจอบ่อยในบทนี้</h1>
+  <table>
+    <tr><th>สาเหตุ</th><th>ผลที่เห็น</th><th>แก้เป็น</th></tr>
+    <tr><td><code>choice == 1</code></td><td>ไม่มีเมนูนี้</td><td><code>choice == "1"</code></td></tr>
+    <tr><td>ลืม <code>float()</code> ตอนอ่านไฟล์</td><td><span class="errname">ValueError</span></td><td><code>float(amount)</code></td></tr>
+    <tr><td>บรรทัดว่างหรือ comma เกินในไฟล์</td><td><span class="errname">ValueError</span></td><td>แก้บรรทัดนั้นใน money.txt</td></tr>
+    <tr><td>comma ในชื่อรายการ</td><td><span class="errname">ValueError</span></td><td><code>.replace(",", "")</code></td></tr>
+    <tr><td>ลืม <code>save_entry</code></td><td>เปิดใหม่แล้วหาย</td><td><code>save_entry(entry)</code> หลัง <code>append</code></td></tr>
+    <tr><td>รันจากคนละโฟลเดอร์</td><td>ได้สมุดเล่มใหม่</td><td><code>cd</code> เข้าโฟลเดอร์ก่อน</td></tr>
+  </table>
+</section>
+
+<!-- 25 ทำต่อ -->
+<section class="slide" data-section="ทำต่อ">
+  <h1>ทำให้เป็นโปรแกรมของคุณ</h1>
+  <ul class="plain">
+    <li>เปลี่ยนเป็นสมุดนับแก้วน้ำ สมุดอ่านหนังสือ หรือรายการสิ่งที่ต้องทำ</li>
+    <li>โครงเดิมใช้ต่อได้ ปรับคลาส แล้วไล่แก้ฟังก์ชันที่ใช้ฟิลด์นั้น</li>
+    <li>เพิ่มทีละอย่าง ทดสอบทีละอย่าง</li>
+    <li>เก็บสำเนารุ่นที่ใช้ได้ไว้ก่อนแก้</li>
+  </ul>
+</section>
+
+<!-- 26 แบบฝึกหัด -->
+<section class="slide" data-section="แบบฝึกหัด">
+  <h1>ลองทำแบบฝึกหัด</h1>
+  <div class="cols three divided">
+    <div>
+      <div class="level"><i class="f"></i><i></i><i></i><b>ง่าย</b></div>
+      <h2>แพงที่สุด</h2>
+      <p>เพิ่มเมนู 4</p>
+      <p>ดูรายจ่ายที่แพงที่สุด</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i></i><b>ปานกลาง</b></div>
+      <h2>ลบรายการล่าสุด</h2>
+      <p>เพิ่มเมนู 5</p>
+      <p>ลบรายการนั้นออก</p>
+      <p>จากทั้งลิสต์และไฟล์</p>
+    </div>
+    <div>
+      <div class="level"><i class="f"></i><i class="f"></i><i class="f"></i><b>ท้าทาย</b></div>
+      <h2>เกมทายตัวเลข</h2>
+      <p>เขียนใหม่ทั้งโปรแกรม</p>
+      <p>จำสถิติลงไฟล์</p>
+    </div>
+  </div>
+  <div class="gap"></div>
+  <p>ข้อ 1 และ 2 ให้ทำสำเนา money_book.py และ money.txt ไว้ก่อนแก้</p>
+</section>
+
+<!-- 27 สรุป -->
+<section class="slide" data-section="สรุป">
+  <h1>สรุปบทที่ 15</h1>
+  <ul class="plain">
+    <li>ถามว่าโปรแกรมต้องจำอะไร และทำอะไร แล้วแบ่งเป็นชิ้น</li>
+    <li>ทำทีละขั้น ทดสอบทันที ก่อนนำมาต่อกัน</li>
+    <li>ลิสต์ใช้ตอนโปรแกรมทำงาน ไฟล์ใช้จำข้ามการปิดเปิด</li>
+    <li>ทดสอบทั้งกรณีปกติและกรณีที่พิมพ์ผิด</li>
+  </ul>
+</section>
+
+<!-- 28 อ้างอิง -->
+<section class="slide" data-section="อ้างอิง">
+  <h1>อ้างอิงและศึกษาเพิ่มเติม</h1>
+  <div class="refs">
+    <p>บทแนะนำ Python ฉบับทางการ</p>
+    <a href="https://docs.python.org/3/tutorial/index.html">docs.python.org/3/tutorial/index.html</a>
+    <p>อ่านและเขียนไฟล์</p>
+    <a href="https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files">docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files</a>
+    <p>เรียนอะไรต่อดี</p>
+    <a href="https://docs.python.org/3/tutorial/whatnow.html">docs.python.org/3/tutorial/whatnow.html</a>
+  </div>
+  <div class="gap"></div>
+  <p class="small">Python Software Foundation, Python 3 Documentation (ภาษาอังกฤษ) เข้าถึงเมื่อ 27 ธันวาคม 2569</p>
+  <p class="small">คำอธิบาย ตัวอย่าง และแบบฝึกหัดในสไลด์นี้เขียนขึ้นใหม่ ไม่ได้คัดลอกหรือแปลจากเอกสารข้างต้น</p>
+</section>
+
+<!-- 29 ปิด -->
+<section class="slide cover" data-cur="5,6,7,8" data-section="จบคอร์ส">
+  <p class="course"># จบคอร์ส</p>
+  <div class="gap"></div><div class="gap"></div>
+  <h1>จบคอร์สแล้ว<br>สร้างของใหม่ต่อได้เลย</h1>
+  <div class="gap"></div>
+  <p class="sub">ขอบคุณที่เรียนมาด้วยกันจนจบคอร์ส</p>
+  <div class="gap"></div>
+  <p class="course">© 2026 นายอธิภัทร สุตธรรม&emsp;เนื้อหา CC BY 4.0&emsp;โค้ด MIT License</p>
+  <p class="course">ศึกษาเพิ่มเติม: เอกสารทางการ docs.python.org/3/tutorial</p>
+  <p class="course">สื่อนี้จัดทำโดยอิสระ ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก Python Software Foundation</p>
+</section>
+
+<script>
+  const slides = [...document.querySelectorAll(".slide")];
+  const file = document.body.dataset.file;
+  slides.forEach((s, i) => {
+    const cur = (s.dataset.cur || "2,3").split(",").map(Number);
+    const g = document.createElement("div");
+    g.className = "gutter";
+    for (let n = 1; n <= 14; n++) {
+      const sp = document.createElement("span");
+      sp.textContent = n;
+      if (cur.includes(n)) sp.className = "cur";
+      g.appendChild(sp);
+    }
+    s.prepend(g);
+    const bar = document.createElement("div");
+    bar.className = "status";
+    bar.innerHTML = `<span class="file">${file}</span><span>${s.dataset.section}</span>` +
+      `<span class="right"><span>Python พื้นฐาน 204101</span><span>${i + 1}/${slides.length}</span></span>`;
+    s.appendChild(bar);
+  });
+  const q = new URLSearchParams(location.search).get("s");
+  if (q) { document.body.classList.add("single"); slides[Number(q) - 1].classList.add("on"); }
+</script>
+</body>
+</html>

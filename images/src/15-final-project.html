@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สรุปบทที่ 15</title>
+<link rel="stylesheet" href="../../assets/slides/theme.css">
+<link rel="stylesheet" href="sheet.css">
+<!-- © 2026 นายอธิภัทร สุตธรรม — CC BY 4.0 -->
+</head>
+<body>
+<div class="sheet" data-file="15_final_project.py">
+  <p class="cmt"># สรุปบทที่ 15   Python พื้นฐาน 204101</p>
+  <h1>สมุดรายรับรายจ่าย</h1>
+
+  <h2>ทำทีละขั้น ทดสอบทุกขั้น</h2>
+  <table>
+    <tr><td><code>Entry</code></td><td>1. เก็บหนึ่งรายการ</td></tr>
+    <tr><td><code>get_totals</code></td><td>2. รวมยอดรับและจ่าย</td></tr>
+    <tr><td><code>save_entry</code></td><td>3. บันทึกลงไฟล์</td></tr>
+    <tr><td><code>load_entries</code></td><td>3. อ่านไฟล์กลับมาเป็นออบเจกต์</td></tr>
+    <tr><td><code>ask_amount</code></td><td>4. ถามจนกว่าจะได้ตัวเลข</td></tr>
+    <tr><td><code>while True:</code></td><td>5. เมนูที่เรียกทุกชิ้นมาใช้</td></tr>
+  </table>
+  <div class="gap"></div>
+
+  <h2>ข้อมูลอยู่สองที่</h2>
+<div class="screen">entry = Entry(date.today(), kind, name, amount)
+entries.append(entry)   <span class="c"># ใช้ตอนนี้ ปิดแล้วหาย</span>
+save_entry(entry)       <span class="c"># อยู่ในไฟล์ ใช้ครั้งหน้า</span></div>
+  <div class="gap"></div>
+
+  <h2>จุดที่พลาดบ่อย</h2>
+  <table class="pitfall">
+    <tr><td><span class="errname">choice == 1</span></td><td><span class="mark">เมนูเป็นข้อความ</span> <code>choice == "1"</code></td></tr>
+    <tr><td>ลืม <code>float()</code></td><td><span class="errname">ValueError</span> ตอนดูสมุด</td></tr>
+    <tr><td>ลืม <code>save_entry</code></td><td>เปิดใหม่แล้วรายการหาย</td></tr>
+    <tr><td>comma ในชื่อ</td><td>ตัดด้วย <code>.replace(",", "")</code></td></tr>
+  </table>
+</div>
+<script src="sheet.js"></script>
+</body>
+</html>

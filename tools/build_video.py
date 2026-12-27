@@ -236,12 +236,14 @@ def split_lines(pcm, lines, rate, wav):
             gaps[-1] = (gaps[-1][0], b)
         else:
             gaps.append((a, b))
+    gaps = [(a, b) for a, b in gaps if b - a >= 20]   # ช่วงเงียบจิ๋วในประโยคไม่ใช่รอยต่อบรรทัด
     problems, cuts = [], []
     for line, t in zip(lines, line_ends(refs, pcm)):
         t *= 100
-        a, b = min(gaps, key=lambda g: (max(0, g[0] - t, t - g[1]), g[0] - g[1]))
+        # ใกล้ก่อน แต่ชอบช่วงเงียบยาว เพราะรอยต่อบรรทัดมักหยุดนานกว่าในประโยค
+        a, b = min(gaps, key=lambda g: max(0, g[0] - t, t - g[1]) - 0.3 * min(100, g[1] - g[0]))
         off = max(0, a - t, t - b)
-        if off > 30 or b - a < 20 or (cuts and a <= cuts[-1][0]):
+        if off > (60 if b - a >= 60 else 30) or (cuts and a <= cuts[-1][0]):
             problems.append(f"{t / 100:.2f}s ห่างช่วงเงียบ {off / 100:.2f}s (ยาว {(b - a) / 100:.2f}s): {line}")
         cuts.append((a, b))
     starts = [first] + [b for _, b in cuts]

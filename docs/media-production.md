@@ -69,12 +69,15 @@ py tools/render.py slides 00-getting-started        # สไลด์ -> PDF + �
 py tools/render.py image 00-getting-started         # รูปสรุป
 py tools/build_video.py 00-getting-started 1        # วิดีโอที่ 1
 py tools/build_video.py 00-getting-started 2        # วิดีโอที่ 2
+py tools/build_video.py 00-getting-started 2 gemini # วิดีโอที่ 2 เสียง Gemini -> videos/gemini/
 ```
 
 - แก้สไลด์แล้วต้อง render ใหม่ก่อนสร้างวิดีโอ
 - เสียงที่สร้างแล้วเก็บแคชไว้ใน `build/tts-cache/` แก้บทพูดบรรทัดเดียว จะเสียโควตาเฉพาะบรรทัดนั้น
 - โควตาฟรี Azure (F0) จำกัดต่อเดือน อย่าสร้างวิดีโอซ้ำโดยไม่จำเป็น
-- `tools/tts_gemini.py` (Gemini TTS เสียง Achird) เก็บไว้ทดลองเท่านั้น ไม่ได้ใช้ทำวิดีโอ เพราะ tier ฟรีจำกัด 10 ครั้งต่อวัน (1 ประโยค = 1 ครั้ง)
+- วิดีโอเสียง Gemini (เสียง Achird) เป็นฉบับทางเลือก เก็บแยกที่ `videos/gemini/XX-ชื่อบท/` ใช้บทพูดเดียวกับฉบับ Azure ต้องมี `GEMINI_API_KEY` ใน `.env` และถ้าเผยแพร่ต้องแจ้งผู้ชมว่าเป็นเสียง AI เช่นกัน
+- เสียงหลักยังเป็น Azure ส่วน Gemini tier ฟรีจำกัด 10 ครั้งต่อวัน สคริปต์จึงส่งบทพูดรวมเป็นก้อน (คลิปสรุป 1 ครั้ง คลิปเต็มบทราว 2 ครั้ง) แล้วตัดกลับเป็นรายประโยคโดยเทียบกับเสียง Azure ของบทเดียวกันในแคช (`tools/align.py` ต้องมี numpy) ถ้าจุดตัดไม่น่าเชื่อถือจะหยุดพร้อม error ประโยคที่ไม่มีเสียง Azure ในแคชจะถูกสร้างใหม่ จึงต้องมี key ของ Azure ด้วย
+- แก้บทพูดบรรทัดเดียว ต้องสร้างเสียง Gemini ใหม่ทั้งก้อน (แคชอยู่ใน `build/tts-cache-gemini/`)
 
 ## หลังสร้างวิดีโอ
 

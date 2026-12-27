@@ -68,7 +68,7 @@ def synthesize(text, out_path, voice=DEFAULT_VOICE, style=DEFAULT_STYLE):
         "Content-Type": "application/json", "x-goog-api-key": load_key()})
     for attempt in range(1, MAX_TRIES + 1):
         try:
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=600) as r:
                 resp = json.load(r)
             break
         except urllib.error.HTTPError as e:
@@ -84,7 +84,9 @@ def synthesize(text, out_path, voice=DEFAULT_VOICE, style=DEFAULT_STYLE):
             wait = retry_after or min(10 * 2 ** (attempt - 1), 120)
             print(f"    Gemini TTS HTTP {e.code} — รอ {wait} วินาทีแล้วลองใหม่ ({attempt}/{MAX_TRIES - 1})", flush=True)
             time.sleep(wait)
-        except (urllib.error.URLError, TimeoutError) as e:
+        except TimeoutError:   # ไม่ลองซ้ำเอง เพราะคำขอที่ค้างอาจถูกนับโควตาไปแล้ว
+            sys.exit("Gemini TTS: รอเสียงนานเกิน 10 นาที ลองรันใหม่ภายหลัง")
+        except urllib.error.URLError as e:
             if attempt == MAX_TRIES:
                 sys.exit(f"Gemini TTS เชื่อมต่อไม่ได้: {e}")
             time.sleep(5 * attempt)

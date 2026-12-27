@@ -225,14 +225,31 @@ def find_silences(pcm):
 
 
 def split_lines(pcm, lines, rate, wav):
+    """ตัดแบบปกติก่อน ถ้าไม่ผ่านจึงลองนับเสียงหายใจเบา ๆ เป็นความเงียบ (อาจตัดท้ายประโยคสั้นลงเล็กน้อย)"""
+    parts, problems = try_split(pcm, lines, rate, breaths=False)
+    if problems:
+        parts, retry = try_split(pcm, lines, rate, breaths=True)
+        problems = retry and problems
+    if problems:
+        sys.exit("ERROR: จุดตัดบรรทัดไม่น่าเชื่อถือ\n  " + "\n  ".join(problems) + f"\n  เสียงทั้งก้อนอยู่ที่ {wav}")
+    return parts
+
+
+def try_split(pcm, lines, rate, breaths):
     """ตัดเสียงทั้งก้อนเป็นรายบรรทัด: หาจุดจบแต่ละบรรทัดโดยเทียบกับเสียง Azure แล้วขยับไปตรงช่วงเงียบที่ใกล้ที่สุด
-    ถ้าไม่ตรงช่วงเงียบ หรือความยาวต่างจากเสียง Azure ผิดปกติ ให้หยุด ไม่สร้างวิดีโอที่ซับไม่ตรง"""
+    คืน (เสียงรายบรรทัด, ปัญหาที่เจอ) ปัญหาคือไม่ตรงช่วงเงียบ หรือความยาวต่างจากเสียง Azure ผิดปกติ"""
     from align import line_ends, match_costs   # ใช้ numpy เฉพาะตอนทำเสียง Gemini
     refs = [tts_wav(to_ssml(spoken(line)), rate) for line in lines]
     first, last, raw = find_silences(pcm)
     gaps = []
-    for a, b in raw:              # รวมช่วงเงียบที่มีแค่เสียงกระทบสั้น ๆ คั่น
-        if gaps and a - gaps[-1][1] <= 6:
+    samples = array("h", pcm)
+    quiet = max(map(abs, samples)) * 0.05
+
+    def breath(a, b):             # เสียงเบาสั้น ๆ เช่น เสียงหายใจ ไม่ใช่เสียงพูด
+        return breaths and b - a <= 15 and max(map(abs, samples[a * SR // 100:b * SR // 100])) < quiet
+
+    for a, b in raw:              # รวมช่วงเงียบที่มีแค่เสียงกระทบหรือเสียงหายใจสั้น ๆ คั่น
+        if gaps and (a - gaps[-1][1] <= 6 or breath(gaps[-1][1], a)):
             gaps[-1] = (gaps[-1][0], b)
         else:
             gaps.append((a, b))
@@ -269,10 +286,10 @@ def split_lines(pcm, lines, rate, wav):
     ratios = [talk(a, b, raw) / r / usual for a, b, r in zip(starts, ends, ref_len)]
     problems += [f"ยาว {r:.2f} เท่าของที่ควรเป็น: {line}" for line, r in zip(lines, ratios) if not 0.5 < r < 1.67]
     if problems:
-        sys.exit("ERROR: จุดตัดบรรทัดไม่น่าเชื่อถือ\n  " + "\n  ".join(problems) + f"\n  เสียงทั้งก้อนอยู่ที่ {wav}")
+        return None, problems
     print(f"  ตัดได้ {len(lines)} บรรทัด ความยาวเทียบกับเสียง Azure {min(ratios):.2f}-{max(ratios):.2f} เท่าของค่าเฉลี่ย")
     # เผื่อหัวท้ายไม่ให้เสียงพยัญชนะขาด
-    return [pcm[max(0, a - 6) * SR // 100 * 2:(b + 10) * SR // 100 * 2] for a, b in zip(starts, ends)]
+    return [pcm[max(0, a - 6) * SR // 100 * 2:(b + 10) * SR // 100 * 2] for a, b in zip(starts, ends)], []
 
 
 def gemini_lines(lines, rate):

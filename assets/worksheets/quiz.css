@@ -1,0 +1,29 @@
+/* แบบทดสอบ 10 ข้อ ใช้คู่กับ theme.css — © 2026 นายอธิภัทร สุตธรรม — CC BY 4.0
+   เลขข้ออยู่ในช่องซ้ายของหน้า เหมือนเลขบรรทัดของโค้ด */
+.fields.quiz { grid-template-columns: 2fr 1fr 1fr 1fr; }
+.fields.quiz span:last-child { display: flex; justify-content: space-between; }
+.task { height: 38px; margin-bottom: 8px; }
+.task h2 { font-size: 18px; line-height: 38px; }
+.q { position: relative; margin-bottom: 9px; }
+.q.tf { margin-bottom: 4px; }
+.q > .num { position: absolute; left: calc(-20px - var(--gut)); width: var(--gut); padding-right: 14px; text-align: right; font-family: var(--mono); font-weight: 600; color: var(--violet); }
+.q p { margin-bottom: 4px; }
+.code { font-family: var(--mono); font-size: 13.5px; line-height: 21px; white-space: pre; border-left: 3px solid var(--violet); padding: 4px 0 4px 12px; margin: 4px 0 6px; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+.opts.four { grid-template-columns: repeat(4, 1fr); column-gap: 12px; }
+.opts.one { grid-template-columns: 1fr; }
+.opts div, .match div { display: grid; grid-template-columns: 24px 1fr; padding: 1px 0; }
+.opts b, .match b { font-weight: 600; color: var(--violet-deep); }
+.tf { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; }
+.tf .pick { display: flex; gap: 14px; color: var(--ink-soft); }
+.tf .pick span { display: flex; align-items: center; gap: 6px; }
+.tf .pick i { width: 15px; height: 15px; border: 1.5px solid var(--gutter); }
+.match { display: grid; grid-template-columns: 1fr 1.1fr; column-gap: 36px; margin-top: 6px; }
+.match .l { position: relative; grid-template-columns: 52px 1fr; padding: 3px 0; }
+.match .l > .num { position: absolute; left: calc(-20px - var(--gut)); width: var(--gut); padding-right: 14px; text-align: right; font-family: var(--mono); font-weight: 600; color: var(--violet); }
+.match .l i { border-bottom: 1px solid var(--gutter); height: 20px; margin-right: 12px; }
+.match .r { padding: 3px 0; }
+.ans { position: relative; display: grid; grid-template-columns: 190px 1fr; column-gap: 18px; padding: 7px 0; border-bottom: 1px solid var(--rule); }
+.ans > .num { position: absolute; left: calc(-20px - var(--gut)); width: var(--gut); padding-right: 14px; text-align: right; font-family: var(--mono); font-weight: 600; color: var(--violet); }
+.ans b { font-weight: 600; }
+.lesson + .ans { margin-top: 8px; border-top: 1px solid var(--rule); }

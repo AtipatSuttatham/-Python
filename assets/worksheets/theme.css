@@ -1,0 +1,91 @@
+/* ธีมใบแบบฝึกหัด A4 — © 2026 นายอธิภัทร สุตธรรม — CC BY 4.0
+   แนวคิดเดียวกับสไลด์ ("หน้าไฟล์โค้ด") แต่พื้นสว่าง พิมพ์แล้วไม่เปลืองหมึก
+   ช่องซ้ายมีเลขเฉพาะข้างโค้ด จะได้ตรงกับ line ที่ Python บอกใน error
+   ฟอนต์: IBM Plex Sans Thai / IBM Plex Mono (SIL Open Font License 1.1) */
+
+@font-face { font-family: "Plex Thai"; src: url("../fonts/IBMPlexSansThai-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Plex Thai"; src: url("../fonts/IBMPlexSansThai-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Plex Thai"; src: url("../fonts/IBMPlexSansThai-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Plex Mono"; src: url("../fonts/IBMPlexMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Plex Mono"; src: url("../fonts/IBMPlexMono-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Plex Mono"; src: url("../fonts/IBMPlexMono-SemiBold.ttf"); font-weight: 600; }
+
+:root {
+  --ink: #241A4A; --ink-soft: #5A5278; --violet: #6440E0; --violet-deep: #3A2391;
+  --line-hl: #EEE9FF; --shell: #F7F5FF; --gutter: #8F84BD; --rule: #D9D1F2; --marker: #FFE873; --err: #B8304A;
+  --u: 24px; --gut: 60px;
+  --sans: "Plex Thai", sans-serif; --mono: "Plex Mono", "Plex Thai", monospace;
+}
+@page { size: 794px 1123px; margin: 0; }
+*, *::before { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); font-size: 15px; line-height: var(--u); color: var(--ink); background: #fff;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page { width: 794px; height: 1123px; position: relative; overflow: hidden; break-after: page; }
+.page:last-child { break-after: auto; }
+.page::before { content: ""; position: absolute; left: var(--gut); top: 0; bottom: 34px; border-left: 1px solid var(--rule); }
+.body { position: absolute; left: var(--gut); right: 0; top: 48px; height: calc(var(--u) * 42); padding: 0 48px 0 20px; }
+#flow { position: absolute; left: var(--gut); top: 0; width: calc(794px - var(--gut)); padding: 0 48px 0 20px; visibility: hidden; }
+.foot { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; background: var(--violet-deep); color: #fff;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 48px 0 calc(var(--gut) + 20px); font-size: 12.5px; }
+.foot .r { display: flex; gap: 24px; color: #DCD3FF; }
+
+/* หัวใบงาน */
+.course { color: var(--ink-soft); }
+.lesson { font-size: 30px; font-weight: 600; line-height: 48px; letter-spacing: -.01em; }
+.fields { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; margin-top: 12px; margin-bottom: 12px; }
+.fields span { border-bottom: 1px solid var(--gutter); color: var(--ink-soft); }
+.legend { margin-bottom: 24px; }
+
+/* หัวข้อโจทย์: แถบบรรทัดปัจจุบันเต็มความกว้าง เลขข้ออยู่ในช่องเลขบรรทัด */
+.task { position: relative; display: flex; justify-content: space-between; align-items: center; height: 48px;
+  margin: 0 -48px 12px calc(-20px - var(--gut)); padding: 0 48px 0 calc(var(--gut) + 20px); background: var(--line-hl); }
+.task .no { position: absolute; left: 0; width: var(--gut); padding-right: 14px; text-align: right; font-family: var(--mono); font-size: 22px; font-weight: 600; color: var(--violet); }
+.task h2 { font-size: 21px; font-weight: 600; line-height: 48px; }
+.level { display: flex; gap: 5px; align-items: center; color: var(--violet-deep); font-size: 14px; }
+.level i { width: 16px; height: 9px; border: 1.5px solid var(--violet); }
+.level i.f { background: var(--violet); }
+.level b { font-weight: 500; margin-left: 6px; }
+
+h3 { font-size: 16px; font-weight: 600; color: var(--violet-deep); margin-top: 12px; }
+p, ul, ol { margin-bottom: 6px; }
+strong { font-weight: 600; }
+code { font-family: var(--mono); font-size: .92em; font-weight: 500; color: var(--violet-deep); line-height: 0; white-space: pre-wrap; background: #F1EDFF; padding: 1px 3px; border-radius: 2px; }
+ul, ol { list-style: none; }
+li { position: relative; padding-left: 22px; }
+ul li::before { content: ""; position: absolute; left: 3px; top: 9px; width: 6px; height: 6px; background: var(--violet); }
+ol { counter-reset: n; }
+ol li { counter-increment: n; }
+ol li::before { content: counter(n) "."; position: absolute; left: 0; font-family: var(--mono); font-size: 14px; color: var(--violet); }
+
+table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; }
+th { white-space: nowrap; text-align: left; font-weight: 600; color: var(--violet-deep); border-bottom: 1.5px solid var(--violet); padding: 2px 14px 2px 0; }
+td { border-bottom: 1px solid var(--rule); padding: 3px 14px 3px 0; vertical-align: top; }
+table.fill th, table.fill td { border: 1px solid var(--rule); text-align: center; padding: 3px 8px; }
+table.fill th { border-bottom: 1.5px solid var(--violet); }
+
+/* โค้ดโจทย์: เลขบรรทัดยื่นไปอยู่ในช่องซ้ายของหน้า */
+.src { margin: 6px 0 12px; border-left: 3px solid var(--violet); margin-left: -20px; padding-left: 17px; }
+.src div { position: relative; font-family: var(--mono); font-size: 13.5px; line-height: 21px; min-height: 21px; white-space: pre; }
+.src div::before { content: attr(data-n); position: absolute; left: calc(-20px - var(--gut)); width: var(--gut); padding-right: 14px; text-align: right; color: var(--gutter); }
+
+/* ตัวอย่างการแสดงผล: คำอธิบายซ้าย จอขวา */
+.case { display: grid; grid-template-columns: 196px 1fr; column-gap: 18px; margin: 2px 0 8px; padding-top: 8px; border-top: 1px solid var(--rule); }
+.case .t { font-weight: 600; line-height: 22px; }
+.case .w { font-size: 14px; line-height: 21px; color: var(--ink-soft); }
+.case .set { margin: 4px 0; }
+.case .set code { display: table; margin-bottom: 2px; line-height: 20px; font-size: 13px; }
+.out { font-family: var(--mono); font-size: 13.5px; line-height: 21px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--shell); padding: 7px 12px; align-self: start; }
+.out + .out { margin-top: 6px; }
+.out .lab { display: block; font-family: var(--sans); font-size: 12.5px; color: var(--ink-soft); }
+.out mark { background: var(--marker); color: inherit; padding: 1px 0; }
+.out .key { border: 1px solid var(--gutter); border-radius: 3px; padding: 0 5px; font-size: 11.5px; background: var(--marker); }
+.out .err { color: var(--err); font-size: 12.2px; }
+.demo { display: grid; grid-template-columns: 1.35fr 1fr; column-gap: 12px; margin: 4px 0 10px; }
+.demo .in { font-family: var(--mono); font-size: 13.5px; line-height: 21px; white-space: pre-wrap; border-left: 3px solid var(--rule); padding: 7px 0 7px 12px; }
+.demo.long { grid-template-columns: 1fr; row-gap: 6px; }   /* โค้ดยาวเกินครึ่งหน้า: ผลลัพธ์อยู่ข้างล่าง */
+
+/* ช่องเขียนคำตอบ */
+.blank { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; margin-bottom: 12px; }
+.blank span { height: 34px; border-bottom: 1px solid var(--gutter); display: flex; align-items: end; color: var(--ink-soft); font-size: 14px; }
+.end { margin-top: 10px; padding-top: 7px; border-top: 1px solid var(--rule); font-size: 12.5px; line-height: 18px; color: var(--ink-soft); }
